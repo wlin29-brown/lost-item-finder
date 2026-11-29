@@ -1,5 +1,5 @@
-import type { Listing, ListingSearchFilters } from "../../../../shared/types/Listing";
-import { mockListings } from "../../../../shared/mocks/mockListings";
+import type { Listing, ListingSearchFilters } from "../../../shared/types/Listing";
+import { mockListings } from "../../../shared/mocks/mockListings";
 import { searchListings } from "../search/combineFilters";
 
 // Temporary in-memory implementation. Replace with Firestore calls later.

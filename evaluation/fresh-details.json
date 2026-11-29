@@ -1,0 +1,77 @@
+{
+  "description":"New manually authored diagnostic families, not an external blind benchmark. Created after seeing prior errors but before running this round. Per family: two paraphrases, one partial-description positive, two explicitly different absent objects, one physically distinct but textually indistinguishable absent object. No tuning on these results.",
+  "families":[
+    {"family":"camera","gallery":[
+      "Black Canon camera with a red strap and a white owl sticker.",
+      "Black Canon camera with a blue strap and a white fish sticker.",
+      "Silver Nikon camera with a green strap."
+    ],"queries":[
+      {"text":"My black Canon camera has a red strap and a white owl decal.","truth":0,"kind":"paraphrase"},
+      {"text":"Lost a black Canon camera with a blue strap and a white fish decal.","truth":1,"kind":"paraphrase"},
+      {"text":"Black Canon camera with a red strap.","truth":0,"kind":"partial_positive"},
+      {"text":"Black Canon camera with a yellow strap and a white rocket sticker.","truth":null,"kind":"explicit_absent"},
+      {"text":"Silver Fujifilm camera with a purple strap.","truth":null,"kind":"explicit_absent"},
+      {"text":"Black Canon camera with a red strap and a white owl sticker.","truth":null,"kind":"indistinguishable_absent"}
+    ]},
+    {"family":"mouse","gallery":[
+      "White Logitech mouse in a blue case with a yellow star sticker.",
+      "White Logitech mouse in a red case with a green tree sticker.",
+      "Black Razer mouse in a gray case."
+    ],"queries":[
+      {"text":"My white Logitech mouse is in a blue case decorated with a yellow star decal.","truth":0,"kind":"paraphrase"},
+      {"text":"Missing white Logitech mouse, red case and a green tree decal.","truth":1,"kind":"paraphrase"},
+      {"text":"White Logitech mouse in a blue case. I cannot remember any stickers.","truth":0,"kind":"partial_positive"},
+      {"text":"White Logitech mouse in a purple case with a yellow sun sticker.","truth":null,"kind":"explicit_absent"},
+      {"text":"Black Microsoft mouse in a white case.","truth":null,"kind":"explicit_absent"},
+      {"text":"White Logitech mouse in a blue case with a yellow star sticker.","truth":null,"kind":"indistinguishable_absent"}
+    ]},
+    {"family":"suitcase","gallery":[
+      "Blue Samsonite suitcase with a silver handle and a white butterfly sticker.",
+      "Blue Samsonite suitcase with a black handle and a red heart sticker.",
+      "Brown Tumi suitcase with a gold handle."
+    ],"queries":[
+      {"text":"Lost blue Samsonite luggage with a silver handle and white butterfly decal.","truth":0,"kind":"paraphrase"},
+      {"text":"My blue Samsonite luggage has a black handle and a red heart decal.","truth":1,"kind":"paraphrase"},
+      {"text":"Blue Samsonite suitcase, silver handle. Maybe the sticker is white.","truth":0,"kind":"partial_positive"},
+      {"text":"Blue Samsonite suitcase with a red handle and a white rocket sticker.","truth":null,"kind":"explicit_absent"},
+      {"text":"Green Tumi suitcase with a silver handle.","truth":null,"kind":"explicit_absent"},
+      {"text":"Blue Samsonite suitcase with a silver handle and a white butterfly sticker.","truth":null,"kind":"indistinguishable_absent"}
+    ]},
+    {"family":"helmet","gallery":[
+      "Red helmet with a blue strap and a white eagle sticker.",
+      "Red helmet with a black strap and a yellow skull sticker.",
+      "Green helmet with a white strap."
+    ],"queries":[
+      {"text":"My red helmet has a blue strap and a white eagle decal.","truth":0,"kind":"paraphrase"},
+      {"text":"Lost red helmet with a black strap and a yellow skull decal.","truth":1,"kind":"paraphrase"},
+      {"text":"Red helmet with a blue strap. The sticker might be white or silver.","truth":0,"kind":"partial_positive"},
+      {"text":"Red helmet with a yellow strap and a white bee sticker.","truth":null,"kind":"explicit_absent"},
+      {"text":"Purple helmet with a red strap.","truth":null,"kind":"explicit_absent"},
+      {"text":"Red helmet with a blue strap and a white eagle sticker.","truth":null,"kind":"indistinguishable_absent"}
+    ]},
+    {"family":"speaker","gallery":[
+      "Black JBL speaker with an orange cable and a white panda sticker.",
+      "Black JBL speaker with a green cable and a white rabbit sticker.",
+      "Blue Sony speaker with a red cable."
+    ],"queries":[
+      {"text":"Lost black JBL speaker with an orange cord and a white panda decal.","truth":0,"kind":"paraphrase"},
+      {"text":"My black JBL speaker has a green cord and a white bunny decal.","truth":1,"kind":"paraphrase"},
+      {"text":"Black JBL speaker with an orange cable.","truth":0,"kind":"partial_positive"},
+      {"text":"Black JBL speaker with a purple cable and a white dragon sticker.","truth":null,"kind":"explicit_absent"},
+      {"text":"Yellow Bose speaker with a black cable.","truth":null,"kind":"explicit_absent"},
+      {"text":"Black JBL speaker with an orange cable and a white panda sticker.","truth":null,"kind":"indistinguishable_absent"}
+    ]},
+    {"family":"shoes","gallery":[
+      "White Nike shoes in a blue bag with a red butterfly patch.",
+      "White Nike shoes in a black bag with a green leaf patch.",
+      "Black Adidas shoes in a white bag."
+    ],"queries":[
+      {"text":"My white Nike sneakers are in a blue bag with a red butterfly badge.","truth":0,"kind":"paraphrase"},
+      {"text":"Lost white Nike sneakers in a black bag with a green leaf badge.","truth":1,"kind":"paraphrase"},
+      {"text":"White Nike shoes in a blue bag. I am unsure about the patch color.","truth":0,"kind":"partial_positive"},
+      {"text":"White Nike shoes in a green bag with a yellow moon patch.","truth":null,"kind":"explicit_absent"},
+      {"text":"Black Puma shoes in a red bag.","truth":null,"kind":"explicit_absent"},
+      {"text":"White Nike shoes in a blue bag with a red butterfly patch.","truth":null,"kind":"indistinguishable_absent"}
+    ]}
+  ]
+}

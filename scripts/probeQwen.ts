@@ -1,0 +1,16 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import {QwenVerifier} from "../backend/src/matching/qwenVerifier";
+const url="http://127.0.0.1:11435",root=process.cwd();
+const protocol=JSON.parse(await fs.readFile("evaluation/qwen-protocol.json","utf8"));
+const tags=await(await fetch(`${url}/api/tags`)).json(),model=tags.models.find((m:{name:string})=>m.name===protocol.model);
+if(!model)throw new Error("Local model not downloaded");
+const verifier=new QwenVerifier({baseUrl:url,model:protocol.model,modelDigest:model.digest,imageRoot:path.join(root,".cache/coil/coil-20-proc"),cacheDir:path.join(root,".cache/qwen-probe"),numContext:protocol.numContext,numPredict:protocol.numPredict,seed:protocol.seed});
+const base={status:"found" as const,isResolved:false,ownerId:"probe"};
+const text=await verifier.verify({...base,id:"a",description:"A blue glass bottle with a white round sticker."},{...base,id:"b",description:"A blue glass bottle with a white circular sticker."});
+console.log("text",JSON.stringify(text));
+const image=await verifier.verify({...base,id:"a",imageUrl:"obj1__0.png"},{...base,id:"b",imageUrl:"obj1__6.png"});
+console.log("images",JSON.stringify(image));
+const loadedModels=await(await fetch(`${url}/api/ps`)).json();
+await fs.writeFile("evaluation/results/qwen-runtime-probe.json",JSON.stringify({model,text,image,loadedModels},null,2));
+console.log(JSON.stringify(loadedModels));

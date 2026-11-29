@@ -1,4 +1,4 @@
-import type { ListingCategory, ListingSearchFilters, ListingStatus } from "../../../../shared/types/Listing";
+import type { ListingCategory, ListingSearchFilters, ListingStatus } from "../../../shared/types/Listing";
 
 interface SearchFiltersProps {
   filters: ListingSearchFilters;

@@ -1,0 +1,175 @@
+{
+  "defaultMode": "clip_rules",
+  "autoStartVerified": true,
+  "autoStopVerified": true,
+  "failureStatus": 503,
+  "results": [
+    {
+      "id": "demo-detail-present",
+      "seconds": 9.621377,
+      "result": {
+        "queryId": "demo-detail-present",
+        "matches": [
+          {
+            "listing": {
+              "status": "found",
+              "isResolved": false,
+              "ownerId": "demo-finder",
+              "id": "demo-detail-found",
+              "description": "White AirPods Pro in a white case with a blue whale sticker and a scratched hinge.",
+              "category": "electronics",
+              "location": "Rockefeller Library",
+              "date": "2026-11-01"
+            },
+            "score": 0.8812086217872043,
+            "baseScore": 0.8812086217872043,
+            "detailEvidence": {
+              "compared": 0,
+              "conflicts": [],
+              "penalty": 0
+            },
+            "profile": "text",
+            "threshold": null,
+            "rankingScore": 0.8812086217872043,
+            "acceptance": "qwen_verdict",
+            "components": {
+              "text": 0.8812086217872043,
+              "image": null,
+              "imageText": null,
+              "textImage": null,
+              "metadata": 1
+            },
+            "weights": {
+              "text": 1
+            },
+            "verification": {
+              "decision": "compatible",
+              "conflicts": [],
+              "matching_details": [
+                "white AirPods Pro case",
+                "blue whale sticker",
+                "scratched hinge"
+              ],
+              "explanation": "Both listings describe a white AirPods Pro case with a blue whale sticker and a scratched hinge."
+            }
+          }
+        ],
+        "considered": 8,
+        "unscorable": 0,
+        "warnings": [],
+        "state": "matches",
+        "mode": "clip_qwen",
+        "reviewed": 5
+      }
+    },
+    {
+      "id": "demo-detail-absent",
+      "seconds": 3.125732,
+      "result": {
+        "queryId": "demo-detail-absent",
+        "matches": [],
+        "considered": 8,
+        "unscorable": 0,
+        "warnings": [],
+        "state": "no_matches",
+        "mode": "clip_qwen",
+        "reviewed": 5
+      }
+    },
+    {
+      "id": "demo-image-only",
+      "seconds": 4.411643100000001,
+      "result": {
+        "queryId": "demo-image-only",
+        "matches": [
+          {
+            "listing": {
+              "status": "found",
+              "isResolved": false,
+              "ownerId": "demo-finder",
+              "id": "demo-duck-photo",
+              "imageUrl": "/demo/obj1__6.png"
+            },
+            "score": 0.9549461012877446,
+            "baseScore": 0.9549461012877446,
+            "detailEvidence": {
+              "compared": 0,
+              "conflicts": [],
+              "penalty": 0
+            },
+            "profile": "image",
+            "threshold": null,
+            "rankingScore": 0.9549461012877446,
+            "acceptance": "qwen_verdict",
+            "components": {
+              "text": null,
+              "image": 0.9549461012877446,
+              "imageText": null,
+              "textImage": null,
+              "metadata": null
+            },
+            "weights": {
+              "image": 1
+            },
+            "verification": {
+              "decision": "compatible",
+              "conflicts": [],
+              "matching_details": [
+                "both are rubber ducks",
+                "both have black eyes",
+                "both have a similar body shape and beak"
+              ],
+              "explanation": "The items are visually identical in form and key features."
+            }
+          },
+          {
+            "listing": {
+              "status": "found",
+              "isResolved": false,
+              "ownerId": "demo-finder",
+              "id": "demo-duck-text",
+              "description": "A small plastic toy duck with a round head, a beak and a large dark eye."
+            },
+            "score": 0.31108706761608307,
+            "baseScore": 0.31108706761608307,
+            "detailEvidence": {
+              "compared": 0,
+              "conflicts": [],
+              "penalty": 0
+            },
+            "profile": "cross",
+            "threshold": null,
+            "rankingScore": 0.31108706761608307,
+            "acceptance": "qwen_verdict",
+            "components": {
+              "text": null,
+              "image": null,
+              "imageText": 0.31108706761608307,
+              "textImage": null,
+              "metadata": null
+            },
+            "weights": {
+              "imageText": 1
+            },
+            "verification": {
+              "decision": "compatible",
+              "conflicts": [],
+              "matching_details": [
+                "Both are toy ducks with a round head.",
+                "Both have a beak.",
+                "Both have a large dark eye."
+              ],
+              "explanation": "The descriptions match in key physical features despite one being grayscale."
+            }
+          }
+        ],
+        "considered": 8,
+        "unscorable": 0,
+        "warnings": [],
+        "state": "matches",
+        "mode": "clip_qwen",
+        "reviewed": 5
+      }
+    }
+  ]
+}

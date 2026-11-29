@@ -1,0 +1,93 @@
+{
+  "model": {
+    "name": "qwen3-vl:8b-instruct",
+    "model": "qwen3-vl:8b-instruct",
+    "modified_at": "2026-11-28T23:21:31.3437614-05:00",
+    "size": 6190971795,
+    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+    "details": {
+      "parent_model": "dhiltgen/qwen3-vl:8b-instruct-q4_K_M-llamacpp",
+      "format": "gguf",
+      "family": "qwen3vl",
+      "families": [
+        "qwen3vl",
+        "clip"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 4096,
+      "runner": "llamacpp"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools"
+    ]
+  },
+  "text": {
+    "key": "a8853b46bc2a9c0be2e5be966a4b7af21ebfd4db70c1288bddb637f961ed62c5",
+    "verification": {
+      "decision": "compatible",
+      "conflicts": [],
+      "matching_details": [
+        "blue glass bottle",
+        "white sticker",
+        "circular sticker"
+      ],
+      "explanation": "Both describe a blue glass bottle with a white sticker, with 'circular' being a synonymous descriptor of 'round'."
+    },
+    "wallSeconds": 52.896643600000004,
+    "loadSeconds": 27.4004659,
+    "promptSeconds": 24.104926,
+    "decodeSeconds": 1.356547,
+    "inputTokens": 344,
+    "outputTokens": 72,
+    "cacheHit": false
+  },
+  "image": {
+    "key": "e3296cbc0826c12dba5132b062a8d5bdbc5549717e0b0c984da6e90e8230bb00",
+    "verification": {
+      "decision": "compatible",
+      "conflicts": [],
+      "matching_details": [
+        "both are rubber ducks",
+        "both have black eyes",
+        "both have a similar body shape and beak"
+      ],
+      "explanation": "The items are visually identical in form and key features."
+    },
+    "wallSeconds": 10.405187099999996,
+    "loadSeconds": 0.0042629,
+    "promptSeconds": 9.871823,
+    "decodeSeconds": 0.490747,
+    "inputTokens": 2386,
+    "outputTokens": 67,
+    "cacheHit": false
+  },
+  "loadedModels": {
+    "models": [
+      {
+        "name": "qwen3-vl:8b-instruct",
+        "model": "qwen3-vl:8b-instruct",
+        "size": 6639017000,
+        "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3vl",
+          "families": [
+            "qwen3vl",
+            "clip"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-11-28T23:53:31.3819988-05:00",
+        "size_vram": 6639017000,
+        "context_length": 8192,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}

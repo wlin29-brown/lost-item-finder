@@ -1,0 +1,41 @@
+import {test,expect} from "@playwright/test";
+test("real local CLIP: text/image retrieval, cross-modal rejection and empty state",async({page})=>{
+  await page.goto("/");
+  await expect(page.getByRole("button",{name:"Find Matches",exact:true})).toBeEnabled();
+  const results=page.getByRole("region",{name:"Matching results"});
+  await page.getByLabel("Your listing").selectOption("demo-bag");
+  await page.getByRole("button",{name:"Find Matches",exact:true}).click();
+  await expect(results.getByRole("heading",{name:"Dark school bag"})).toBeVisible({timeout:90000});
+  await page.getByLabel("Your listing").selectOption("demo-image-only");
+  const crossResponse=page.waitForResponse(r=>r.url().includes("/api/matches/demo-image-only"));
+  await page.getByRole("button",{name:"Find Matches",exact:true}).click();
+  const body=await (await crossResponse).json();
+  expect(body.matches.some((x:{profile:string})=>x.profile==="image")).toBe(true);
+  expect(body.matches.some((x:{profile:string})=>x.profile==="cross")).toBe(false);
+  await expect(results.getByRole("img",{name:"Candidate item"})).toBeVisible();
+  await page.screenshot({path:"evaluation/results/browser-matching.png",fullPage:true});
+  await page.getByLabel("Your listing").selectOption("demo-text-only");
+  await page.getByRole("button",{name:"Find Matches",exact:true}).click();
+  await expect(results.getByText("No potential matches found.",{exact:true})).toBeVisible();
+  await page.getByLabel("Your listing").selectOption("demo-no-match");
+  await page.getByRole("button",{name:"Find Matches",exact:true}).click();
+  await expect(results.getByText("No potential matches found.",{exact:true})).toBeVisible();
+});
+test("displays backend failures rather than claiming no match",async({page})=>{
+  await page.route("**/api/matches/**",route=>route.fulfill({status:503,contentType:"application/json",body:JSON.stringify({error:"Local matching models are unavailable."})}));
+  await page.goto("/");
+  await expect(page.getByRole("button",{name:"Find Matches",exact:true})).toBeEnabled();
+  await page.getByRole("button",{name:"Find Matches",exact:true}).click();
+  await expect(page.getByRole("alert")).toHaveText("Local matching models are unavailable.");
+});
+test("keeps the correct earbuds but rejects an absent item with conflicting sticker details",async({page})=>{
+  await page.goto("/");
+  await expect(page.getByRole("button",{name:"Find Matches",exact:true})).toBeEnabled();
+  const results=page.getByRole("region",{name:"Matching results"});
+  await page.getByLabel("Your listing").selectOption("demo-detail-present");
+  await page.getByRole("button",{name:"Find Matches",exact:true}).click();
+  await expect(results.getByText("White AirPods Pro in a white case with a blue whale sticker and a scratched hinge.",{exact:true})).toBeVisible({timeout:90000});
+  await page.getByLabel("Your listing").selectOption("demo-detail-absent");
+  await page.getByRole("button",{name:"Find Matches",exact:true}).click();
+  await expect(results.getByText("No potential matches found.",{exact:true})).toBeVisible();
+});

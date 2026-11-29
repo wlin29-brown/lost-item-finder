@@ -1,0 +1,3238 @@
+{
+  "models": {
+    "text": "all-MiniLM-L6-v2",
+    "clip": "ViT-B-32/laion2b_s34b_b79k"
+  },
+  "device": "cpu",
+  "coldSeconds": 47.0119304,
+  "warmSeconds": 0.07095409999999538,
+  "modelLoadSeconds": 42.01453559999936,
+  "images": 60,
+  "limitations": [
+    "COIL photographs are grayscale lab turntable objects, not campus photos.",
+    "Captions manually authored after inspecting objects; tiny diagnostic dataset, no production accuracy claim.",
+    "Validation/test object IDs are disjoint; thresholds use validation only.",
+    "text_image profile is not calibrated by this benchmark; its threshold remains provisional.",
+    "Cross scores measure caption compatibility, not ownership."
+  ],
+  "results": [
+    {
+      "suite": "minilm_text_metadata",
+      "threshold": 0.8,
+      "validation": {
+        "recallAt3": 1,
+        "rawRecallAt3": 1,
+        "mrr": 1,
+        "noMatchFpr": 0,
+        "precision": 0.8,
+        "f1": 0.8888888888888888,
+        "positiveQueries": 4,
+        "noMatchQueries": 2,
+        "queries": [
+          {
+            "id": "L01",
+            "truth": [
+              "F01"
+            ],
+            "returned": [
+              "F01",
+              "F10"
+            ],
+            "top": [
+              {
+                "id": "F01",
+                "score": 0.8721598836338025,
+                "profile": "text"
+              },
+              {
+                "id": "F10",
+                "score": 0.8661573607096695,
+                "profile": "text"
+              },
+              {
+                "id": "F07",
+                "score": 0.5407532572743691,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L02",
+            "truth": [
+              "F02"
+            ],
+            "returned": [
+              "F02"
+            ],
+            "top": [
+              {
+                "id": "F02",
+                "score": 0.800369684591915,
+                "profile": "text"
+              },
+              {
+                "id": "F11",
+                "score": 0.6977764581062923,
+                "profile": "text"
+              },
+              {
+                "id": "F01",
+                "score": 0.3738726621735189,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L03",
+            "truth": [
+              "F03"
+            ],
+            "returned": [
+              "F03"
+            ],
+            "top": [
+              {
+                "id": "F03",
+                "score": 0.8763713127847449,
+                "profile": "text"
+              },
+              {
+                "id": "F09",
+                "score": 0.7960519680831637,
+                "profile": "text"
+              },
+              {
+                "id": "F07",
+                "score": 0.4557859593060251,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L04",
+            "truth": [
+              "F04"
+            ],
+            "returned": [
+              "F04"
+            ],
+            "top": [
+              {
+                "id": "F04",
+                "score": 0.8297310633903484,
+                "profile": "text"
+              },
+              {
+                "id": "F13",
+                "score": 0.39762204220659586,
+                "profile": "text"
+              },
+              {
+                "id": "F11",
+                "score": 0.3865021733339441,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L09",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "F03",
+                "score": 0.5107888225006133,
+                "profile": "text"
+              },
+              {
+                "id": "F10",
+                "score": 0.5078643881147358,
+                "profile": "text"
+              },
+              {
+                "id": "F06",
+                "score": 0.47402479317218915,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L10",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "F07",
+                "score": 0.4091217358283372,
+                "profile": "text"
+              },
+              {
+                "id": "F12",
+                "score": 0.4032680041946655,
+                "profile": "text"
+              },
+              {
+                "id": "F02",
+                "score": 0.371756349776711,
+                "profile": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "test": {
+        "recallAt3": 0.5,
+        "rawRecallAt3": 1,
+        "mrr": 0.875,
+        "noMatchFpr": 0,
+        "precision": 0.5,
+        "f1": 0.5,
+        "positiveQueries": 4,
+        "noMatchQueries": 2,
+        "queries": [
+          {
+            "id": "L05",
+            "truth": [
+              "F05"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "F05",
+                "score": 0.7725142394686151,
+                "profile": "text"
+              },
+              {
+                "id": "F11",
+                "score": 0.4954670665233027,
+                "profile": "text"
+              },
+              {
+                "id": "F01",
+                "score": 0.38482782131198556,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L06",
+            "truth": [
+              "F06"
+            ],
+            "returned": [
+              "F12"
+            ],
+            "top": [
+              {
+                "id": "F12",
+                "score": 0.8876291432467922,
+                "profile": "text"
+              },
+              {
+                "id": "F06",
+                "score": 0.7818523704993481,
+                "profile": "text"
+              },
+              {
+                "id": "F11",
+                "score": 0.4424415793481956,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L07",
+            "truth": [
+              "F07"
+            ],
+            "returned": [
+              "F07",
+              "F13"
+            ],
+            "top": [
+              {
+                "id": "F07",
+                "score": 0.8725264959643677,
+                "profile": "text"
+              },
+              {
+                "id": "F13",
+                "score": 0.8506993160514885,
+                "profile": "text"
+              },
+              {
+                "id": "F10",
+                "score": 0.5942092276368828,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L08",
+            "truth": [
+              "F08"
+            ],
+            "returned": [
+              "F08"
+            ],
+            "top": [
+              {
+                "id": "F08",
+                "score": 0.8711678295611072,
+                "profile": "text"
+              },
+              {
+                "id": "F12",
+                "score": 0.45441524867696004,
+                "profile": "text"
+              },
+              {
+                "id": "F06",
+                "score": 0.43695886404752926,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L11",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "F07",
+                "score": 0.438086680633494,
+                "profile": "text"
+              },
+              {
+                "id": "F13",
+                "score": 0.419305838726366,
+                "profile": "text"
+              },
+              {
+                "id": "F10",
+                "score": 0.40909454709942905,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L12",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "F06",
+                "score": 0.3932989505496083,
+                "profile": "text"
+              },
+              {
+                "id": "F08",
+                "score": 0.37640283317596746,
+                "profile": "text"
+              },
+              {
+                "id": "F12",
+                "score": 0.3613471473107238,
+                "profile": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "suite": "clip_text_metadata_baseline",
+      "threshold": 0.86,
+      "validation": {
+        "recallAt3": 1,
+        "rawRecallAt3": 1,
+        "mrr": 1,
+        "noMatchFpr": 0,
+        "precision": 1,
+        "f1": 1,
+        "positiveQueries": 4,
+        "noMatchQueries": 2,
+        "queries": [
+          {
+            "id": "L01",
+            "truth": [
+              "F01"
+            ],
+            "returned": [
+              "F01"
+            ],
+            "top": [
+              {
+                "id": "F01",
+                "score": 0.9282956702862789,
+                "profile": "text"
+              },
+              {
+                "id": "F10",
+                "score": 0.7332819566977005,
+                "profile": "text"
+              },
+              {
+                "id": "F11",
+                "score": 0.5452725329221688,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L02",
+            "truth": [
+              "F02"
+            ],
+            "returned": [
+              "F02"
+            ],
+            "top": [
+              {
+                "id": "F02",
+                "score": 0.8694567498338657,
+                "profile": "text"
+              },
+              {
+                "id": "F11",
+                "score": 0.5688969010895326,
+                "profile": "text"
+              },
+              {
+                "id": "F08",
+                "score": 0.42252425375537295,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L03",
+            "truth": [
+              "F03"
+            ],
+            "returned": [
+              "F03"
+            ],
+            "top": [
+              {
+                "id": "F03",
+                "score": 0.9068778015178767,
+                "profile": "text"
+              },
+              {
+                "id": "F09",
+                "score": 0.7383772731722956,
+                "profile": "text"
+              },
+              {
+                "id": "F01",
+                "score": 0.4407092961303457,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L04",
+            "truth": [
+              "F04"
+            ],
+            "returned": [
+              "F04"
+            ],
+            "top": [
+              {
+                "id": "F04",
+                "score": 0.8675145393988041,
+                "profile": "text"
+              },
+              {
+                "id": "F08",
+                "score": 0.36045898796234854,
+                "profile": "text"
+              },
+              {
+                "id": "F01",
+                "score": 0.3491501902585083,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L09",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "F10",
+                "score": 0.5239463445652655,
+                "profile": "text"
+              },
+              {
+                "id": "F03",
+                "score": 0.5137435664558297,
+                "profile": "text"
+              },
+              {
+                "id": "F06",
+                "score": 0.4282102938309027,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L10",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "F13",
+                "score": 0.5255965702821799,
+                "profile": "text"
+              },
+              {
+                "id": "F12",
+                "score": 0.4975063314021195,
+                "profile": "text"
+              },
+              {
+                "id": "F10",
+                "score": 0.4776655543250249,
+                "profile": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "test": {
+        "recallAt3": 1,
+        "rawRecallAt3": 1,
+        "mrr": 1,
+        "noMatchFpr": 0,
+        "precision": 1,
+        "f1": 1,
+        "positiveQueries": 4,
+        "noMatchQueries": 2,
+        "queries": [
+          {
+            "id": "L05",
+            "truth": [
+              "F05"
+            ],
+            "returned": [
+              "F05"
+            ],
+            "top": [
+              {
+                "id": "F05",
+                "score": 0.897577623388089,
+                "profile": "text"
+              },
+              {
+                "id": "F11",
+                "score": 0.5759627945472138,
+                "profile": "text"
+              },
+              {
+                "id": "F13",
+                "score": 0.43714709563861776,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L06",
+            "truth": [
+              "F06"
+            ],
+            "returned": [
+              "F06"
+            ],
+            "top": [
+              {
+                "id": "F06",
+                "score": 0.8893427188322245,
+                "profile": "text"
+              },
+              {
+                "id": "F12",
+                "score": 0.6284163695170686,
+                "profile": "text"
+              },
+              {
+                "id": "F02",
+                "score": 0.3806861646523398,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L07",
+            "truth": [
+              "F07"
+            ],
+            "returned": [
+              "F07"
+            ],
+            "top": [
+              {
+                "id": "F07",
+                "score": 0.9228669467779216,
+                "profile": "text"
+              },
+              {
+                "id": "F13",
+                "score": 0.8144391522365908,
+                "profile": "text"
+              },
+              {
+                "id": "F03",
+                "score": 0.47424057380598805,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L08",
+            "truth": [
+              "F08"
+            ],
+            "returned": [
+              "F08"
+            ],
+            "top": [
+              {
+                "id": "F08",
+                "score": 0.9204907504532317,
+                "profile": "text"
+              },
+              {
+                "id": "F02",
+                "score": 0.45317577883989035,
+                "profile": "text"
+              },
+              {
+                "id": "F13",
+                "score": 0.4276061267325751,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L11",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "F13",
+                "score": 0.561782293801586,
+                "profile": "text"
+              },
+              {
+                "id": "F06",
+                "score": 0.48930124548692067,
+                "profile": "text"
+              },
+              {
+                "id": "F10",
+                "score": 0.4800633701298762,
+                "profile": "text"
+              }
+            ]
+          },
+          {
+            "id": "L12",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "F10",
+                "score": 0.5158964524908773,
+                "profile": "text"
+              },
+              {
+                "id": "F02",
+                "score": 0.47677779084328237,
+                "profile": "text"
+              },
+              {
+                "id": "F13",
+                "score": 0.4437646686642653,
+                "profile": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "suite": "coil_image",
+      "threshold": 0.78,
+      "validation": {
+        "recallAt3": 0.6875,
+        "rawRecallAt3": 1,
+        "mrr": 0.96875,
+        "noMatchFpr": 0,
+        "precision": 1,
+        "f1": 0.8148148148148148,
+        "positiveQueries": 16,
+        "noMatchQueries": 4,
+        "queries": [
+          {
+            "id": "photo-1-0",
+            "truth": [
+              "photo-1-6"
+            ],
+            "returned": [
+              "photo-1-6"
+            ],
+            "top": [
+              {
+                "id": "photo-1-6",
+                "score": 0.9549461012877446,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.5034908583406776,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.46827329961049174,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-1-18",
+            "truth": [
+              "photo-1-6"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-1-6",
+                "score": 0.7272968933758741,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.5332513937994626,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.5229279419086047,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-3-0",
+            "truth": [
+              "photo-3-6"
+            ],
+            "returned": [
+              "photo-3-6"
+            ],
+            "top": [
+              {
+                "id": "photo-3-6",
+                "score": 0.8479492736094847,
+                "profile": "image"
+              },
+              {
+                "id": "photo-1-6",
+                "score": 0.42971396028828795,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.41314842383329103,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-3-18",
+            "truth": [
+              "photo-3-6"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-3-6",
+                "score": 0.558892895881449,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.5548260280511318,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.4602494533934719,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-5-0",
+            "truth": [
+              "photo-5-6"
+            ],
+            "returned": [
+              "photo-5-6"
+            ],
+            "top": [
+              {
+                "id": "photo-5-6",
+                "score": 0.9318035795280454,
+                "profile": "image"
+              },
+              {
+                "id": "photo-9-6",
+                "score": 0.39723119671143525,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.3233815126272474,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-5-18",
+            "truth": [
+              "photo-5-6"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-5-6",
+                "score": 0.7099121076580869,
+                "profile": "image"
+              },
+              {
+                "id": "photo-9-6",
+                "score": 0.39946029736878746,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.3736348800069518,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-7-0",
+            "truth": [
+              "photo-7-6"
+            ],
+            "returned": [
+              "photo-7-6"
+            ],
+            "top": [
+              {
+                "id": "photo-7-6",
+                "score": 0.8341639046409837,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.6661374201568565,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.5213561888331707,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-7-18",
+            "truth": [
+              "photo-7-6"
+            ],
+            "returned": [
+              "photo-7-6"
+            ],
+            "top": [
+              {
+                "id": "photo-7-6",
+                "score": 0.881289888257436,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.7450636617204389,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.5699210491467971,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-9-0",
+            "truth": [
+              "photo-9-6"
+            ],
+            "returned": [
+              "photo-9-6"
+            ],
+            "top": [
+              {
+                "id": "photo-9-6",
+                "score": 0.9022003870090995,
+                "profile": "image"
+              },
+              {
+                "id": "photo-5-6",
+                "score": 0.40124811508062613,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.3065442720101187,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-9-18",
+            "truth": [
+              "photo-9-6"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-9-6",
+                "score": 0.5796904444848068,
+                "profile": "image"
+              },
+              {
+                "id": "photo-5-6",
+                "score": 0.40517303338209926,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.38289942211684613,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-11-0",
+            "truth": [
+              "photo-11-6"
+            ],
+            "returned": [
+              "photo-11-6"
+            ],
+            "top": [
+              {
+                "id": "photo-11-6",
+                "score": 0.9189540085438445,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.6862572227715026,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.5573758724346931,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-11-18",
+            "truth": [
+              "photo-11-6"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-7-6",
+                "score": 0.7235127538160147,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.704817179853811,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.5912266658840617,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-13-0",
+            "truth": [
+              "photo-13-6"
+            ],
+            "returned": [
+              "photo-13-6"
+            ],
+            "top": [
+              {
+                "id": "photo-13-6",
+                "score": 0.9155641825044297,
+                "profile": "image"
+              },
+              {
+                "id": "photo-1-6",
+                "score": 0.3936972449393158,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.3066176964829622,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-13-18",
+            "truth": [
+              "photo-13-6"
+            ],
+            "returned": [
+              "photo-13-6"
+            ],
+            "top": [
+              {
+                "id": "photo-13-6",
+                "score": 0.7819229909012022,
+                "profile": "image"
+              },
+              {
+                "id": "photo-1-6",
+                "score": 0.5719170061286077,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.4355312190263977,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-15-0",
+            "truth": [
+              "photo-15-6"
+            ],
+            "returned": [
+              "photo-15-6"
+            ],
+            "top": [
+              {
+                "id": "photo-15-6",
+                "score": 0.9624522484410717,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.5785696767485474,
+                "profile": "image"
+              },
+              {
+                "id": "photo-1-6",
+                "score": 0.5181239266955237,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-15-18",
+            "truth": [
+              "photo-15-6"
+            ],
+            "returned": [
+              "photo-15-6"
+            ],
+            "top": [
+              {
+                "id": "photo-15-6",
+                "score": 0.9777687801118647,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.5552923811979731,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.502959011622154,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-17-0",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-15-6",
+                "score": 0.7268525223071488,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.6058138718069177,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.5934228696735812,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-17-18",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-15-6",
+                "score": 0.7201783574025448,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.6045156378892984,
+                "profile": "image"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.5987606148804189,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-19-0",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-3-6",
+                "score": 0.7089985182299727,
+                "profile": "image"
+              },
+              {
+                "id": "photo-1-6",
+                "score": 0.4782795663088457,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.4574860733703637,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-19-18",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-3-6",
+                "score": 0.5401560162008169,
+                "profile": "image"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.5175253991288512,
+                "profile": "image"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.5130787424666541,
+                "profile": "image"
+              }
+            ]
+          }
+        ]
+      },
+      "test": {
+        "recallAt3": 0.75,
+        "rawRecallAt3": 0.875,
+        "mrr": 0.8999999999999999,
+        "noMatchFpr": 0,
+        "precision": 1,
+        "f1": 0.8571428571428571,
+        "positiveQueries": 16,
+        "noMatchQueries": 4,
+        "queries": [
+          {
+            "id": "photo-2-0",
+            "truth": [
+              "photo-2-6"
+            ],
+            "returned": [
+              "photo-2-6"
+            ],
+            "top": [
+              {
+                "id": "photo-2-6",
+                "score": 0.9313279104660539,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.5783211894163958,
+                "profile": "image"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.49382943709186833,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-2-18",
+            "truth": [
+              "photo-2-6"
+            ],
+            "returned": [
+              "photo-2-6"
+            ],
+            "top": [
+              {
+                "id": "photo-2-6",
+                "score": 0.8147562314299311,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.6573174056363161,
+                "profile": "image"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.6031375752048727,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-4-0",
+            "truth": [
+              "photo-4-6"
+            ],
+            "returned": [
+              "photo-4-6"
+            ],
+            "top": [
+              {
+                "id": "photo-4-6",
+                "score": 0.9216606269417827,
+                "profile": "image"
+              },
+              {
+                "id": "photo-12-6",
+                "score": 0.4784988033626695,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.44317785564130946,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-4-18",
+            "truth": [
+              "photo-4-6"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-4-6",
+                "score": 0.687104320310977,
+                "profile": "image"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.5378381080660021,
+                "profile": "image"
+              },
+              {
+                "id": "photo-12-6",
+                "score": 0.5196171131381245,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-6-0",
+            "truth": [
+              "photo-6-6"
+            ],
+            "returned": [
+              "photo-6-6"
+            ],
+            "top": [
+              {
+                "id": "photo-6-6",
+                "score": 0.8947576826341995,
+                "profile": "image"
+              },
+              {
+                "id": "photo-4-6",
+                "score": 0.42088674407203863,
+                "profile": "image"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.41606719062128533,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-6-18",
+            "truth": [
+              "photo-6-6"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-6-6",
+                "score": 0.6121642154179889,
+                "profile": "image"
+              },
+              {
+                "id": "photo-4-6",
+                "score": 0.47722050064498184,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.46950921765834064,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-8-0",
+            "truth": [
+              "photo-8-6"
+            ],
+            "returned": [
+              "photo-8-6"
+            ],
+            "top": [
+              {
+                "id": "photo-8-6",
+                "score": 0.8644010384045793,
+                "profile": "image"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.5106115098451761,
+                "profile": "image"
+              },
+              {
+                "id": "photo-10-6",
+                "score": 0.4151255203976546,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-8-18",
+            "truth": [
+              "photo-8-6"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-16-6",
+                "score": 0.7287853667761383,
+                "profile": "image"
+              },
+              {
+                "id": "photo-2-6",
+                "score": 0.6262984766622243,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.55723481539772,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-10-0",
+            "truth": [
+              "photo-10-6"
+            ],
+            "returned": [
+              "photo-10-6"
+            ],
+            "top": [
+              {
+                "id": "photo-10-6",
+                "score": 0.9372894996691336,
+                "profile": "image"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.47236279666823544,
+                "profile": "image"
+              },
+              {
+                "id": "photo-8-6",
+                "score": 0.37145857080193917,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-10-18",
+            "truth": [
+              "photo-10-6"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-16-6",
+                "score": 0.61585049990908,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.5851254642891848,
+                "profile": "image"
+              },
+              {
+                "id": "photo-12-6",
+                "score": 0.5222950674732613,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-12-0",
+            "truth": [
+              "photo-12-6"
+            ],
+            "returned": [
+              "photo-12-6"
+            ],
+            "top": [
+              {
+                "id": "photo-12-6",
+                "score": 0.9654144455922469,
+                "profile": "image"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.5404433453373652,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.5188829350126383,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-12-18",
+            "truth": [
+              "photo-12-6"
+            ],
+            "returned": [
+              "photo-12-6"
+            ],
+            "top": [
+              {
+                "id": "photo-12-6",
+                "score": 0.8727321179602382,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.6448483961499912,
+                "profile": "image"
+              },
+              {
+                "id": "photo-2-6",
+                "score": 0.6317962328058317,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-14-0",
+            "truth": [
+              "photo-14-6"
+            ],
+            "returned": [
+              "photo-14-6"
+            ],
+            "top": [
+              {
+                "id": "photo-14-6",
+                "score": 0.9391050132991364,
+                "profile": "image"
+              },
+              {
+                "id": "photo-2-6",
+                "score": 0.5631886127364368,
+                "profile": "image"
+              },
+              {
+                "id": "photo-12-6",
+                "score": 0.5264796151784522,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-14-18",
+            "truth": [
+              "photo-14-6"
+            ],
+            "returned": [
+              "photo-14-6"
+            ],
+            "top": [
+              {
+                "id": "photo-14-6",
+                "score": 0.9474895237373003,
+                "profile": "image"
+              },
+              {
+                "id": "photo-2-6",
+                "score": 0.5810562531578631,
+                "profile": "image"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.5625559368410832,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-16-0",
+            "truth": [
+              "photo-16-6"
+            ],
+            "returned": [
+              "photo-16-6"
+            ],
+            "top": [
+              {
+                "id": "photo-16-6",
+                "score": 0.8824630755541678,
+                "profile": "image"
+              },
+              {
+                "id": "photo-12-6",
+                "score": 0.5255681973154336,
+                "profile": "image"
+              },
+              {
+                "id": "photo-8-6",
+                "score": 0.503025650759875,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-16-18",
+            "truth": [
+              "photo-16-6"
+            ],
+            "returned": [
+              "photo-16-6"
+            ],
+            "top": [
+              {
+                "id": "photo-16-6",
+                "score": 0.8236288776006795,
+                "profile": "image"
+              },
+              {
+                "id": "photo-12-6",
+                "score": 0.5590140607251848,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.5436550335183433,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-18-0",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-12-6",
+                "score": 0.6486444332256268,
+                "profile": "image"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.4758241092811743,
+                "profile": "image"
+              },
+              {
+                "id": "photo-2-6",
+                "score": 0.4490240500826863,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-18-18",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-12-6",
+                "score": 0.6797603320614255,
+                "profile": "image"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.541456432976822,
+                "profile": "image"
+              },
+              {
+                "id": "photo-4-6",
+                "score": 0.5262498682381163,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-20-0",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-16-6",
+                "score": 0.5051854566453017,
+                "profile": "image"
+              },
+              {
+                "id": "photo-8-6",
+                "score": 0.44734369912995336,
+                "profile": "image"
+              },
+              {
+                "id": "photo-10-6",
+                "score": 0.4362000676421883,
+                "profile": "image"
+              }
+            ]
+          },
+          {
+            "id": "photo-20-18",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-16-6",
+                "score": 0.4465847143136075,
+                "profile": "image"
+              },
+              {
+                "id": "photo-10-6",
+                "score": 0.42698353737922773,
+                "profile": "image"
+              },
+              {
+                "id": "photo-8-6",
+                "score": 0.40054187926889856,
+                "profile": "image"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "suite": "coil_cross",
+      "threshold": 0.24,
+      "validation": {
+        "recallAt3": 0.9583333333333334,
+        "rawRecallAt3": 1,
+        "mrr": 0.9791666666666666,
+        "noMatchFpr": 0.3333333333333333,
+        "precision": 0.8846153846153846,
+        "f1": 0.92,
+        "positiveQueries": 24,
+        "noMatchQueries": 6,
+        "queries": [
+          {
+            "id": "photo-1-0",
+            "truth": [
+              "caption-1"
+            ],
+            "returned": [
+              "caption-1"
+            ],
+            "top": [
+              {
+                "id": "caption-1",
+                "score": 0.31108706761608307,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.1413154973532704,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-13",
+                "score": 0.09898454972003808,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-1-18",
+            "truth": [
+              "caption-1"
+            ],
+            "returned": [],
+            "top": [
+              {
+                "id": "caption-1",
+                "score": 0.2273969826162091,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-13",
+                "score": 0.17237155461055842,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.16541130316343727,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-3-0",
+            "truth": [
+              "caption-3"
+            ],
+            "returned": [
+              "caption-3"
+            ],
+            "top": [
+              {
+                "id": "caption-3",
+                "score": 0.30690791174068405,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-15",
+                "score": 0.11373887299657993,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-1",
+                "score": 0.06815245567256407,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-3-18",
+            "truth": [
+              "caption-3"
+            ],
+            "returned": [
+              "caption-3"
+            ],
+            "top": [
+              {
+                "id": "caption-3",
+                "score": 0.2485010495933128,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-5",
+                "score": 0.19295195582620348,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-7",
+                "score": 0.1701460175362837,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-5-0",
+            "truth": [
+              "caption-5"
+            ],
+            "returned": [
+              "caption-5"
+            ],
+            "top": [
+              {
+                "id": "caption-5",
+                "score": 0.46946228909912474,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-9",
+                "score": 0.17840884610886054,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-13",
+                "score": 0.13619788912844683,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-5-18",
+            "truth": [
+              "caption-5"
+            ],
+            "returned": [
+              "caption-5"
+            ],
+            "top": [
+              {
+                "id": "caption-5",
+                "score": 0.4015157518279268,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-9",
+                "score": 0.22665795446088133,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-15",
+                "score": 0.1567499276937326,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-7-0",
+            "truth": [
+              "caption-7"
+            ],
+            "returned": [
+              "caption-7"
+            ],
+            "top": [
+              {
+                "id": "caption-7",
+                "score": 0.2967612063304585,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.1922080051547019,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-15",
+                "score": 0.16207732432074656,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-7-18",
+            "truth": [
+              "caption-7"
+            ],
+            "returned": [
+              "caption-7"
+            ],
+            "top": [
+              {
+                "id": "caption-7",
+                "score": 0.30987902104979165,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.21583663817958412,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-15",
+                "score": 0.1559467249951534,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-9-0",
+            "truth": [
+              "caption-9"
+            ],
+            "returned": [
+              "caption-9"
+            ],
+            "top": [
+              {
+                "id": "caption-9",
+                "score": 0.4279587369739739,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-5",
+                "score": 0.19075993864466,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-7",
+                "score": 0.1601494239058095,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-9-18",
+            "truth": [
+              "caption-9"
+            ],
+            "returned": [
+              "caption-9"
+            ],
+            "top": [
+              {
+                "id": "caption-9",
+                "score": 0.2994689370209104,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-5",
+                "score": 0.21582242102183885,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-15",
+                "score": 0.1273658833351736,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-11-0",
+            "truth": [
+              "caption-11"
+            ],
+            "returned": [
+              "caption-11"
+            ],
+            "top": [
+              {
+                "id": "caption-11",
+                "score": 0.34196672521942406,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-7",
+                "score": 0.2261448005307764,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-15",
+                "score": 0.1518015729549813,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-11-18",
+            "truth": [
+              "caption-11"
+            ],
+            "returned": [
+              "caption-7",
+              "caption-11"
+            ],
+            "top": [
+              {
+                "id": "caption-7",
+                "score": 0.2934227698464227,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.2736166381681357,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-15",
+                "score": 0.2199091736951797,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-13-0",
+            "truth": [
+              "caption-13"
+            ],
+            "returned": [
+              "caption-13"
+            ],
+            "top": [
+              {
+                "id": "caption-13",
+                "score": 0.4302142889203013,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-1",
+                "score": 0.13417162496216622,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.11284722944025481,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-13-18",
+            "truth": [
+              "caption-13"
+            ],
+            "returned": [
+              "caption-13"
+            ],
+            "top": [
+              {
+                "id": "caption-13",
+                "score": 0.3519630595865181,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-1",
+                "score": 0.16769810163596088,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.12664473642317084,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-15-0",
+            "truth": [
+              "caption-15"
+            ],
+            "returned": [
+              "caption-15"
+            ],
+            "top": [
+              {
+                "id": "caption-15",
+                "score": 0.32924170088681187,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.1540625257867177,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-9",
+                "score": 0.14374182766014446,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-15-18",
+            "truth": [
+              "caption-15"
+            ],
+            "returned": [
+              "caption-15"
+            ],
+            "top": [
+              {
+                "id": "caption-15",
+                "score": 0.32762023660738704,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-5",
+                "score": 0.14259576920542605,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-9",
+                "score": 0.13823607739274937,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-17-0",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "caption-15",
+                "score": 0.21706151607669616,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.19328032663273023,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-7",
+                "score": 0.1744185898364412,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-17-18",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "caption-15",
+                "score": 0.2263096760561308,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-7",
+                "score": 0.19929453426096624,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-11",
+                "score": 0.19572327591854422,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-19-0",
+            "truth": [],
+            "returned": [
+              "caption-3"
+            ],
+            "top": [
+              {
+                "id": "caption-3",
+                "score": 0.3110536178203744,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-1",
+                "score": 0.12017629265671693,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-15",
+                "score": 0.1141506961244136,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-19-18",
+            "truth": [],
+            "returned": [
+              "caption-3"
+            ],
+            "top": [
+              {
+                "id": "caption-3",
+                "score": 0.30431170351268627,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-15",
+                "score": 0.18021975944809368,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-5",
+                "score": 0.16297914302585853,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-1",
+            "truth": [
+              "photo-1-6"
+            ],
+            "returned": [
+              "photo-1-6"
+            ],
+            "top": [
+              {
+                "id": "photo-1-6",
+                "score": 0.292269824444636,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-13-6",
+                "score": 0.1405859001638808,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.12582254546316254,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-3",
+            "truth": [
+              "photo-3-6"
+            ],
+            "returned": [
+              "photo-3-6"
+            ],
+            "top": [
+              {
+                "id": "photo-3-6",
+                "score": 0.2875168869064845,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.08304568226372726,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-1-6",
+                "score": 0.07683531429567116,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-5",
+            "truth": [
+              "photo-5-6"
+            ],
+            "returned": [
+              "photo-5-6"
+            ],
+            "top": [
+              {
+                "id": "photo-5-6",
+                "score": 0.459759329840266,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-9-6",
+                "score": 0.2049446253599729,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.16311343808953635,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-7",
+            "truth": [
+              "photo-7-6"
+            ],
+            "returned": [
+              "photo-7-6"
+            ],
+            "top": [
+              {
+                "id": "photo-7-6",
+                "score": 0.32389271977326217,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.19269393474813154,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-9-6",
+                "score": 0.1473780229978694,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-9",
+            "truth": [
+              "photo-9-6"
+            ],
+            "returned": [
+              "photo-9-6"
+            ],
+            "top": [
+              {
+                "id": "photo-9-6",
+                "score": 0.4097847600882248,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-5-6",
+                "score": 0.1896930832793182,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.15265921221177786,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-11",
+            "truth": [
+              "photo-11-6"
+            ],
+            "returned": [
+              "photo-11-6"
+            ],
+            "top": [
+              {
+                "id": "photo-11-6",
+                "score": 0.2999207961759692,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-7-6",
+                "score": 0.22855094870107434,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-1-6",
+                "score": 0.14060351093007067,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-13",
+            "truth": [
+              "photo-13-6"
+            ],
+            "returned": [
+              "photo-13-6"
+            ],
+            "top": [
+              {
+                "id": "photo-13-6",
+                "score": 0.44762168095660365,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-9-6",
+                "score": 0.12445318688071227,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-5-6",
+                "score": 0.11913331638705225,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-15",
+            "truth": [
+              "photo-15-6"
+            ],
+            "returned": [
+              "photo-15-6"
+            ],
+            "top": [
+              {
+                "id": "photo-15-6",
+                "score": 0.328349612392453,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-9-6",
+                "score": 0.13473728097139928,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-5-6",
+                "score": 0.12549725297074715,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-17",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-15-6",
+                "score": 0.22393842747837384,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-11-6",
+                "score": 0.14742921928873726,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-13-6",
+                "score": 0.14194977240078308,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-19",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-3-6",
+                "score": 0.13785750174017022,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-5-6",
+                "score": 0.08109223375998612,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-15-6",
+                "score": 0.050351200194532486,
+                "profile": "cross"
+              }
+            ]
+          }
+        ]
+      },
+      "test": {
+        "recallAt3": 0.9583333333333334,
+        "rawRecallAt3": 1,
+        "mrr": 0.951388888888889,
+        "noMatchFpr": 0.3333333333333333,
+        "precision": 0.7419354838709677,
+        "f1": 0.8363636363636363,
+        "positiveQueries": 24,
+        "noMatchQueries": 6,
+        "queries": [
+          {
+            "id": "photo-2-0",
+            "truth": [
+              "caption-2"
+            ],
+            "returned": [
+              "caption-2"
+            ],
+            "top": [
+              {
+                "id": "caption-2",
+                "score": 0.2835649348700944,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-14",
+                "score": 0.20713753104218083,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-8",
+                "score": 0.07805301831851649,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-2-18",
+            "truth": [
+              "caption-2"
+            ],
+            "returned": [
+              "caption-2"
+            ],
+            "top": [
+              {
+                "id": "caption-2",
+                "score": 0.2554067382520524,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-14",
+                "score": 0.2209218568126008,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.18269403398029874,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-4-0",
+            "truth": [
+              "caption-4"
+            ],
+            "returned": [
+              "caption-4"
+            ],
+            "top": [
+              {
+                "id": "caption-4",
+                "score": 0.3751024681351558,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-14",
+                "score": 0.14158308435153807,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-12",
+                "score": 0.13314222333994377,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-4-18",
+            "truth": [
+              "caption-4"
+            ],
+            "returned": [
+              "caption-4"
+            ],
+            "top": [
+              {
+                "id": "caption-4",
+                "score": 0.2911673607184711,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-14",
+                "score": 0.16221353695078206,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-12",
+                "score": 0.15352546962769417,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-6-0",
+            "truth": [
+              "caption-6"
+            ],
+            "returned": [
+              "caption-6"
+            ],
+            "top": [
+              {
+                "id": "caption-6",
+                "score": 0.26939919669692963,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-14",
+                "score": 0.08879024291944972,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-8",
+                "score": 0.06297572194254028,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-6-18",
+            "truth": [
+              "caption-6"
+            ],
+            "returned": [
+              "caption-6"
+            ],
+            "top": [
+              {
+                "id": "caption-6",
+                "score": 0.28373933503809745,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-4",
+                "score": 0.1281466599876609,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.12435939378995721,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-8-0",
+            "truth": [
+              "caption-8"
+            ],
+            "returned": [
+              "caption-8"
+            ],
+            "top": [
+              {
+                "id": "caption-8",
+                "score": 0.42697091520482583,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.2129896122319563,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-10",
+                "score": 0.20875703101616314,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-8-18",
+            "truth": [
+              "caption-8"
+            ],
+            "returned": [
+              "caption-16",
+              "caption-8"
+            ],
+            "top": [
+              {
+                "id": "caption-16",
+                "score": 0.27614986885722786,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-8",
+                "score": 0.2658805312436662,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-10",
+                "score": 0.21807855589259667,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-10-0",
+            "truth": [
+              "caption-10"
+            ],
+            "returned": [
+              "caption-10"
+            ],
+            "top": [
+              {
+                "id": "caption-10",
+                "score": 0.3271447348698899,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.23572797315985827,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-2",
+                "score": 0.13850549620690725,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-10-18",
+            "truth": [
+              "caption-10"
+            ],
+            "returned": [
+              "caption-16"
+            ],
+            "top": [
+              {
+                "id": "caption-16",
+                "score": 0.2974279137893224,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-8",
+                "score": 0.23516695761725034,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-10",
+                "score": 0.18880641111349375,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-12-0",
+            "truth": [
+              "caption-12"
+            ],
+            "returned": [
+              "caption-12"
+            ],
+            "top": [
+              {
+                "id": "caption-12",
+                "score": 0.3484676480878286,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.15282034857057974,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-4",
+                "score": 0.14290921438254067,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-12-18",
+            "truth": [
+              "caption-12"
+            ],
+            "returned": [
+              "caption-12"
+            ],
+            "top": [
+              {
+                "id": "caption-12",
+                "score": 0.3100128707357498,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-8",
+                "score": 0.18781425336220753,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-10",
+                "score": 0.18221481247004692,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-14-0",
+            "truth": [
+              "caption-14"
+            ],
+            "returned": [
+              "caption-14"
+            ],
+            "top": [
+              {
+                "id": "caption-14",
+                "score": 0.2937136356184551,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.1837190810224088,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-2",
+                "score": 0.1581129400336669,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-14-18",
+            "truth": [
+              "caption-14"
+            ],
+            "returned": [
+              "caption-14"
+            ],
+            "top": [
+              {
+                "id": "caption-14",
+                "score": 0.2986060610708197,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.2037533218770551,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-10",
+                "score": 0.1762419364337221,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-16-0",
+            "truth": [
+              "caption-16"
+            ],
+            "returned": [
+              "caption-16",
+              "caption-8"
+            ],
+            "top": [
+              {
+                "id": "caption-16",
+                "score": 0.29741804327387067,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-8",
+                "score": 0.2581723529721321,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-10",
+                "score": 0.1395751312494786,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-16-18",
+            "truth": [
+              "caption-16"
+            ],
+            "returned": [
+              "caption-16",
+              "caption-8"
+            ],
+            "top": [
+              {
+                "id": "caption-16",
+                "score": 0.330234130662197,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-8",
+                "score": 0.29247525760124365,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-10",
+                "score": 0.21885981966252654,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-18-0",
+            "truth": [],
+            "returned": [
+              "caption-12"
+            ],
+            "top": [
+              {
+                "id": "caption-12",
+                "score": 0.24441888560411945,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-14",
+                "score": 0.09501070503801538,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.07056628206730929,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-18-18",
+            "truth": [],
+            "returned": [
+              "caption-12"
+            ],
+            "top": [
+              {
+                "id": "caption-12",
+                "score": 0.2903247424657786,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-14",
+                "score": 0.14810141152204748,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-10",
+                "score": 0.13812821001887057,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-20-0",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "caption-10",
+                "score": 0.2203795990301825,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-8",
+                "score": 0.16665583641792245,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.1652655580039091,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "photo-20-18",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "caption-10",
+                "score": 0.23489983443714874,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-16",
+                "score": 0.16121440640101817,
+                "profile": "cross"
+              },
+              {
+                "id": "caption-8",
+                "score": 0.14917957772991233,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-2",
+            "truth": [
+              "photo-2-6"
+            ],
+            "returned": [
+              "photo-2-6"
+            ],
+            "top": [
+              {
+                "id": "photo-2-6",
+                "score": 0.3183036105949488,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.18082584626111078,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-12-6",
+                "score": 0.13042182714840078,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-4",
+            "truth": [
+              "photo-4-6"
+            ],
+            "returned": [
+              "photo-4-6"
+            ],
+            "top": [
+              {
+                "id": "photo-4-6",
+                "score": 0.3733147357014706,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-12-6",
+                "score": 0.13808543749381427,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.1010665151769862,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-6",
+            "truth": [
+              "photo-6-6"
+            ],
+            "returned": [
+              "photo-6-6"
+            ],
+            "top": [
+              {
+                "id": "photo-6-6",
+                "score": 0.26610923091401384,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-10-6",
+                "score": 0.09653748931096512,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-8-6",
+                "score": 0.09274700399122039,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-8",
+            "truth": [
+              "photo-8-6"
+            ],
+            "returned": [
+              "photo-8-6",
+              "photo-16-6"
+            ],
+            "top": [
+              {
+                "id": "photo-8-6",
+                "score": 0.42329683149267455,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.3034577419747632,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.13563222829613386,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-10",
+            "truth": [
+              "photo-10-6"
+            ],
+            "returned": [
+              "photo-10-6"
+            ],
+            "top": [
+              {
+                "id": "photo-10-6",
+                "score": 0.3136122112244379,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.18925906440609253,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-8-6",
+                "score": 0.18272854852886175,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-12",
+            "truth": [
+              "photo-12-6"
+            ],
+            "returned": [
+              "photo-12-6"
+            ],
+            "top": [
+              {
+                "id": "photo-12-6",
+                "score": 0.3549341460759649,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-4-6",
+                "score": 0.16333883634334825,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.13107372455440006,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-14",
+            "truth": [
+              "photo-14-6"
+            ],
+            "returned": [
+              "photo-14-6"
+            ],
+            "top": [
+              {
+                "id": "photo-14-6",
+                "score": 0.31671529956986216,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-2-6",
+                "score": 0.2124593295657065,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-4-6",
+                "score": 0.14913072115413376,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-16",
+            "truth": [
+              "photo-16-6"
+            ],
+            "returned": [
+              "photo-16-6",
+              "photo-8-6"
+            ],
+            "top": [
+              {
+                "id": "photo-16-6",
+                "score": 0.3183574124625403,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-8-6",
+                "score": 0.25066152611990633,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-10-6",
+                "score": 0.21814699867898923,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-18",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-12-6",
+                "score": 0.1991959986836306,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-14-6",
+                "score": 0.14221508860640306,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-4-6",
+                "score": 0.12359433142258876,
+                "profile": "cross"
+              }
+            ]
+          },
+          {
+            "id": "caption-20",
+            "truth": [],
+            "returned": [],
+            "top": [
+              {
+                "id": "photo-10-6",
+                "score": 0.2323911127707766,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-16-6",
+                "score": 0.19329514893345487,
+                "profile": "cross"
+              },
+              {
+                "id": "photo-8-6",
+                "score": 0.18521775313483707,
+                "profile": "cross"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

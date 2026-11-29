@@ -1,0 +1,21 @@
+import express, {type ErrorRequestHandler,type RequestHandler} from "express";
+import type {MatchableListing} from "../../shared/types/Matching";
+import {MatchingError,MatchingService} from "./services/matchingService";
+import {matchingRoutes,MATCHING_ROUTE_PREFIX} from "./routes/matchingRoutes";
+
+export function createApp(options:{service:MatchingService;authenticate:RequestHandler;demo?:boolean;listings?:MatchableListing[]}) {
+  const app=express();
+  app.disable("x-powered-by");
+  app.get("/api/health",(_req,res)=>res.json({ok:true,demo:!!options.demo,matchingMode:options.service.mode,
+    models:options.service.mode==="clip_qwen"?"local OpenCLIP + Qwen (loaded on demand)":"local OpenCLIP + detail rules"}));
+  // Only explicit local demo mode exposes its fixture catalog.
+  if(options.demo) app.get("/api/demo/listings",(_req,res)=>res.json({listings:options.listings??[],userId:"demo-user"}));
+  app.use(MATCHING_ROUTE_PREFIX,matchingRoutes(options.service,options.authenticate));
+  const errors:ErrorRequestHandler=(err,_req,res,_next)=>{
+    if(err instanceof MatchingError) {res.status(err.status).json({error:err.message});return;}
+    console.error(err instanceof Error?err.message:"Matching error");
+    res.status(500).json({error:"Matching request failed"});
+  };
+  app.use(errors);
+  return app;
+}

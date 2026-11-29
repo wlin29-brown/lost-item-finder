@@ -1,4 +1,5 @@
-import type { Listing } from "../../../../shared/types/Listing";
+import type { Listing } from "../../../shared/types/Listing";
+export {scorePair,cosine,metadataScore,DEFAULT_THRESHOLDS} from "./scoring";
 
 // Very simple baseline score for experimentation, not the final matching algorithm.
 export function scoreTextSimilarity(a: Listing, b: Listing): number {

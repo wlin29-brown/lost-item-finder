@@ -1,1 +1,1 @@
-export { mockListings } from "../../../shared/mocks/mockListings";
+export { mockListings } from "../../shared/mocks/mockListings";
