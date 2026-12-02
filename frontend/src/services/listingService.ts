@@ -7,6 +7,13 @@ import type { NewListingInput } from "./listingValidation";
 // Later this should call GET /api/listings and GET /api/listings/search instead.
 export async function getListings(): Promise<Listing[]> {
   return mockListings.filter((listing) => !listing.isResolved);
+
+// finds one listing by it's id, returns undefined if nothing matches
+// uses mock data for now. 
+// Uses mock data for now. Later this should call GET /api/listings/:id
+}
+export async function getListingById(id: string): Promise<Listing | undefined> {
+  return mockListings.find((listing) => listing.id === id);
 }
 
 export async function searchListingsMock(

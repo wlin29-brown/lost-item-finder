@@ -1,5 +1,38 @@
+import { useEffect, useState } from "react";
+import type { Listing } from "../../../shared/types/Listing";
+import { getListingById } from "../services/listingService";
+
+
 // TODO: Load a listing by route id and show its details.
 // Shared data shape: import Listing from shared/types/Listing.
-export function ItemDetailsPage() {
-  return <main><h1>Item details</h1></main>;
+export function ItemDetailsPage({ id }: {id: string}) {
+  const [listing, setListing] = useState<Listing | undefined>(undefined);
+  const [loading, setLoading] = useState<boolean>(true);
+
+useEffect(() => {
+  void getListingById(id).then((result) => {
+    setListing(result);
+    setLoading(false);
+  });
+}, [id]);
+
+  if (loading) {
+    return <main><p>Loading...</p></main>;
+  }
+
+  if (!listing) {
+    return <main><p>Sorry, item not found :(</p></main>;
+  }
+
+  return (
+    <main>
+      <h1>{listing.title}</h1>
+      <p>{listing.description}</p>
+      <p>{listing.category}</p>
+      <p>{listing.status}</p>
+      <p>{listing.location}</p>
+      <p>{listing.date}</p>
+      
+    </main>
+  );
 }
