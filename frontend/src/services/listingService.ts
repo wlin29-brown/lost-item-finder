@@ -1,15 +1,9 @@
-import type { Listing, ListingSearchFilters } from "../../../../shared/types/Listing";
-import { mockListings } from "../../../../shared/mocks/mockListings";
-import { searchListings } from "../../../../backend/src/search/combineFilters";
+import type { Listing } from "../../../shared/types/Listing";
 
-// Temporary mock-backed frontend service.
-// Later this should call GET /api/listings and GET /api/listings/search instead.
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+
 export async function getListings(): Promise<Listing[]> {
-  return mockListings.filter((listing) => !listing.isResolved);
-}
-
-export async function searchListingsMock(
-  filters: ListingSearchFilters
-): Promise<Listing[]> {
-  return searchListings(mockListings, filters);
+  const response = await fetch(`${API_BASE}/api/listings`);
+  if (!response.ok) throw new Error(`Could not load listings (${response.status})`);
+  return response.json() as Promise<Listing[]>;
 }

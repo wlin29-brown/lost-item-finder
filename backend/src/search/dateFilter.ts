@@ -1,4 +1,4 @@
-import type { Listing } from "../../../../shared/types/Listing";
+import type { Listing } from "../../../shared/types/Listing";
 
 export function filterByDateRange(
   listings: Listing[],

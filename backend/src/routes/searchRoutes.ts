@@ -1,5 +1,7 @@
-// Route contract for the Express API:
-// GET /api/listings/search?keyword=...&category=...&status=...&location=...&dateFrom=...&dateTo=...
-// The route should parse query parameters into ListingSearchFilters and call searchController.
-// Keep this file framework-neutral until the team confirms its Express app setup.
-export const SEARCH_LISTINGS_PATH = "/api/listings/search";
+import { Router } from "express";
+import { searchController } from "../controllers/searchController";
+
+const router = Router();
+router.get("/", searchController);
+
+export default router;

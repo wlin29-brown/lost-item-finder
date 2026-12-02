@@ -1,43 +1,103 @@
 import { useEffect, useState } from "react";
-import type { Listing, ListingSearchFilters } from "../../../../shared/types/Listing";
-import { getListings, searchListingsMock } from "../services/listingService";
+import type { Listing, ListingSearchFilters } from "../../../shared/types/Listing";
+import type { SearchListingsResponse } from "../../../shared/types/Search";
+import { searchListings } from "../services/searchService";
 import { SearchBar } from "../components/SearchBar";
 import { SearchFilters } from "../components/SearchFilters";
 
 export function BrowsePage() {
-  const [listings, setListings] = useState<Listing[]>([]);
   const [filters, setFilters] = useState<ListingSearchFilters>({});
+  const [results, setResults] = useState<Listing[]>([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    void getListings().then(setListings);
-  }, []);
+    const controller = new AbortController();
+    setLoading(true);
+    setError(null);
 
-  useEffect(() => {
-    void searchListingsMock(filters).then(setListings);
+    searchListings(filters, controller.signal)
+      .then((response: SearchListingsResponse) => {
+        setResults(response.listings);
+        setTotal(response.total);
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setError(err instanceof Error ? err.message : "Something went wrong.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
   }, [filters]);
 
+  function clearFilters() {
+    setFilters({});
+  }
+
   return (
-    <main>
-      <h1>Lost and Found</h1>
-      <p>Search items reported around Brown's campus.</p>
-      <SearchBar
-        value={filters.keyword ?? ""}
-        onChange={(keyword) => setFilters({ ...filters, keyword })}
-      />
-      <SearchFilters filters={filters} onChange={setFilters} />
-      <section aria-label="Listings">
-        {listings.length === 0 ? (
-          <p>No listings match those filters.</p>
-        ) : (
-          listings.map((listing) => (
-            <article key={listing.id}>
-              <h2>{listing.title}</h2>
-              <p>{listing.description}</p>
-              <p>{listing.status} · {listing.category} · {listing.location} · {listing.date}</p>
-            </article>
-          ))
+    <main className="page">
+      <header className="page-header">
+        <p className="eyebrow">BROWN UNIVERSITY</p>
+        <h1>Lost &amp; Found</h1>
+        <p>Search items reported around campus or narrow results with filters.</p>
+      </header>
+
+      <section className="search-panel" aria-label="Search lost and found listings">
+        <SearchBar
+          value={filters.keyword ?? ""}
+          onChange={(keyword) => setFilters((current) => ({ ...current, keyword }))}
+        />
+        <SearchFilters filters={filters} onChange={setFilters} />
+        <div className="search-actions">
+          <span className="result-count">
+            {loading ? "Searching…" : `${total} result${total === 1 ? "" : "s"}`}
+          </span>
+          <button className="clear-button" type="button" onClick={clearFilters}>
+            Clear filters
+          </button>
+        </div>
+      </section>
+
+      {error && <p className="error-message" role="alert">{error}</p>}
+
+      <section className="listing-grid" aria-label="Search results" aria-live="polite">
+        {!loading && !error && results.length === 0 && (
+          <div className="empty-state">
+            <h2>No matching listings</h2>
+            <p>Try a different keyword or remove one of your filters.</p>
+          </div>
         )}
+        {results.map((listing) => (
+          <ListingCard key={listing.id} listing={listing} />
+        ))}
       </section>
     </main>
+  );
+}
+
+function ListingCard({ listing }: { listing: Listing }) {
+  return (
+    <article className="listing-card">
+      {listing.imageUrl ? (
+        <img className="listing-image" src={listing.imageUrl} alt={listing.title} />
+      ) : (
+        <div className="image-placeholder" aria-hidden="true">No photo</div>
+      )}
+      <div className="listing-card-content">
+        <div className="listing-card-topline">
+          <span className={`status-pill ${listing.status}`}>{listing.status}</span>
+          <span className="category-label">{listing.category}</span>
+        </div>
+        <h2>{listing.title}</h2>
+        <p>{listing.description}</p>
+        <div className="listing-meta">
+          <span>{listing.location}</span>
+          <time dateTime={listing.date}>{listing.date}</time>
+        </div>
+      </div>
+    </article>
   );
 }
