@@ -1,4 +1,4 @@
-import type { Listing, ListingSearchFilters } from "../../../../shared/types/Listing";
+import type { Listing, ListingSearchFilters } from "../../../shared/types/Listing";
 import { keywordSearch } from "./keywordSearch";
 import { filterByCategory } from "./categoryFilter";
 import { filterByDateRange } from "./dateFilter";

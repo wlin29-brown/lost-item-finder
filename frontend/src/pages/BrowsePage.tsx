@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Listing, ListingSearchFilters } from "../../../../shared/types/Listing";
+import type { Listing, ListingSearchFilters } from "../../../shared/types/Listing";
 import { getListings, searchListingsMock } from "../services/listingService";
 import { SearchBar } from "../components/SearchBar";
 import { SearchFilters } from "../components/SearchFilters";
