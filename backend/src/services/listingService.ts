@@ -2,9 +2,10 @@ import type { Listing, ListingSearchFilters } from "../../../shared/types/Listin
 import { mockListings } from "../../../shared/mocks/mockListings";
 import { searchListings } from "../search/combineFilters";
 
-// Temporary in-memory implementation. Replace with Firestore calls later.
+// Temporary in-memory data source. Replace with Firestore without changing
+// the search controller or frontend response contract.
 export function getAllListings(): Listing[] {
-  return mockListings;
+  return mockListings.filter((listing) => !listing.isResolved);
 }
 
 export function getListingById(id: string): Listing | undefined {

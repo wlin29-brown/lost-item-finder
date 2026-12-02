@@ -1,4 +1,8 @@
-import type { ListingCategory, ListingSearchFilters, ListingStatus } from "../../../shared/types/Listing";
+import type {
+  ListingCategory,
+  ListingSearchFilters,
+  ListingStatus
+} from "../../../shared/types/Listing";
 
 interface SearchFiltersProps {
   filters: ListingSearchFilters;
@@ -14,12 +18,14 @@ export function SearchFilters({ filters, onChange }: SearchFiltersProps) {
   }
 
   return (
-    <section aria-label="Listing filters">
-      <label>
-        Category
+    <div className="filters">
+      <label className="field">
+        <span>Category</span>
         <select
           value={filters.category ?? "all"}
-          onChange={(event) => update("category", event.target.value as ListingCategory | "all")}
+          onChange={(event) =>
+            update("category", event.target.value as ListingCategory | "all")
+          }
         >
           <option value="all">All categories</option>
           <option value="electronics">Electronics</option>
@@ -32,11 +38,13 @@ export function SearchFilters({ filters, onChange }: SearchFiltersProps) {
         </select>
       </label>
 
-      <label>
-        Listing type
+      <label className="field">
+        <span>Listing type</span>
         <select
           value={filters.status ?? "all"}
-          onChange={(event) => update("status", event.target.value as ListingStatus | "all")}
+          onChange={(event) =>
+            update("status", event.target.value as ListingStatus | "all")
+          }
         >
           <option value="all">Lost and found</option>
           <option value="lost">Lost</option>
@@ -44,17 +52,17 @@ export function SearchFilters({ filters, onChange }: SearchFiltersProps) {
         </select>
       </label>
 
-      <label>
-        Location
+      <label className="field">
+        <span>Campus location</span>
         <input
           value={filters.location ?? ""}
-          placeholder="Search campus locations"
+          placeholder="e.g. SciLi, Main Green"
           onChange={(event) => update("location", event.target.value)}
         />
       </label>
 
-      <label>
-        From
+      <label className="field">
+        <span>From date</span>
         <input
           type="date"
           value={filters.dateFrom ?? ""}
@@ -62,14 +70,14 @@ export function SearchFilters({ filters, onChange }: SearchFiltersProps) {
         />
       </label>
 
-      <label>
-        To
+      <label className="field">
+        <span>To date</span>
         <input
           type="date"
           value={filters.dateTo ?? ""}
           onChange={(event) => update("dateTo", event.target.value)}
         />
       </label>
-    </section>
+    </div>
   );
 }
