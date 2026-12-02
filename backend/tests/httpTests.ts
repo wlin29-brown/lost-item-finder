@@ -40,5 +40,6 @@ describe("authenticated matching HTTP contract",()=>{
   });
   it("does not expose demo catalog by default",async()=>{
     expect((await fetch(`${base}/api/demo/listings`)).status).toBe(404);
+    expect((await fetch(`${base}/api/listings`,{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"})).status).toBe(404);
   });
 });

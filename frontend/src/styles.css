@@ -6,6 +6,14 @@
   text-rendering: optimizeLegibility;
 }
 * { box-sizing: border-box; }
+.app-nav { display: flex; gap: 12px; padding: 16px 20px; background: white; border-bottom: 1px solid #e5e2dc; }
+.app-nav button { padding: 8px 14px; cursor: pointer; }
+.demo-notice { margin: 12px 20px 0; color: #666; font-size: 13px; }
+main:not(.page) { max-width: 800px; margin: 32px auto; padding: 0 20px; }
+form label, [aria-label="Find matches"] > label { display: block; margin: 12px 0; }
+form input:not([type="radio"]), form textarea, form select { display: block; max-width: 100%; padding: 8px; }
+[aria-label="Matching results"] article { background: white; padding: 16px; margin: 12px 0; border: 1px solid #e5e2dc; border-radius: 12px; }
+[aria-label="Matching results"] img { object-fit: contain; }
 body { margin: 0; min-width: 320px; }
 button, input, select { font: inherit; }
 .page { width: min(1100px, calc(100% - 40px)); margin: 0 auto; padding: 56px 0 80px; }

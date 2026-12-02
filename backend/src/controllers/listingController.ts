@@ -6,7 +6,7 @@ export function getListingsController(_req: Request, res: Response): void {
 }
 
 export function getListingByIdController(req: Request, res: Response): void {
-  const listing = getListingById(req.params.id);
+  const listing = getListingById(String(req.params.id));
   if (!listing || listing.isResolved) {
     res.status(404).json({ error: "Listing not found." });
     return;

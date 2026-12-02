@@ -1,20 +1,20 @@
 import {LocalEmbeddingClient} from "./matching/embeddingClient";
 import {MatchingService} from "./services/matchingService";
-import {getAllListings} from "./services/listingService";
+import {getAllListings,getListingById} from "./services/listingService";
 import {matchingDemoListings} from "../../shared/mocks/matchingListings";
 import {createApp} from "./app";
 import {loadMatchingConfig} from "./matching/config";
 import {LocalQwenProvider} from "./matching/localQwenProvider";
 
 const demo=process.argv.includes("--demo");
-const listings=demo?[...getAllListings(),...matchingDemoListings]:getAllListings();
+const listings=()=>demo?[...getAllListings(),...matchingDemoListings]:getAllListings();
 const encoder=new LocalEmbeddingClient();
 const config=loadMatchingConfig();
 // Default mode creates no Qwen provider, opens no model connection, starts no process.
 const qwen=config.mode==="clip_qwen"?new LocalQwenProvider(config.qwen):undefined;
-const service=new MatchingService({get:async id=>listings.find(x=>x.id===id),listVisible:async()=>listings},encoder,undefined,
+const service=new MatchingService({get:async id=>getListingById(id)??(demo?matchingDemoListings.find(x=>x.id===id):undefined),listVisible:async()=>listings()},encoder,undefined,
   qwen?{verifier:qwen,candidateK:config.qwen.candidateK}:undefined);
-const app=createApp({service,demo,listings,authenticate:(_req,res,next)=>{
+const app=createApp({service,demo,getDemoListings:listings,authenticate:(_req,res,next)=>{
   if(demo){res.locals.userId="demo-user";next();}
   else res.status(503).json({error:"Firebase authentication is not configured. Mount matchingRoutes with verifyFirebaseToken in the production app."});
 }});

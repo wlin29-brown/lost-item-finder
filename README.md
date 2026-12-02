@@ -18,14 +18,34 @@ cd 'D:\work_space\CSCI 1340\lost-item-finder-matching'
 npm run dev
 ```
 
-打开 <http://127.0.0.1:5173>。选择示例 Listing，点击 **Find Matches**。
+打开 <http://127.0.0.1:5173>，默认进入 partner 的新版 **Browse** 搜索页面。
+导航栏 **Report an item** 使用原创建表单；发布后回到 Browse，可以搜索新物品并点击自己物品卡片的 **Find matches**。
+导航栏 **Find matches** 保留之前的匹配演示：选择示例 Listing，点击 **Find Matches**。
 可试文字背包、纯图片鸭子、纯文字汽车和无匹配瑜伽垫。新阈值下，汽车的正确跨模态候选也会被拒绝；这是降低误报的漏召回代价，详见报告。
 新增两个 AirPods 示例：蓝鲸贴纸描述可匹配；绿色恐龙贴纸且无正确候选时会因细节冲突返回无匹配。
 首个请求加载模型会较慢，后续复用同一 Python 进程和向量缓存。
 退出使用 Ctrl+C。API 监听 `127.0.0.1:3001`。
 
 这是**明确启用的本地 demo 模式**，使用固定 `demo-user` 和 mock listings。
-partner 的 Firebase、上传和发布功能仍未完成，本次没有冒充真实登录或真实 Firestore 数据。
+发布表单现在调用 demo API，搜索和匹配共同读取后端内存数据；浏览器刷新不会丢失，**重启后端会清空新增记录**。
+Firebase 登录、持久化、文件上传和编辑接口仍未接入；图片链接不是文件上传。远程图片是否能参与模型匹配仍受下文的存储域名白名单限制。
+
+## 2026-12-02 远端分支整合
+
+远端 `main` 仍是 `552b54d`。本地 `integrate/latest-matching` 合入：
+
+- `origin/search` / `4ad185d`：搜索 API、筛选、搜索页面及样式。
+- `origin/dwayne/create-listing-page` / `77f132b`：创建表单和输入验证。
+
+保留现有 Listing 字段和搜索响应结构。Browse 仅增加自己物品的匹配按钮；创建表单保留字段和布局，服务层从浏览器 mock 改为 `POST /api/listings`，补充提交失败提示。
+`createApp` 挂载新版搜索/详情路由；POST 只在显式 demo 模式启用，ownerId 由服务端决定。匹配 repository 每次读取当前数据，避免只读取启动快照导致新物品不可见。
+前后端共用 `shared/listingValidation.ts`，原前端验证文件保留为转导出入口。修复新版关键词分词的转义问题，并纳入其 `*.test.ts` 测试。
+
+默认仍为 `clip_rules`，CLIP、细节冲突规则、阈值保持原配置，Qwen 开关保留。原本的 `feat/local-matching` 分支仍可用于对照。
+统一启动继续使用根目录 `npm run dev`。若单独从 `frontend` 启动 Vite，后端仍需根目录 `npm run dev:api`；开发代理会转发 `/api` 到本机 3001。
+
+本轮验证：70 项 Vitest 测试、5 项 Playwright 浏览器测试、根目录构建及前后端独立 TypeScript 检查通过。
+浏览器测试使用真实本地 CLIP，包含原有图文样例、细节冲突拒绝、发布后刷新/搜索/匹配及发布失败重试。未修改匹配打分，也未重新进行质量基准调参或 Qwen 性能评估。
 
 ## 切换匹配方案与超参数
 

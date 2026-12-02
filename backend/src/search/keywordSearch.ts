@@ -5,7 +5,7 @@ import type { Listing } from "../../../shared/types/Listing";
  * status, and location. Every query word must match somewhere in the listing.
  */
 export function keywordSearch(listings: Listing[], keyword?: string): Listing[] {
-  const terms = keyword?.trim().toLocaleLowerCase().split(/\\s+/).filter(Boolean) ?? [];
+  const terms = keyword?.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean) ?? [];
   if (terms.length === 0) return listings;
 
   return listings.filter((listing) => {

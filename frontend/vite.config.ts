@@ -1,12 +1,15 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import {fileURLToPath} from "node:url";
 
 export default defineConfig({
-  plugins: [react()],
+  publicDir: fileURLToPath(new URL("../public", import.meta.url)),
+  esbuild: {jsx: "automatic"},
   server: {
     port: 5173,
+    host: "127.0.0.1",
+    fs: {allow: [".."]},
     proxy: {
-      "/api": "http://localhost:3001"
+      "/api": process.env.MATCH_API_URL ?? "http://127.0.0.1:3001"
     }
   }
 });
