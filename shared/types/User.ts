@@ -8,4 +8,5 @@ export interface User {
 export interface AuthenticatedRequestUser {
   uid: string;
   email: string;
+  emailVerified: boolean;
 }
