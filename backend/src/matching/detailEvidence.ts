@@ -6,8 +6,8 @@ export type DetailFacts = Partial<Record<DetailField,DetailValue[]>>;
 export interface DetailConflict {field:DetailField;left:DetailValue;right:DetailValue}
 export interface DetailComparison {compared:number;conflicts:DetailConflict[]}
 
-// Deliberately bounded English extraction. Unknown/ambiguous facts never become
-// negative evidence. This does not infer attributes from image embeddings.
+
+
 const colors:Record<string,string>={black:"black",white:"white",red:"red",blue:"blue",navy:"blue",green:"green",yellow:"yellow",orange:"orange",purple:"purple",violet:"purple",pink:"pink",brown:"brown",tan:"brown",gray:"gray",grey:"gray",silver:"silver",gold:"gold",golden:"gold",beige:"beige",teal:"teal",turquoise:"teal"};
 const anchors:Record<string,string>={
   backpack:"body",rucksack:"body",bag:"body",bottle:"body",flask:"body",headphones:"body",earphones:"body",earbuds:"body",airpods:"body",buds:"body",charger:"body",adapter:"body",umbrella:"body",wallet:"body",notebook:"body",mug:"body",cup:"body",watch:"body",wristwatch:"body",keys:"body",keyring:"body",jacket:"body",coat:"body",laptop:"body",phone:"body",smartphone:"body",suitcase:"body",luggage:"body",camera:"body",mouse:"body",keyboard:"body",gloves:"body",scarf:"body",lunchbox:"body",skateboard:"body",shoes:"body",sneakers:"body",hat:"body",helmet:"body",bicycle:"body",bike:"body",speaker:"body",tablet:"body",kettle:"body",body:"body",
@@ -28,7 +28,7 @@ export function extractDetails(listing:Pick<MatchableListing,"title"|"descriptio
     facts[field]=values;
   };
   const text=[listing.title,listing.description].filter(Boolean).join(". ");
-  // Work within clauses to avoid assigning a bag's color to a sticker or case.
+
   for(const original of text.split(/[.;,\n]/)) {
     const clause=normalize(original);if(!clause||uncertain.test(clause))continue;
     const tokens=clause.split(" ");
@@ -38,24 +38,24 @@ export function extractDetails(listing:Pick<MatchableListing,"title"|"descriptio
       const color=colors[tokens[i]];
       if(!color||negated(i))continue;
       let scope:string|undefined;
-      // Attributive: "black Sony headphones", "purple silicone case".
+
       for(let j=i+1;j<=Math.min(i+6,tokens.length-1);j++) {
         if(boundary.has(tokens[j]))break;
         if(anchors[tokens[j]]) {
-          // Motifs are not the primary object in "red bicycle drawing".
+
           scope=anchors[tokens[j]];
           if(motifAliases[tokens[j]]&&["drawing","illustration","sticker","decal","logo","patch","badge"].includes(tokens[j+1]))scope="mark";
           break;
         }
       }
-      // Predicative: "case is blue", "fox badge in red". Only a short link is allowed.
+
       if(!scope) for(let j=i-1;j>=Math.max(0,i-4);j--) {
         if(anchors[tokens[j]]) {scope=anchors[tokens[j]];break;}
         if(!["is","was","in","painted","colored","coloured","a","the"].includes(tokens[j]))break;
       }
       if(scope)addAt(`${scope}.color`,color,i);
     }
-    // Compare sticker motifs only when the same kind of identifying mark is explicit.
+
     for(let i=0;i<tokens.length;i++) if(anchors[tokens[i]]==="mark"&&!negated(i)) {
       add("mark.presence","present",original.trim());
       for(let j=Math.max(0,i-3);j<=Math.min(tokens.length-1,i+3);j++) {
@@ -70,7 +70,7 @@ export function extractDetails(listing:Pick<MatchableListing,"title"|"descriptio
         if(tokens.slice(Math.max(0,i-3),i).some(w=>["for","fits","compatible"].includes(w)))continue;
         const after=tokens.slice(i+words.length,i+words.length+7);
         const firstAnchor=after.find(w=>anchors[w]);
-        // A fruit sticker or a logo is not the manufacturer of the object.
+
         const implicit=phrase==="airpods"||phrase==="galaxy buds";
         if((implicit&&(!firstAnchor||!["mark"].includes(anchors[firstAnchor]))) || (firstAnchor&&anchors[firstAnchor]==="body"))add("brand",brand,original.trim());
         else if(i>0&&["by","brand"].includes(tokens[i-1]))add("brand",brand,original.trim());
@@ -83,7 +83,7 @@ export function extractDetails(listing:Pick<MatchableListing,"title"|"descriptio
     }
     const initials=clause.match(/\b(?:initials|letters) ([a-z]{1,4})\b/)??clause.match(/\b([a-z]{2,4}) (?:stamped|embossed|engraved)\b/);
     if(initials&&!['the','are','has','with'].includes(initials[1]))addAt("initials",initials[1],tokens.indexOf(initials[1]));
-    // Only explicit connector standards, not generic electrical or geometric words.
+
     for(const [pattern,value] of [[/\busb c\b/,"usb-c"],[/\bmicro usb\b/,"micro-usb"],[/\blightning (?:connector|plug|cable)\b/,"lightning"]] as const)
       if(pattern.test(clause)&&!clause.includes("not "))add("connector",value,original.trim());
   }
@@ -95,7 +95,7 @@ export function compareDetails(a:Pick<MatchableListing,"title"|"description">,b:
   let compared=0;
   for(const field of Object.keys(left) as DetailField[]) {
     const x=left[field],y=right[field];
-    // Multiple colors/motifs/brands in a slot are ambiguous, not a contradiction.
+
     if(x?.length!==1||y?.length!==1)continue;
     compared++;if(x[0].value!==y[0].value)conflicts.push({field,left:x[0],right:y[0]});
   }

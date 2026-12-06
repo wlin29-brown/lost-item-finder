@@ -26,8 +26,8 @@ export function metrics(rows: ScoredCase[], threshold: number) {
     positiveQueries:positive,noMatchQueries:negative,queries};
 }
 
-// Validation only. Ties prefer fewer no-match false alarms, then a higher threshold.
-// 1.01 permits rejecting all candidates when a constraint cannot otherwise be met.
+
+
 export function selectThreshold(validation: ScoredCase[], maxNoMatchFpr=1) {
   let best: {threshold:number;metrics:ReturnType<typeof metrics>} | undefined;
   for(let n=0;n<=101;n++) {

@@ -14,7 +14,7 @@ await fs.mkdir("evaluation/results",{recursive:true});
 try {
   const input=[...rows.values()],start=performance.now();
   const encoded=await client.encode(input),coldSeconds=(performance.now()-start)/1000;
-  // Missing fixtures must fail the experiment, never silently change its modality.
+
   for(let i=0;i<input.length;i++) {
     const e=encoded[i];assert.equal(e.id,input[i].id);assert.deepEqual(e.warnings,[]);
     assert.equal(e.text?.length??0,input[i].description||input[i].title?512:0);
@@ -26,7 +26,7 @@ try {
   const embeddings=new Map(encoded.map(x=>[x.id,x]));
   const ranked=(cases:Case[],profile:EvidenceProfile):ScoredCase[]=>cases.map(c=>({id:c.id,kind:c.kind,truth:c.truth,
     ranked:c.gallery.map(x=>{
-      // Preserve the reproducible CLIP-only baseline after adding detail verification.
+
       const match=scorePair(c.query,x,embeddings.get(c.query.id)!,embeddings.get(x.id)!,undefined,{enabled:false});
       assert(match);assert.equal(match.profile,profile);
       return {id:x.id,score:match.score,sameClass:!!classes.get(c.query.id)&&classes.get(c.query.id)===classes.get(x.id)};

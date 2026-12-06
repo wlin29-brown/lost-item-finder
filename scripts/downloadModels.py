@@ -1,4 +1,4 @@
-"""Explicit one-time download to .cache; runtime is offline by default."""
+
 import os
 import sys
 from pathlib import Path

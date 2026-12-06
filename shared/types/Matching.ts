@@ -1,13 +1,13 @@
 import type { Listing } from "./Listing";
 
-// Matching accepts incomplete evidence; publishing rules can remain stricter.
+
 export type MatchableListing = Pick<Listing, "id" | "status" | "isResolved" | "ownerId"> &
   Partial<Pick<Listing, "title" | "description" | "category" | "date" | "location" | "imageUrl" | "createdAt">>;
 export type EvidenceProfile = "text" | "image" | "text_image" | "cross";
 export type MatchingMode = "clip_rules" | "clip_qwen";
 export interface ItemEmbedding {
   id: string;
-  // Both encoders belong to the same local OpenCLIP model (512 dimensions).
+
   text: number[] | null;
   image: number[] | null;
   warnings: string[];

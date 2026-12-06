@@ -1,7 +1,7 @@
 import type { Listing } from "../../../shared/types/Listing";
 export {scorePair,cosine,metadataScore,DEFAULT_THRESHOLDS} from "./scoring";
 
-// Very simple baseline score for experimentation, not the final matching algorithm.
+
 export function scoreTextSimilarity(a: Listing, b: Listing): number {
   const words = (value: string) =>
     new Set(value.toLocaleLowerCase().split(/[^a-z0-9]+/).filter(Boolean));

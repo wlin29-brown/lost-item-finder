@@ -4,8 +4,8 @@ import { searchListings } from "../search/combineFilters";
 import {randomUUID} from "node:crypto";
 import type {NewListingInput} from "../../../shared/listingValidation";
 
-// Temporary in-memory data source. Replace with Firestore without changing
-// the search controller or frontend response contract.
+
+
 export function getAllListings(): Listing[] {
   return mockListings.filter((listing) => !listing.isResolved);
 }

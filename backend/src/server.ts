@@ -11,7 +11,7 @@ const demo=process.argv.includes("--demo");
 const listings=()=>demo?[...getAllListings(),...matchingDemoListings]:getAllListings();
 const encoder=new LocalEmbeddingClient();
 const config=loadMatchingConfig();
-// Default mode creates no Qwen provider, opens no model connection, starts no process.
+
 const qwen=config.mode==="clip_qwen"?new LocalQwenProvider(config.qwen):undefined;
 const service=new MatchingService({get:async id=>getListingById(id)??(demo?matchingDemoListings.find(x=>x.id===id):undefined),listVisible:async()=>listings()},encoder,undefined,
   qwen?{verifier:qwen,candidateK:config.qwen.candidateK}:undefined);

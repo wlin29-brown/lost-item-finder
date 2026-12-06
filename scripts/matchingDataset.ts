@@ -32,8 +32,8 @@ for(const f of families) {
 }
 assert(!families.filter(x=>x.split==="test").some(x=>families.some(y=>y.split==="validation"&&y.family===x.family)));
 
-// Shared fixed gallery; odd/even query object identities are held out across splits.
-// Gallery distractors overlap. No fine-tuning or test-based threshold selection.
+
+
 const objectClass:Record<number,string>={1:"duck",2:"wood",3:"car",4:"cat",5:"medicine_box",6:"car",7:"wood",8:"bottle",9:"medicine_box",10:"container",11:"wood",12:"vessel",13:"pig",14:"fitting",15:"container",16:"bottle",17:"vessel",18:"vessel",19:"car",20:"container"};
 for(let n=1;n<=20;n++) {
   put({...base,id:`caption-${n}`,description:captions[n]},objectClass[n]);

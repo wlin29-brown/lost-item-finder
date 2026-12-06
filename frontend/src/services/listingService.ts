@@ -11,7 +11,7 @@ export async function getListings(): Promise<Listing[]> {
   return response.json() as Promise<Listing[]>;
 }
 
-// Keep the form's existing call signature; storage now lives in the demo API.
+
 export async function createListingMock(input: NewListingInput, _ownerId?: string): Promise<Listing> {
   const token=await getIdToken();
   const response = await fetch(`${API_BASE}/api/listings`, {method:"POST",

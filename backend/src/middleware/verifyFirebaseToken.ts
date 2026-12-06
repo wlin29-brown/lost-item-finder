@@ -41,7 +41,7 @@ export function makeVerifyFirebaseToken(verifyIdToken: VerifyIdToken): RequestHa
   };
 }
 
-// Preserve the matching API's existing middleware factory and Brown checks.
+
 export function verifyFirebaseToken(verify: VerifyIdToken): RequestHandler {
   const authenticate=makeVerifyFirebaseToken(verify);
   return (req,res,next)=>authenticate(req,res,error=>{

@@ -45,7 +45,7 @@ export class QwenVerifier {
       if(relative===".."||relative.startsWith(`..${path.sep}`)||path.isAbsolute(relative))throw new Error("Qwen image outside image root");
       if((await fs.stat(filename)).size>8*1024*1024)throw new Error("Qwen image exceeds 8MB");
       const bytes=await fs.readFile(filename);if(bytes.length>8*1024*1024)throw new Error("Qwen image exceeds 8MB");
-      // Read current bytes: an edited image must not reuse the old file-path cache.
+
       images.push(bytes.toString("base64"));
     }
     return {role:"user",content:`Listing ${label}: ${text}${images.length?"\nThe attached image belongs to this listing.":"\nNo image supplied."}`, ...(images.length?{images}:{})};

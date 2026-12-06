@@ -1,128 +1,123 @@
-# CLIP + 细节冲突检查：第二轮测试
+# CLIP with explicit detail conflicts: second evaluation
 
-运行日期：2026-11-28。模型仍为本地 CPU OpenCLIP `ViT-B-32 / laion2b_s34b_b79k`。
-新增部分是本地 TypeScript 规则，没有调用 LLM、远程 API，也没有重新训练 CLIP。
+Run date: 2026-11-28. The model remains local CPU OpenCLIP `ViT-B-32 / laion2b_s34b_b79k`.
+The addition is a local TypeScript rule system, without an LLM, remote API, or CLIP retraining.
 
-## 本轮结论
+## Findings
 
-原困难文字测试中的无匹配误报从 **11/12 降至 0/12**，正确匹配召回保持 **12/12**。
-新增 6 类物品的 36 个场景中，正确匹配召回保持 **16/18**；明确存在细节区别的无匹配查询误报从 **4/12 降到 0/12**。
-但故意设置的 6 个“不同实物、完全相同描述”的无匹配查询仍全部误报。
+On the original difficult-text test set, no-match false positives fell from 11/12 to 0/12, while correct-match recall remained 12/12.
+Across 36 new scenarios from six categories, recall remained 16/18. False positives on explicitly distinguishable absent items fell from 4/12 to 0/12.
+All six deliberately indistinguishable absent objects with identical descriptions still produced false positives.
 
-这说明显式冲突检查可以减少一部分 CLIP 的错误，**不说明能可靠确认物品身份，也不说明已获得真实环境的零误报率**。
-旧测试的错误已经影响本轮设计，所以现在将它作为回归集；新增集也由同一开发者人工构造，不能替代外部盲测。
+Explicit conflict checks reduce some CLIP errors, but do not reliably confirm physical identity or establish a real-world zero false-positive rate.
+Earlier test failures informed this design, so the old set is now a regression set. The new authored set is not an external blind benchmark either.
 
-## 实现方式
-
-```text
-文字 / 图片 → 本地 CLIP 的两个 encoder → 基础相似度与元数据分数
-文字描述 → 本地规则提取明确细节 → 比较同一属性的冲突
-基础分数 − 冲突扣分 → 原 profile 阈值 → 排序 → Top-K / 无匹配
-```
-
-`backend/src/matching/detailEvidence.ts` 提取以下有限英文词汇/句式支持的属性：
-
-- 品牌：例如 Apple/AirPods、Samsung/Galaxy Buds、Sony、Canon 等明确名称与部分别名。
-- 颜色按部位区分：主体、贴纸/图案、保护套、肩带、内衬、拉链、帽兜、把手、瓶盖、线缆、表盘等。
-- 贴纸/图案的已知主题及是否明确没有贴纸；支持 moon/crescent、bike/bicycle、rabbit/bunny 等别名。
-- 明确标注的尺码、姓名首字母，以及 USB-C/micro-USB/Lightning 等连接标准。
-
-只有双方对**同一属性**都存在一个明确值，而且不同，才计为冲突：
-
-- 蓝色瓶身与红色瓶盖不是冲突；蓝色瓶盖与红色瓶盖才是。
-- 一方未写品牌、贴纸、颜色，不扣分。
-- 多色、多个品牌、`maybe` / `or` 等不确定描述不据此扣分。
-- 未识别词汇、中文、复杂指代、图片中未被文字描述的细节均不猜测。
-- 规则不是完整语法分析器；可能漏掉属性或错误归属部位。不同照片/描述也可能记录了变化后的贴纸或配件。
-
-保留之前的 profile 阈值，不提高阈值来制造改善：
+## Implementation
 
 ```text
-text = 0.78, image = 0.82, text_image = 0.80, cross = 0.32
-penalty = min(0.40, 0.20 × 明确冲突的属性数)
-score = max(-1, baseScore − penalty)
+Text / images -> local CLIP encoders -> content similarity and metadata score
+Text descriptions -> explicit-detail rules -> comparable-attribute conflicts
+Base score - conflict penalty -> existing profile threshold -> ranked results or no match
 ```
 
-同一贴纸的颜色和主题可计为两个冲突，但总扣分封顶 0.40；这是一条可解释的启发式，不是假设属性统计独立的概率模型。
-没有冲突不会加分，缺失细节不会扣分。固定阈值下，这层规则只能保持或减少召回，不能恢复原本已被 CLIP 阈值漏掉的物品。
-`RankedMatch` 现在返回 `baseScore`、调整后 `score`、`detailEvidence.compared`、`penalty` 及双方原文证据。
+`backend/src/matching/detailEvidence.ts` uses a bounded English vocabulary and patterns to extract:
 
-真实 HTTP 示例：绿色恐龙贴纸 AirPods 对蓝鲸贴纸 AirPods，基础分数 **0.8386**，颜色与主题两个冲突扣 **0.40**，最终 **0.4386 < 0.78**，返回无匹配。
+- Explicit brands and selected aliases, including Apple/AirPods, Samsung/Galaxy Buds, Sony, and Canon.
+- Component-specific colors: body, sticker/pattern, case, strap, lining, zipper, hood, handle, cap, cable, and dial.
+- Known sticker/pattern subjects and explicit absence of stickers; aliases include moon/crescent, bike/bicycle, and rabbit/bunny.
+- Explicit sizes, initials, and USB-C/micro-USB/Lightning connector standards.
 
-## 参数选择与实验隔离
+A conflict requires one unambiguous value on each side for the same attribute, with different values.
+A blue body and red cap do not conflict; a blue cap and red cap do.
+Missing attributes do not incur penalties. Multiple colors/brands and uncertain statements such as "maybe" or "or" are not used as definite conflicts.
+Unknown vocabulary, unsupported languages, complex references, and details visible only in photographs are not guessed.
+This is not a full parser: it can miss attributes or attach them to the wrong component. Stickers and accessories can also change over time.
 
-- 仅使用原文字参考集与困难文字集的 validation：16 个有匹配、14 个无匹配查询。
-- 冲突扣分候选为 0、0.04、0.08、0.12、0.16、0.20、0.24、0.28、0.32、0.40，封顶值固定为 0.40。
-- 要求 validation 召回相比未加规则最多下降 5 个百分点，再最大化返回候选的 F1；平分时先低误报率，再选较小扣分。
-- 选出每个属性冲突扣 **0.20**。validation 召回保持 **15/16**，无匹配误报 **8/14 → 4/14**，Precision **51.7% → 75.0%**。
-- 没有用回归 test 或新增集调这个参数，没有根据本轮 test 错误继续改规则。
-- 364 条输入、80 张照片，合计 496 个检索场景、8,208 个候选对。所有图像可读取，向量均经过 512 维检查。
-- `detail-aware.json` 保存提取器、数据集和阈值文件的 SHA256，方便确认本次运行对应的版本。
+The existing profile thresholds remain unchanged:
 
-## 回归集结果
+```text
+text=0.78, image=0.82, text_image=0.80, cross=0.32
+penalty = min(0.40, 0.20 x number of explicit attribute conflicts)
+score = max(-1, baseScore - penalty)
+```
 
-Recall@3 为阈值过滤后的召回率；无匹配误报以查询为单位；Precision 以返回候选为单位。
+Sticker color and subject can count as two conflicts, but the total penalty is capped at 0.40.
+This is an interpretable heuristic, not a probability model assuming independent attributes.
+Agreement does not boost scores; missing details do not reduce them.
+With fixed thresholds, the rules can only retain or reduce recall, not recover candidates already rejected by CLIP.
 
-| 场景 | 正确召回：CLIP → 加细节 | 无匹配误报：CLIP → 加细节 | Precision：CLIP → 加细节 |
+`RankedMatch` includes `baseScore`, adjusted `score`, and `detailEvidence` with compared attributes, penalty, and source evidence.
+A real HTTP example compares green-dinosaur AirPods against blue-whale AirPods: base score 0.8386 minus two conflicts totaling 0.40 yields 0.4386, below 0.78, so no match is returned.
+
+## Parameter selection and isolation
+
+- Only reference and difficult-text validation queries were used: 16 positive and 14 absent.
+- Candidate penalties were 0, 0.04, 0.08, 0.12, 0.16, 0.20, 0.24, 0.28, 0.32, and 0.40, with the cap fixed at 0.40.
+- Selection allowed at most a five-percentage-point validation recall decrease, then maximized candidate F1. Ties favored fewer false positives and then a smaller penalty.
+- The selected penalty was 0.20 per conflicting attribute. Validation recall stayed 15/16, no-match false positives fell from 8/14 to 4/14, and precision rose from 51.7% to 75.0%.
+- Neither regression test nor new diagnostic results selected this parameter; rules were not revised again in response to this run's test failures.
+- The evaluation contained 364 inputs, 80 photographs, 496 retrieval scenarios, and 8,208 candidate pairs. All images were readable and all embeddings passed 512-dimensional checks.
+- `detail-aware.json` records SHA256 fingerprints for the extractor, datasets, and thresholds used in that historical run.
+
+## Regression results
+
+Recall@3 is measured after threshold filtering. No-match false positives are query-level; precision is candidate-level.
+
+| Suite | Recall: CLIP -> rules | No-match false positives: CLIP -> rules | Precision: CLIP -> rules |
 |---|---:|---:|---:|
-| 原文字参考集 | 4/4 → 4/4 | 0/2 → 0/2 | 80.0% → 80.0% |
-| 同类困难文字 | **12/12 → 12/12** | **11/12 → 0/12** | **38.7% → 85.7%** |
-| 图片 ↔ 图片 | 19/30 → 19/30 | 1/30 → 1/30 | 90.5% → 90.5% |
-| 图片 ↔ 文字 | 9/40 → 9/40 | 1/40 → 1/40 | 81.8% → 81.8% |
-| 双方都有图文 | 24/30 → 24/30 | 0/30 → 0/30 | 100% → 100% |
+| Original text reference | 4/4 -> 4/4 | 0/2 -> 0/2 | 80.0% -> 80.0% |
+| Difficult same-category text | 12/12 -> 12/12 | 11/12 -> 0/12 | 38.7% -> 85.7% |
+| Image to image | 19/30 -> 19/30 | 1/30 -> 1/30 | 90.5% -> 90.5% |
+| Image/text cross-modal | 9/40 -> 9/40 | 1/40 -> 1/40 | 81.8% -> 81.8% |
+| Text and images on both sides | 24/30 -> 24/30 | 0/30 -> 0/30 | 100% -> 100% |
 
-图片与跨模态不变是预期行为：这层规则没有从图片中提取颜色、品牌或贴纸。
-困难文字集虽然没有无匹配误报，但两个有正确答案的查询仍各返回一个错误候选（充电器、夹克）。
-例如一方没写线缆颜色或内衬的表述没有被规则识别，就不会据此处罚，因此 Precision 仍不到 100%。
+Image and cross-modal results are unchanged because these rules do not extract attributes from photographs.
+Two difficult-text positive queries still return an incorrect charger or jacket alongside the correct object.
+Missing cable color or an unrecognized lining description receives no penalty, so precision remains below 100%.
 
-## 新增诊断集
+## New diagnostic set
 
-`fresh-details.json` 包含相机、鼠标、行李箱、头盔、音箱、鞋子 6 类，每类 3 个候选。
-每类 2 个改写正例、1 个缺少部分细节的正例、2 个细节明确不同的无匹配例，以及 1 个不可凭文字区分的无匹配例。
+`fresh-details.json` covers cameras, mice, suitcases, helmets, speakers, and shoes, with three candidates per category.
+Each category has two positive paraphrases, one partial-description positive, two explicitly different absent objects, and one different physical object with an identical description.
 
-| 子集 | CLIP-only | 加细节 |
+| Subset | CLIP-only | With detail rules |
 |---|---:|---:|
-| 改写正例召回 | 12/12 | 12/12 |
-| 缺少部分细节的正例召回 | 4/6 | 4/6 |
-| 全部正例召回 | **16/18（88.9%）** | **16/18（88.9%）** |
-| 细节明确不同的无匹配误报 | **4/12** | **0/12** |
-| 文字完全相同、实物不同的无匹配误报 | **6/6** | **6/6** |
-| 合并全部无匹配查询的误报 | 10/18 | **6/18（33.3%）** |
-| 全部返回候选的 Precision | 57.1% | 72.7% |
+| Positive paraphrase recall | 12/12 | 12/12 |
+| Partial-description recall | 4/6 | 4/6 |
+| All-positive recall | 16/18 (88.9%) | 16/18 (88.9%) |
+| Explicitly distinguishable absent false positives | 4/12 | 0/12 |
+| Identical-description absent false positives | 6/6 | 6/6 |
+| All-absent false positives | 10/18 | 6/18 (33.3%) |
+| Returned-candidate precision | 57.1% | 72.7% |
 
-缺少细节的相机和鞋子查询仍被原 CLIP 阈值漏掉，两种方法一致。
-不可区分组的 ground truth 故意设为另一个实物；模型实际收到的描述与 gallery 完全相同。
-更大的模型也无法凭不存在的信息确认区别，需要更多照片、刻字/序列号、持有物品者的核验等新证据。
-此集较模板化，不能将其中的改善泛化为任意英文或自然用户描述上的同等效果。
+Partial camera and shoe descriptions remain below the original CLIP threshold in both methods.
+Indistinguishable cases intentionally label a different physical object despite identical input descriptions.
+A larger model cannot recover information that is absent; extra photographs, engraving/serial numbers, or confirmation from the holder are needed.
+The template-like diagnostic set does not establish equivalent gains for arbitrary English or natural user descriptions.
 
-## 更强模型的候选方案（未在本项目实测）
+## Stronger candidates not tested in this round
 
-本轮只实际运行了 CLIP + 规则。以下能力来自官方文档，是否提高本任务质量仍需要同样的任务评估。
-
-| 候选 | 本地 / API | 接入位置与理由 | 代价与限制 |
+| Candidate | Local / API | Role | Cost and limitation |
 |---|---|---|---|
-| **Qwen3-VL-Reranker-2B** | 本地权重；官方 Python `Qwen3VLReranker.process` 或本地服务封装 | 同时读取 query/candidate 的文字和图片，给候选重新打分；比两边独立 embedding 多了联合比较 | 每对候选都需推理，算力/内存增加；训练目标仍是相关性，不能直接把分数当同一实物概率 |
-| **Qwen3-VL-8B-Instruct** | 本地权重；Transformers 的图文生成接口 | 将两份图文作为输入，要求逐项输出“兼容 / 冲突 / 不知道”和证据，检查品牌、刻字、贴纸、损伤 | 比当前 CLIP 大得多；延迟、内存要单独测。可能读错小字或编造细节，需要结构校验和任务阈值 |
-| **Gemini 多模态 API** | 远程 API；官方 `client.interactions.create`，支持结构化 JSON 输出 | 与上一行类似的图文复核，不在本机部署大模型 | 请求需要 API 凭证，按服务计费，并发送输入图文到服务端；本轮未调用、未产生模型推理费用 |
-| **SigLIP 2 So400m** | 本地权重；Transformers `AutoModel` 的 image/text features | 更强的候选 embedding，可评估替换 CLIP 的召回阶段 | 仍是向量相似度，单纯替换不能保证解决颜色/贴纸冲突或无匹配判断 |
+| Qwen3-VL-Reranker-2B | Local weights; Python `Qwen3VLReranker.process` or local service | Jointly compares candidate and query text/images | Per-pair inference costs more; relevance scores are not physical-identity probabilities |
+| Qwen3-VL-8B-Instruct | Local weights; Transformers multimodal generation | Reports compatible/conflicting/unknown details with evidence | Higher memory and latency; may misread text or invent details |
+| Gemini multimodal API | Remote API; `client.interactions.create` with structured JSON | Multimodal detail verification | Requires credentials, sends inputs remotely, and incurs service fees; not called in this round |
+| SigLIP 2 So400m | Local weights; Transformers `AutoModel` image/text features | Alternative candidate embeddings | Similarity alone does not guarantee detail-conflict or no-match rejection |
 
-上述模型接口分别由官方 [Qwen3-VL-Reranker 模型卡](https://huggingface.co/Qwen/Qwen3-VL-Reranker-2B)、[Qwen3-VL-8B-Instruct 模型卡](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)、[Gemini 图像理解](https://ai.google.dev/gemini-api/docs/image-understanding)、[Gemini 结构化输出](https://ai.google.dev/gemini-api/docs/structured-output)、[SigLIP 2 模型卡](https://huggingface.co/google/siglip2-so400m-patch14-384)说明。
+References: [Qwen reranker](https://huggingface.co/Qwen/Qwen3-VL-Reranker-2B), [Qwen3-VL-8B](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct), [Gemini image understanding](https://ai.google.dev/gemini-api/docs/image-understanding), [Gemini structured output](https://ai.google.dev/gemini-api/docs/structured-output), [SigLIP 2](https://huggingface.co/google/siglip2-so400m-patch14-384).
 
-**建议下一步采用两阶段方案：CLIP 宽松召回 Top-20 → 多模态模型核对细节 → 单独校准最终拒绝阈值。**
-优先试 Qwen3-VL-8B-Instruct 的结构化核对；资源较少时试 2B reranker。若接受远程 API，则可省去本地大模型部署。
-这是基于模型能力的工程建议，未测得它们在此数据上的质量优于当前实现。
+A proposed next experiment is broad CLIP Top-20 recall followed by multimodal detail verification and separately calibrated rejection.
+Try structured Qwen3-VL-8B verification first, or the 2B reranker with fewer resources; a remote API avoids local large-model deployment.
+These are capability-based engineering proposals, not measured improvements on this dataset.
 
-为恢复跨模态召回，第一阶段不能先用当前 0.32 阈值丢掉全部低分候选再让大模型复核：被丢掉的正确物品无法被找回来。
-应先取宽松候选，让第二阶段决定是否返回。大模型输入必须包含原始文字/图片，而非只有 CLIP 向量。
-也不应直接沿用当前余弦阈值作为大模型分数阈值。
+Do not first discard low-scoring cross-modal candidates using the existing 0.32 threshold: the verifier cannot recover removed objects.
+Supply original text/images, not only vectors, and do not reuse cosine thresholds as large-model thresholds.
+Verification should report each side's values and evidence with compatible/conflict/unknown states. An invisible sticker is unknown, not absent.
+Independent campus samples, natural descriptions, low light, occlusion, and same-product/different-object negatives are needed.
 
-建议复核输出包含每个字段的双方值、双方证据、状态 `compatible/conflict/unknown`；不可见细节应为 unknown，不能把看不到贴纸当作没有贴纸。
-另外需要真正独立的校园物品样本、自然描述、低光/遮挡照片，以及同款不同实物的负例，才能验证换模型是否真的值得性能成本。
-
-## 复现与代码入口
+## Reproduction and verification
 
 ```powershell
-cd 'D:\work_space\CSCI 1340\lost-item-finder-matching'
 npm run matching:evaluate-details
 npm test
 npm run build
@@ -131,13 +126,14 @@ npm run test:e2e
 npm run dev
 ```
 
-`npm run matching:evaluate` 仍运行禁用细节规则的 CLIP-only 基线；两种脚本共享 `scripts/matchingDataset.ts`，保持候选和标签一致。
-新脚本输出 `evaluation/results/detail-aware.json` 与 `detail-policy.json`，不会自动修改运行配置。
-运行参数位于 `backend/src/matching/detail-calibration.json`，目前与 validation 推荐值一致。
+`matching:evaluate` retains the CLIP-only baseline with rules disabled.
+Both evaluators share `scripts/matchingDataset.ts` so candidates and labels remain aligned.
+The detail evaluator writes `results/detail-aware.json` and `results/detail-policy.json`, without automatically changing runtime configuration.
+Runtime penalties are in `backend/src/matching/detail-calibration.json` and matched the validation recommendation.
 
-43 个 TypeScript 测试、真实 HTTP 冒烟、3 个浏览器测试通过，构建通过。
-新增测试覆盖部位颜色、品牌与水果贴纸、别名、未知/不确定/否定表述、无文字或图片、同类物品拒绝及正确匹配保留。
-页面新增两个 AirPods demo：蓝鲸贴纸改写描述能返回正确候选，绿色恐龙贴纸且没有对应实物时返回无匹配。
+At this stage, 43 TypeScript tests, real HTTP smoke, three browser tests, and the build passed.
+Coverage includes component colors, brands versus fruit stickers, aliases, unknown/uncertain/negative statements, missing modalities, false-match rejection, and correct-match retention.
+The AirPods demos retain the blue-whale paraphrase and reject the absent green-dinosaur item.
 
-本机一次运行：364 条输入编码含模型加载约 **14.47 秒**；8,208 对的全部相似度、元数据和细节计算约 **0.32 秒**。
-后者不是规则单独增加的耗时，也不是稳定延迟保证；没有测量或声称大型候选模型的性能。
+One local run took about 14.47 seconds to encode 364 inputs including loading, plus 0.32 seconds for all 8,208 pairs' similarity, metadata, and detail calculations.
+The latter is not isolated rule overhead or a stable latency guarantee. Larger-model performance was not measured in this round.

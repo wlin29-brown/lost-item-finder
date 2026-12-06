@@ -43,7 +43,7 @@ try {
   const score=(cases:Case[],profile:EvidenceProfile):PairCase[]=>cases.map(c=>({id:c.id,kind:c.kind,truth:c.truth,
     pairs:c.gallery.map(x=>{
       pairCount++;
-      // Compute evidence once. Parameter selection below uses validation only.
+
       const result=scorePair(c.query,x,embeddings.get(c.query.id)!,embeddings.get(x.id)!,DEFAULT_THRESHOLDS,{penaltyPerConflict:0});
       assert(result);assert.equal(result.profile,profile);
       return {result,sameClass:!!classes.get(c.query.id)&&classes.get(c.query.id)===classes.get(x.id)};
@@ -61,8 +61,8 @@ try {
   const candidates=[0,.04,.08,.12,.16,.20,.24,.28,.32,.40].map(penalty=>{
     const m=metrics(rank(validation,penalty),DEFAULT_THRESHOLDS.text);return {penalty,metrics:summary(m)};
   });
-  // Freeze CLIP thresholds. Maximize validation candidate F1 with <=5 percentage
-  // points recall loss. Ties favor lower no-match FPR, then the smaller penalty.
+
+
   const eligible=candidates.filter(x=>(x.metrics.recallAt3??0)>=minRecall);
   eligible.sort((a,b)=>b.metrics.f1-a.metrics.f1||(a.metrics.noMatchFpr??0)-(b.metrics.noMatchFpr??0)||a.penalty-b.penalty);
   const chosen=eligible[0];assert(chosen);

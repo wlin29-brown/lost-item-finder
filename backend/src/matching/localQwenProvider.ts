@@ -72,10 +72,10 @@ export class LocalQwenProvider implements VerificationProvider {
   }
   async close() {
     this.closed=true;
-    // A manually started/shared server is never stopped by the application.
+
     const child=this.child;
     if(child) {
-      try{await this.json("/api/generate",{model:this.config.model,keep_alive:0});}catch{/* Stop only our own child below. */}
+      try{await this.json("/api/generate",{model:this.config.model,keep_alive:0});}catch{ }
       child.kill();this.child=undefined;
     }
   }

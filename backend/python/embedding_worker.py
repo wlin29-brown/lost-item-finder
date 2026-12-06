@@ -1,4 +1,4 @@
-"""Private JSONL worker owned by the Node backend. No network inference API."""
+
 import contextlib
 import hashlib
 import io
@@ -101,7 +101,7 @@ class Encoder:
                 try:
                     clip_image = self.image(item['image'])
                 except Exception as exc:
-                    # Fail one image, not the whole request. Never substitute a fake vector.
+
                     print(f"Image unavailable for {item['id']}: {type(exc).__name__}", file=sys.stderr)
                     problems.append('image_unavailable')
             output.append({'id': item['id'], 'text': clip_text,
@@ -111,7 +111,7 @@ class Encoder:
 
 def main():
     started = time.perf_counter()
-    # Keep third-party logs out of the machine-readable stdout protocol.
+
     with contextlib.redirect_stdout(sys.stderr):
         encoder = Encoder()
     print(json.dumps({'ready': True, 'loadSeconds': time.perf_counter()-started}), flush=True)

@@ -1,11 +1,11 @@
 import type { Listing } from "./types/Listing";
 
-// Fields the user fills in. The service adds id, ownerId, isResolved, createdAt.
+
 export type NewListingInput = Omit<Listing, "id" | "ownerId" | "isResolved" | "createdAt">;
 
 export type ListingFormErrors = Partial<Record<keyof NewListingInput, string>>;
 
-// Pure function so it's easy to unit test.
+
 export function validateListingInput(
   input: NewListingInput,
   today: string = new Date().toISOString().slice(0, 10)

@@ -6,7 +6,7 @@ import {acceptsVerification,type VerificationProvider} from "./qwenVerifier";
 export async function rankWithQwen(query:MatchableListing,candidates:MatchableListing[],embeddings:ItemEmbedding[],topK:number,
   thresholds:Record<EvidenceProfile,number>,options:{verifier:VerificationProvider;candidateK:number}):Promise<MatchingResponse> {
   if(!Number.isInteger(options.candidateK)||options.candidateK<1||options.candidateK>20)throw new Error("Qwen candidateK must be 1..20");
-  // Reuse input validation, warning propagation and missing-evidence semantics.
+
   const diagnostic=rankMatches(query,candidates,embeddings,topK,thresholds);
   const response:MatchingResponse={...diagnostic,mode:"clip_qwen",matches:[],reviewed:0};
   if(diagnostic.state==="resolved"||diagnostic.state==="insufficient_evidence")return response;
@@ -19,8 +19,8 @@ export async function rankWithQwen(query:MatchableListing,candidates:MatchableLi
   }).sort((a,b)=>clipContentScore(b)-clipContentScore(a)||a.listing.id.localeCompare(b.listing.id)).slice(0,options.candidateK);
   let unknown=0;
   const matches:RankedMatch[]=[];
-  // A failed image already reported by the embedding worker is not silently
-  // reintroduced into Qwen; use remaining text exactly as the baseline does.
+
+
   const usable=(x:MatchableListing)=>index.get(x.id)?.image?x:{...x,imageUrl:undefined};
   for(const candidate of ranked) {
     const record=await options.verifier.verify(usable(query),usable(candidate.listing));

@@ -2,7 +2,7 @@ import type {Request, Response} from "express";
 import {validateListingInput, type NewListingInput} from "../../../shared/listingValidation";
 import {createListing} from "../services/listingService";
 
-// Identity comes from verified auth (or the explicitly enabled local demo).
+
 export function createListingController(req: Request, res: Response): void {
   const body = req.body;
   if (!body || typeof body !== "object" || Array.isArray(body) ||

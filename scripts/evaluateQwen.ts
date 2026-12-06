@@ -73,7 +73,7 @@ const stats=(values:number[])=>{
   return {n:x.length,mean:x.length?x.reduce((a,b)=>a+b,0)/x.length:null,median:x.length?x[Math.floor((x.length-1)*.5)]:null,p95:x.length?x[Math.ceil(x.length*.95)-1]:null,max:x.at(-1)??null};
 };
 function gpuSample() {
-  try{gpuSamples.push({completedQueries:queries.length,reading:execFileSync("nvidia-smi",["--query-gpu=name,memory.total,memory.used,utilization.gpu","--format=csv,noheader,nounits"],{encoding:"utf8",windowsHide:true}).trim()});}catch{/* Runtime metadata below also records GPU allocation. */}
+  try{gpuSamples.push({completedQueries:queries.length,reading:execFileSync("nvidia-smi",["--query-gpu=name,memory.total,memory.used,utilization.gpu","--format=csv,noheader,nounits"],{encoding:"utf8",windowsHide:true}).trim()});}catch{ }
 }
 gpuSample();
 for(const s of prepared) {

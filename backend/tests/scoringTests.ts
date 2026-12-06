@@ -81,7 +81,7 @@ describe("matching evidence",()=>{
   it("rejects a same-class candidate even with identical metadata if its score is below threshold",()=>{
     const query={...a,category:"accessories" as const,date:"2026-11-01",location:"Rock"};
     const candidate={...b,category:query.category,date:query.date,location:query.location};
-    // Matching metadata raises .8 to .82 but must not bypass the .9 content-profile threshold.
+
     const e=[vec("A",{text:[1,0]}),vec("B",{text:[.8,.6]})];
     const result=rankMatches(query,[candidate],e,3,{...DEFAULT_THRESHOLDS,text:.9});
     expect(result.state).toBe("no_matches");expect(result.considered).toBe(1);

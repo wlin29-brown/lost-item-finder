@@ -43,7 +43,7 @@ describe("explicit detail evidence",()=>{
     expect(fields("White USB-C cable.","White micro USB cable.")).toContain("connector");
   });
   it("keeps unknown and non-English descriptions neutral",()=>{
-    expect(compare("红色背包", "蓝色背包").compared).toBe(0);
+    expect(compare("sac rouge", "sac bleu").compared).toBe(0);
     expect(compare("A moonflower pattern.","A flower pattern.").conflicts).toEqual([]);
   });
   it("penalizes explicit contradictions but never boosts an incomplete description",()=>{

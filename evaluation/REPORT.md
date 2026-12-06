@@ -1,102 +1,96 @@
-# CLIP-only：同类物品与无匹配测试
+# CLIP-only: same-category objects and no-match evaluation
 
-> 本文件是加入细节规则前的 CLIP-only 基线。当前实现与第二轮对照结果见 [DETAIL_REPORT.md](DETAIL_REPORT.md)。
+> This is the CLIP-only baseline before detail rules were added. See [DETAIL_REPORT.md](DETAIL_REPORT.md) for the subsequent implementation and comparison.
 
-本次运行：2026-11-28。本地 CPU；OpenCLIP `ViT-B-32 / laion2b_s34b_b79k`。
-文字和图片各经过同一个模型的对应 encoder，输出 L2 归一化的 512 维向量。
-不再加载 MiniLM，也不调用远程推理 API。
+Run date: 2026-11-28. Local CPU inference with OpenCLIP `ViT-B-32 / laion2b_s34b_b79k`.
+Text and images pass through the corresponding encoders of the same model, producing L2-normalized 512-dimensional vectors.
+MiniLM is no longer loaded, and no remote inference API is used.
 
-**结论：可以作为候选检索，但 CLIP 相似度不能可靠判断“是否同一件物品”。**
-困难文字样例中，正确物品存在时 12/12 都排第一；正确物品不存在时，默认阈值却在 11/12 个查询中返回了其他同类物品。
-“排序正确”和“能够拒绝无匹配”是两个不同问题。
+**Conclusion: CLIP can retrieve candidates, but similarity alone does not reliably establish physical-object identity.**
+In the difficult text set, the correct object ranked first in all 12 positive queries. When that object was absent, the default threshold returned other same-category objects in 11 of 12 queries.
+Correct ranking and reliable rejection of absent objects are different tasks.
 
-## 数据与实验约定
+## Data and protocol
 
-- 共 460 个查询场景：validation 230、test 230。310 条唯一输入记录、80 张真实照片。
-- 原文字参考集：每个 split 4 个有匹配、2 个无匹配查询。保留用于观察此前 demo 的行为。
-- 新增 `hard-text.json`：12 个物品类别，validation/test 各 6 类且类别不重叠。
-  每类 3 个不同实物的候选、2 个正确物品的改写描述、2 个不存在物品的描述。
-  同类候选的日期、地点、类别完全相同，避免通过元数据轻易区分。
-  差异包含颜色、品牌、贴纸、磨损、尺寸、连接头和配件。
-- 图片来自 [Columbia COIL-20](https://www.cs.columbia.edu/CAVE/software/softlib/coil-20.php)。
-  固定 gallery 为全部 20 个物体的 30° 照片或人工文字描述；图片 query 使用 0°、90°、180°。
-  奇数物体作为 validation query，偶数物体作为 test query，query 物体不重叠；**两组共享固定 gallery，gallery 身份并不独立**。
-- 每个 COIL 查询同时生成“正确物品存在”和“移除正确物品”两种场景；后者仍保留 19 个干扰项。
-  同类干扰包括汽车、木块、药盒、瓶子、杯碗和容器。图文跨模态包含两个方向。
-- 图文融合使用照片和人工改写描述；不是从真实用户独立采集的图文。
-- 所有新描述、类别标签和 split 在此次模型评估前写好。阈值仅由 validation 选择，不根据 test 修改。
-- 同一物品的多角度及存在/不存在配对高度相关；460 个场景不是 460 个独立实物样本。
-  文字每个 gallery 只有 3 个候选，原始 Recall@3 必然较宽松，因此另外报告原始 Top-1。
+- 460 query scenarios: 230 validation and 230 test; 310 unique input records and 80 real photographs.
+- The original text reference set has four positive and two no-match queries per split, retaining the earlier demo for comparison.
+- `hard-text.json` contains 12 object categories, split into six disjoint validation and six test categories. Each category has three distinct gallery objects, two positive paraphrases, and two descriptions of absent objects.
+- Same-category candidates share dates, locations, and categories, preventing easy metadata-based separation. Differences include color, brand, stickers, wear, size, connectors, and accessories.
+- Images come from [Columbia COIL-20](https://www.cs.columbia.edu/CAVE/software/softlib/coil-20.php). The fixed gallery contains 30-degree photographs or manually authored descriptions of all 20 objects. Image queries use 0, 90, and 180 degrees.
+- Odd-numbered query objects form validation; even-numbered objects form test. Query identities do not overlap, but both splits share the fixed gallery, so gallery identities are not independent.
+- Each COIL query has a correct-object-present and correct-object-removed version. The latter retains 19 distractors, including other cars, wooden blocks, medicine boxes, bottles, vessels, and containers. Cross-modal tests include both directions.
+- Fusion uses photographs and manually paraphrased descriptions, rather than independently collected real-user image/text pairs.
+- New descriptions, class labels, and splits were written before this evaluation. Thresholds were selected only on validation, without test-based adjustment.
+- Multiple views and present/absent pairs are correlated. These are not 460 independent physical-object samples. Each text gallery has only three candidates, making raw Recall@3 permissive; raw Top-1 is also reported.
 
-## 分数与默认阈值
+## Scores and default thresholds
 
-| 输入证据 | 内容分数 | 默认阈值 |
+| Evidence | Content score | Default threshold |
 |---|---|---:|
-| 双方有文字 | CLIP text/text cosine | 0.78 |
-| 双方有图片 | CLIP image/image cosine | 0.82 |
-| 双方都有文字和图片 | 0.65 × text/text + 0.35 × image/image | 0.80 |
-| 一方只有图，另一方只有文字 | CLIP image/text cosine | 0.32 |
+| Text on both sides | CLIP text/text cosine | 0.78 |
+| Images on both sides | CLIP image/image cosine | 0.82 |
+| Text and images on both sides | 0.65 x text/text + 0.35 x image/image | 0.80 |
+| Image-only versus text-only | CLIP image/text cosine | 0.32 |
 
-同模态优先；有同模态证据时不重复叠加跨模态分数。非跨模态场景有可比较元数据时，最终分数为 90% 内容 + 10% 元数据；缺失元数据不扣分。
-同一个向量空间不代表四种 cosine 分布相同，所以分别设阈值。
+Same-modality evidence takes precedence; cross-modal scores are not added again when same-modality evidence exists.
+For non-cross-modal profiles with comparable metadata, the final score is 90% content and 10% metadata. Missing metadata is not penalized.
+A shared embedding space does not imply identical cosine distributions across profiles, so thresholds are separate.
 
-默认仍采用此前的 **validation 候选 F1 最大化**策略，平分时优先低无匹配误报率，再优先高阈值。
-扫描 0–1.01，步长 0.01；1.01 允许完全拒绝。
-text 阈值使用参考集与困难文字集的 validation 合并选择，其余 profile 使用各自压力测试 validation。
-配置为 `backend/src/matching/calibration.json`，只是检索操作点，不是身份确认标准。
+Default selection maximizes validation candidate F1, breaking ties by lower no-match false positives and then higher threshold.
+The scan covers 0 through 1.01 in steps of 0.01; 1.01 permits rejecting everything.
+The text threshold uses combined reference and difficult-text validation data; other profiles use their own stress-test validation splits.
+`backend/src/matching/calibration.json` defines a retrieval operating point, not proof of identity.
 
-## 独立测试结果：默认策略
+## Held-out results: default policy
 
-Recall@3 是**阈值过滤后**的召回率；无匹配误报率是“没有正确候选的查询中，返回至少一个结果”的比例。
-Precision 按返回的候选条数计算。`sameClassFalsePositiveCandidates` 统计错误返回的同类物品条数，与误报查询数不同。
+Recall@3 is measured after threshold filtering. No-match FPR is the fraction of queries without a correct candidate that nevertheless return at least one result.
+Precision is measured over returned candidates. `sameClassFalsePositiveCandidates` counts incorrect same-category candidates, not false-positive queries.
 
-| 测试集 | 有匹配 / 无匹配查询 | 原始 Top-1 | Recall@3 | 无匹配误报 | 候选 Precision | 同类错误候选数 |
+| Test suite | Positive / absent queries | Raw Top-1 | Recall@3 | No-match false positives | Candidate precision | Wrong same-category candidates |
 |---|---:|---:|---:|---:|---:|---:|
-| 原文字参考集 | 4 / 2 | 100% | 100% | 0/2 | 80.0% | 未标注 |
-| 同类困难文字 | 12 / 12 | 100% | 100% | **11/12（91.7%）** | **38.7%** | 19 |
-| 图片 ↔ 图片 | 30 / 30 | 83.3% | 63.3% | 1/30（3.3%） | 90.5% | 2 |
-| 图片 ↔ 文字 | 40 / 40 | 75.0% | **22.5%** | 1/40（2.5%） | 81.8% | 2 |
-| 双方都有图文 | 30 / 30 | 100% | 80.0% | 0/30 | 100% | 0 |
+| Original text reference | 4 / 2 | 100% | 100% | 0/2 | 80.0% | Not labeled |
+| Difficult same-category text | 12 / 12 | 100% | 100% | 11/12 (91.7%) | 38.7% | 19 |
+| Image to image | 30 / 30 | 83.3% | 63.3% | 1/30 (3.3%) | 90.5% | 2 |
+| Image/text cross-modal | 40 / 40 | 75.0% | 22.5% | 1/40 (2.5%) | 81.8% | 2 |
+| Text and images on both sides | 30 / 30 | 100% | 80.0% | 0/30 | 100% | 0 |
 
-这些结果不能与旧报告直接当作同分布性能提升/下降比较：新增了困难负样本、固定更大的 gallery、更大视角变化和新的阈值选择数据。
-原始候选列表前 3 的召回率：图片 90%，跨模态 95%，融合 100%；阈值拒绝造成了进一步漏召回。
+These are not directly comparable distribution-level improvements or regressions against the earlier report: this run adds hard negatives, a larger fixed gallery, wider viewpoint changes, and different threshold-selection data.
+Unfiltered Recall@3 is 90% for images, 95% for cross-modal retrieval, and 100% for fusion; threshold rejection introduces additional misses.
 
-### 具体错误
+### Examples
 
-- 查询是绿色恐龙贴纸的白色 AirPods，候选是蓝鲸贴纸的白色 AirPods：分数 **0.8386**，超过文字阈值 0.78。
-  大部分描述相同，贴纸这一身份差异不足以拉低整体相似度。
-- 查询是黄色保护套的黑色 Galaxy Buds，候选是紫色保护套：分数 **0.8556**，仍被返回。
-- 移除真实杯子后，180° 杯子照片与另一个碗的图片分数 **0.8377**，超过图片阈值 0.82。
-- 移除真实圆形容器后，其文字描述与另一个带孔盖容器的图片分数 **0.3294**，超过跨模态阈值 0.32。
+- White AirPods with a green dinosaur sticker versus white AirPods with a blue whale sticker score 0.8386, above the text threshold of 0.78. Similar overall descriptions outweigh the identifying sticker difference.
+- Black Galaxy Buds in a yellow case versus a purple case score 0.8556 and are returned.
+- After removing the correct cup, its 180-degree photograph scores 0.8377 against another bowl, exceeding the image threshold of 0.82.
+- After removing the correct round container, its description scores 0.3294 against a different container with holes in its lid, exceeding the cross-modal threshold of 0.32.
 
-## 更保守的操作点
+## Conservative operating point
 
-另一个预先实现的选择规则是在 validation 上要求无匹配误报率 ≤10%，再最大化 F1。
-该规则得到 text=0.93，其他三个阈值不变，保存在 `calibration-conservative.json`。
-这只是 validation 约束，不保证未来数据或 test 也满足。
+A second preimplemented selection policy requires validation no-match FPR at most 10%, then maximizes F1.
+It selects text=0.93, leaving the other thresholds unchanged, in `calibration-conservative.json`.
+This is a validation constraint, not a guarantee for test or future data.
 
-| 文字测试集 | 阈值 | Recall@3 | 无匹配误报 |
+| Text test suite | Threshold | Recall@3 | No-match false positives |
 |---|---:|---:|---:|
-| 同类困难文字，默认 | 0.78 | 12/12（100%） | 11/12 |
-| 同类困难文字，保守 | 0.93 | **2/12（16.7%）** | 0/12 |
-| 原文字参考集，保守 | 0.93 | **0/4** | 0/2 |
+| Difficult text, default | 0.78 | 12/12 (100%) | 11/12 |
+| Difficult text, conservative | 0.93 | 2/12 (16.7%) | 0/12 |
+| Original reference, conservative | 0.93 | 0/4 | 0/2 |
 
-**单纯提高阈值没有解决身份区分问题，而是在减少返回结果。**
-默认保留 F1 检索策略以便与原流程衔接，并完整展示误报；不能据此宣称系统已能可靠处理无匹配。
-需要较少误报时，可以显式向服务注入保守配置：
+Raising the threshold reduces returned results without solving object identity.
+The default retains the F1 retrieval policy and reports its false positives explicitly.
+To use the conservative policy, inject it into the service:
 
 ```typescript
 import conservative from "./matching/calibration-conservative.json";
 const service = new MatchingService(repository, encoder, conservative);
 ```
 
-后续合理方向是用 CLIP 找候选，再核对颜色、品牌、贴纸、刻字等身份细节的冲突，或要求用户补充照片和识别信息。
-这次保留 CLIP-only 结构，没有将未经评估的新模型混入结果。
+A subsequent direction is CLIP candidate retrieval followed by checks for color, brand, stickers, and engraving conflicts, or requests for additional identifying evidence.
+This run remains CLIP-only and does not mix in unevaluated models.
 
-## 工程验证与复现
+## Verification and reproduction
 
 ```powershell
-cd 'D:\work_space\CSCI 1340\lost-item-finder-matching'
 npm run matching:evaluate
 npm test
 npm run build
@@ -105,17 +99,15 @@ npm run matching:smoke
 npm run test:e2e
 ```
 
-- 33 个 TypeScript 测试通过，其中新增 7 个评分/评估测试覆盖同类干扰、正确候选移除、不可区分证据、跨模态拒绝和指标计算。
-- 3 个 Python 图片存储测试通过；真实 CPU 评估检查了每条输入的 512 维输出、单位范数、图片可读性和旧双文字字段的移除。
-- 真实 HTTP 冒烟和 2 个浏览器测试通过，覆盖返回结果、阈值拒绝、无匹配、坏图片和服务失败。
-- 旧 demo 的鸭子图→文字分数约 0.3111，汽车文字→图约 0.2875，均低于新跨模态阈值 0.32。
-  现在会拒绝这两个正确跨模态候选；测试明确检查这一漏召回，而不是降阈值让示例通过。鸭子仍能返回同物品照片。
-- 此次模型加载约 7.02 秒；310 条记录首次编码含加载约 15.72 秒；缓存命中重复批次约 0.166 秒。
-  这是当前机器的一次运行，受磁盘缓存、CPU 和输入量影响，不能当作稳定性能保证。
+- 33 TypeScript tests passed, including seven new scoring/evaluation tests for same-category distractors, removed correct candidates, indistinguishable evidence, cross-modal rejection, and metrics.
+- Three Python storage tests passed. Real CPU evaluation checked 512-dimensional unit vectors, readable images, and removal of the old dual-text fields.
+- Real HTTP smoke and two browser tests passed, covering results, threshold rejection, no matches, bad images, and service failures.
+- The earlier duck image-to-text demo scores about 0.3111 and the car text-to-image demo about 0.2875. Both are below the new cross-modal threshold of 0.32, so these correct candidates are rejected. Tests preserve these misses rather than lowering thresholds to make examples pass. The duck still returns its corresponding photograph.
+- Model loading took about 7.02 seconds. Initial encoding of 310 records including loading took about 15.72 seconds; a cached repeat took about 0.166 seconds. These are single-run observations affected by disk cache, CPU, and input size.
 
-完整逐查询结果与两个策略：`evaluation/results/clip-only.json`。
-建议默认阈值：`evaluation/results/thresholds.json`，评估脚本不会自动修改运行配置。
-此前 MiniLM + CLIP 比较保存在 `BASELINE_REPORT.md` 和 `results/baseline-minilm-clip.json`；`results/feasibility.json` 也是旧运行。
+Full query results and both policies: `evaluation/results/clip-only.json`.
+Suggested thresholds: `evaluation/results/thresholds.json`; evaluation does not overwrite runtime configuration.
+Earlier MiniLM + CLIP results remain in `BASELINE_REPORT.md`, `results/baseline-minilm-clip.json`, and `results/feasibility.json`.
 
-模型的文本上下文只有 77 token（含特殊 token）；超长描述会截断，关键细节应写在前面。
-此外，灰度实验照片、人工描述、小样本和共享 gallery 都限制了结论；混合 profile 的排序启发式也还没有独立大规模验证。
+Text context is limited to 77 tokens including special tokens; longer descriptions are truncated.
+Grayscale laboratory photographs, authored descriptions, small samples, and the shared gallery limit generalization. Mixed-profile ranking has not received independent large-scale validation.

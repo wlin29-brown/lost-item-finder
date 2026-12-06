@@ -1,146 +1,145 @@
-# 本地 Qwen3-VL-8B-Instruct：硬件、质量与耗时对照
+# Local Qwen3-VL-8B-Instruct: hardware, quality, and latency
 
-> 此报告记录固定实验时的行为与数据。后续已增加 `hyperparameters.json` 的可选 `clip_qwen` 运行模式；默认仍为 `clip_rules`。切换与自动启动说明见 README，未因增加开关修改下面的实验结论。
+> This report records a fixed historical evaluation. The application later added the optional `clip_qwen` mode in `backend/src/matching/hyperparameters.json`; the default remains `clip_rules`. Adding that switch did not change these experimental conclusions.
 
-运行日期：2026-11-28。结论：**这台电脑可以稳定运行 Q4_K_M 量化版，但当前复核方案不适合直接替换 CLIP + 规则。**
-Qwen 在文字细节比较上有帮助；在图片和跨模态场景中，召回提高的同时产生了更多同类物品误报。
-本轮不改变生产匹配流程；Qwen 作为独立实验保留。
+Run date: 2026-11-28.
+The machine runs the Q4_K_M quantized model reliably, but this verification policy should not directly replace CLIP + rules.
+Qwen helps with some textual details, while image and cross-modal recall gains come with more false positives.
+The experiment did not replace the default matching policy.
 
-## 本机运行能力
+## Hardware and runtime
 
-| 项目 | 实际配置 / 观察 |
+| Item | Configuration / observation |
 |---|---|
-| CPU | Intel Core Ultra 9 285K，24 核 / 24 线程 |
-| 内存 | 32GB 级，系统报告 33,706,221,568 bytes |
-| GPU | NVIDIA GeForce RTX 5080，16,303 MiB 显存 |
-| 驱动 | 621.40 |
-| 运行时 | 项目内独立 Ollama 0.40.19；系统原有 0.6.1 未升级或替换 |
-| 模型 | `qwen3-vl:8b-instruct`，GGUF Q4_K_M，支持文字与图片 |
-| 模型 digest | `70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb` |
-| 服务 | `http://127.0.0.1:11435`，本机 HTTP API，禁用 cloud；不是远程推理 |
-| GPU 执行 | 日志确认 37/37 层卸载至 GPU，视觉组件也使用 CUDA |
-| 显存 | Ollama 报告模型驻留约 6.18 GiB；整机采样最高 10,909 MiB（约 10.65 GiB，含桌面等其他占用） |
-| 稳定性 | 420 个实际复核请求、140 个查询场景，0 个请求/格式错误，未发生显存不足 |
+| CPU | Intel Core Ultra 9 285K, 24 cores / 24 threads |
+| RAM | 33,706,221,568 bytes |
+| GPU | NVIDIA GeForce RTX 5080, 16,303 MiB VRAM |
+| Driver | 621.40 |
+| Runtime | Project-local Ollama 0.40.19; existing system Ollama 0.6.1 unchanged |
+| Model | `qwen3-vl:8b-instruct`, GGUF Q4_K_M, text and image support |
+| Model digest | `70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb` |
+| Endpoint | `http://127.0.0.1:11435`, local HTTP, cloud disabled |
+| GPU execution | Logs show all 37/37 layers offloaded; vision components also use CUDA |
+| Memory | Model residency about 6.18 GiB; highest sampled total GPU usage 10,909 MiB, including desktop workloads |
+| Stability | 420 verification requests across 140 queries, zero request/format errors, no out-of-memory failure |
 
-本轮只证明这个量化版本在当前设置下可运行，**没有测试 BF16/FP16 原始权重**。
-独立模型包约 6.2GB；便携运行时压缩包约 1.7GB。模型、运行时和缓存都位于项目 `.cache`，未提交 Git。
-官方模型与量化包信息：[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)、[Ollama instruct 包](https://ollama.com/library/qwen3-vl:8b-instruct)。
-运行时来自 [Ollama 官方 v0.40.19 release](https://github.com/ollama/ollama/releases/tag/v0.40.19)，下载后通过官方 SHA256 清单校验。
+Only this quantized version was tested, not original BF16/FP16 weights.
+The model package is about 6.2 GB; the portable runtime archive is about 1.7 GB.
+Weights, runtime, and caches stay under ignored `.cache`.
+Sources: [Qwen model card](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct), [Ollama instruct package](https://ollama.com/library/qwen3-vl:8b-instruct), [official runtime release](https://github.com/ollama/ollama/releases/tag/v0.40.19).
+The runtime download was verified against its official SHA256 list.
 
-## 固定测试协议
+## Fixed protocol
 
-实验前写入 `qwen-protocol.json`，本轮结果没有用于修改 prompt 或接受条件。
+The protocol was written to `qwen-protocol.json` before evaluation and was not tuned on the resulting errors.
 
-1. 现有方案：CLIP + 文字细节规则 + 原 profile 阈值，返回最多 3 个候选。
-2. Qwen 方案：按原始 CLIP 内容相似度召回 Top-5，不使用元数据、规则扣分或原接受阈值提前过滤；将每个候选的原始图文与查询图文一起送给 Qwen。
-3. Qwen 输出 `compatible / different / insufficient`、冲突、相符细节和一句解释。
-   只有 `compatible` 且冲突列表为空才返回，保留 CLIP 顺序，最多返回 3 条。
-4. 温度 0、seed 42、上下文 8,192、输出上限 384 token，单并发。没有使用云端 API，没有训练或微调。
-5. 模型只看到原始内容，不看到真实标签、CLIP 分数或规则结果。要求把不确定、遮挡、视角与灰度影响视为未知，不能当作冲突。
+1. Baseline: CLIP + textual detail rules + existing profile thresholds, returning at most three candidates.
+2. Qwen path: retrieve raw CLIP content Top-5 without metadata, rule penalties, or the existing acceptance thresholds; send original text/images for each query-candidate pair to Qwen.
+3. Output contains `compatible / different / insufficient`, conflicts, matching details, and a short explanation. Accept only `compatible` with no conflicts, preserve CLIP order, and return at most three results.
+4. Temperature 0, seed 42, context 8,192, maximum output 384 tokens, one concurrent request; no cloud inference, training, or fine-tuning.
+5. The model receives content without labels, CLIP scores, or rule outputs. Uncertainty, occlusion, viewpoint changes, and grayscale limitations should remain unknown rather than becoming conflicts.
 
-两条路径是完整方案对比，并非只替换模型的严格单因素消融：Qwen 路径同时放宽了候选接受限制。
-这能找回低于旧阈值的真候选，但也会暴露更多错误候选；提高召回不能全部归因于更强的模型。
-本次所有正例的正确物品都进入了 Top-5，候选召回率为 100%，剩余遗漏来自复核或最终排序。
+This compares complete policies, not a controlled single-model substitution: the Qwen path also relaxes candidate acceptance.
+Recall gains cannot all be attributed to model quality. Every positive target entered Top-5 in this run; remaining misses came from verification or final ranking.
 
-测试共 140 个查询：
+There were 140 queries:
+- Difficult text: 24 old validation and 24 old test queries, each with 12 positive and 12 absent cases.
+- New detail diagnostics: 36 queries, comprising 18 positives, 12 explicitly distinguishable absent objects, and six distinct objects with identical descriptions.
+- COIL-20 subset: 56 queries from objects 6, 12, 16, and 18 at 0/180 degrees against a fixed 20-object 30-degree gallery. This includes 16 image, 24 bidirectional cross-modal, and 16 fusion scenarios, with present/removed target pairs.
 
-- 原困难文字 validation 24 条、test 24 条，每组 12 个有匹配、12 个无匹配。
-- 新增细节样例 36 条：18 个正例、12 个有明确区别的无匹配例、6 个不同实物但描述完全相同的无匹配例。
-- COIL-20 图片子集 56 条：物体 6、12、16、18 的 0°/180° 查询，对比固定 20 个物体的 30° gallery。
-  包括纯图 16 条、双向图文跨模态 24 条、双方都有图文 16 条；每个查询都构造“正确物品存在”和“移除正确物品”的版本。
-  干扰物包含同类汽车、杯碗和瓶子；图片是低分辨率灰度实验室照片。
+Distractors include similar cars, vessels, and bottles. Images are low-resolution grayscale laboratory photographs.
+These previously inspected, correlated samples constitute small-scale regression diagnostics, not a blind or real-campus accuracy estimate.
 
-这些数据此前已经看过，是**小规模回归诊断**，不是盲测或校园真实准确率；同一物体多视角和配对场景彼此相关。
+## Quality comparison
 
-## 质量对比
+Recall is final Recall@3. A no-match false positive means returning any candidate when no correct object exists.
 
-召回为最终 Recall@3；无匹配误报是没有正确候选时仍返回至少一个结果的查询数。
-
-| 场景 | CLIP+规则召回 | CLIP+Qwen 召回 | CLIP+规则无匹配误报 | CLIP+Qwen 无匹配误报 |
+| Suite | CLIP + rules recall | CLIP + Qwen recall | Rules no-match false positives | Qwen no-match false positives |
 |---|---:|---:|---:|---:|
-| 困难文字，旧 validation | 11/12（91.7%） | 12/12（100%） | 4/12（33.3%） | 0/12 |
-| 困难文字，旧 test | 12/12（100%） | 12/12（100%） | 0/12 | 0/12 |
-| 新增文字诊断集 | 16/18（88.9%） | 17/18（94.4%） | 6/18（33.3%） | 6/18（33.3%） |
-| 图片 ↔ 图片 | 7/8（87.5%） | 7/8（87.5%） | 1/8（12.5%） | **3/8（37.5%）** |
-| 图片 ↔ 文字 | 3/12（25.0%） | **11/12（91.7%）** | 0/12 | **8/12（66.7%）** |
-| 双方都有图文 | 8/8（100%） | 8/8（100%） | 0/8 | **2/8（25.0%）** |
+| Difficult text, old validation | 11/12 (91.7%) | 12/12 (100%) | 4/12 (33.3%) | 0/12 |
+| Difficult text, old test | 12/12 (100%) | 12/12 (100%) | 0/12 | 0/12 |
+| New text diagnostics | 16/18 (88.9%) | 17/18 (94.4%) | 6/18 (33.3%) | 6/18 (33.3%) |
+| Image to image | 7/8 (87.5%) | 7/8 (87.5%) | 1/8 (12.5%) | 3/8 (37.5%) |
+| Image/text cross-modal | 3/12 (25.0%) | 11/12 (91.7%) | 0/12 | 8/12 (66.7%) |
+| Text and images on both sides | 8/8 (100%) | 8/8 (100%) | 0/8 | 2/8 (25.0%) |
 
-返回候选 Precision：困难文字旧 test **85.7% → 100%**；新文字 **72.7% → 73.9%**；图片 **77.8% → 53.8%**；跨模态 **100% → 33.3%**；融合 **100% → 66.7%**。
-因此即使某一组召回没有下降，也可能同时带回更多错误候选。
+Returned-candidate precision changes from 85.7% to 100% on old difficult-text test; 72.7% to 73.9% on new text; 77.8% to 53.8% on images; 100% to 33.3% on cross-modal; and 100% to 66.7% on fusion.
+Unchanged recall can therefore conceal additional incorrect candidates.
 
-跨模态拆分：图片→文字召回 1/8 → 7/8，无匹配误报 0/8 → 4/8；文字→图片召回 2/4 → 4/4，无匹配误报 0/4 → 4/4。
-新文字中的 12 个有明确区别的无匹配例，两种方法都无误报；6 个描述完全相同的不同实物，两种方法都误报，均保留在总体分母中。
-新文字缺少部分信息的正例召回从 4/6 提高到 5/6，但不是逐例完全支配：找回了相机和鞋子，同时错拒了鼠标。
+Image-to-text recall rises from 1/8 to 7/8, while absent false positives rise from 0/8 to 4/8.
+Text-to-image recall rises from 2/4 to 4/4, while absent false positives rise from 0/4 to 4/4.
+Both methods reject all 12 explicitly distinguishable absent text objects and falsely accept all six identical-description objects; these remain in the totals.
+Partial-description recall rises from 4/6 to 5/6, but Qwen recovers the camera and shoes while newly rejecting the mouse.
 
-若将所有组机械合并，召回为 57/70 → 67/70，无匹配误报为 11/70 → 19/70。
-这一合并率高度依赖人为构造的组比例，不是部署后的预期表现。
+Mechanically pooling all groups gives recall 57/70 to 67/70 and absent false positives 11/70 to 19/70.
+These aggregate rates depend strongly on the authored mixture and are not deployment estimates.
 
-## 具体失败与成功
+## Examples
 
-- **文字有收益：**Qwen 拒绝了规则仍保留的错误充电器和夹克候选，困难文字旧 test 的 Precision 从 85.7% 提高到 100%；还找回了原阈值漏掉的部分描述正例。
-- **把视角遮挡误当不存在：**`photo-12-36` 与 `photo-12-6` 是同一个杯子的背面与正面。Qwen 因正面可见文字而背面不可见，判成不同物品；同时把另一个碗 `photo-17-6` 判成兼容。已人工查看原图确认视角差异。
-- **把同类误当同物：**两辆不同玩具敞篷车 6 和 19，Qwen 用敞篷、黑色车轮等共同特征判为兼容；移除正确车后仍返回另一辆车。
-- **把不记得误当没有：**查询含 `I cannot remember any stickers`，Qwen 却说查询声明没有贴纸，错误拒绝带星形贴纸的正确鼠标。规则对此保持中立。
-- **编造/忽略视觉细节：**文字描述带把手的茶杯时，Qwen 接受了无把手的碗，并将把手写入相符细节。系统提示已经要求不猜测，但不能保证模型遵从。
+- Qwen rejects incorrect charger and jacket candidates retained by the rules, improving difficult-text precision to 100%, and recovers some partial-description positives.
+- `photo-12-36` and `photo-12-6` show opposite views of the same cup. Qwen treats front-visible lettering that is hidden from the back as an object difference, yet accepts another bowl, `photo-17-6`. The source images were inspected to confirm the viewpoint difference.
+- Distinct toy convertibles 6 and 19 are accepted as compatible based on shared open roofs and black wheels. Removing the true car still leaves the other car as a false match.
+- A mouse query says "I cannot remember any stickers"; Qwen interprets this as an explicit absence of stickers and rejects the correct star-sticker mouse. Rules remain neutral.
+- Qwen accepts a handleless bowl against a description of a handled teacup and includes a handle in its claimed evidence. Instructions not to guess do not guarantee compliance.
 
-完整原始判定、冲突理由和每个候选的 CLIP 分数都保留在 `results/qwen-comparison.json`，没有只挑成功例。
+Full decisions, conflict explanations, and candidate CLIP scores are retained in `results/qwen-comparison.json`; failures were not selectively omitted.
+For the English-only repository cleanup, three explanation strings replace quoted CJK glyphs with their Unicode code-point labels. Numeric results and decisions are unchanged.
 
-## 耗时与资源
+## Latency and resources
 
-首次加载探针：文字请求 **52.90 秒**，其中模型加载 **27.40 秒**、首次 prompt 处理 **24.10 秒**；首次双图请求 **10.41 秒**。
-这是冷启动/首次执行开销，与后续热查询分开。
-整轮 420 个新复核请求用时 **328.46 秒（约 5 分 28 秒）**，没有复用之前运行的判定缓存。
-其中存在/移除候选的配对场景共享 112 个已评分的候选对，以免重复计算；实际产生 420 个新请求。
-复核请求平均 **0.774 秒/候选对**，中位数 **0.660 秒**，P95 **1.321 秒**。
-输出解码速率中位数约 **141.6 token/s**，这不是包含视觉预处理和 prompt 的端到端吞吐率。
+The first text probe took 52.90 seconds: 27.40 seconds loading and 24.10 seconds initial prompt processing.
+The first two-image request took 10.41 seconds. These cold-start costs are separate from warm-query timing.
 
-以下是**已生成 listing embedding、模型已加载、单并发**条件下的每查询成本：
+The 420 new verification requests took 328.46 seconds, about 5 minutes 28 seconds, without reusing prior-run verdicts.
+Present/removed scenarios shared 112 already-scored pairs to avoid duplicate inference.
+Mean request time was 0.774 seconds per pair, median 0.660 seconds, and P95 1.321 seconds.
+Median output decoding was about 141.6 tokens/second, excluding vision preprocessing and prompt processing.
 
-| 场景 | CLIP+规则中位耗时 | CLIP+Qwen 热查询估算中位耗时 | Qwen P95 |
+These costs assume precomputed listing embeddings, a loaded model, and serial requests:
+
+| Suite | Rules median | Estimated warm Qwen median | Qwen P95 |
 |---|---:|---:|---:|
-| 困难文字旧 test，3 个候选 | 1.62 ms | **1.85 s** | 2.30 s |
-| 新文字，3 个候选 | 1.61 ms | **1.65 s** | 1.96 s |
-| 纯图片，最多 5 个候选 | 13.23 ms | **5.82 s** | 6.68 s |
-| 图文跨模态，最多 5 个候选 | 7.73 ms | **4.27 s** | 5.14 s |
-| 双方都有图文，最多 5 个候选 | 21.19 ms | **5.85 s** | 6.47 s |
+| Old difficult-text test, three candidates | 1.62 ms | 1.85 s | 2.30 s |
+| New text, three candidates | 1.61 ms | 1.65 s | 1.96 s |
+| Images, up to five candidates | 13.23 ms | 5.82 s | 6.68 s |
+| Cross-modal, up to five candidates | 7.73 ms | 4.27 s | 5.14 s |
+| Fusion, up to five candidates | 21.19 ms | 5.85 s | 6.47 s |
 
-规则耗时包含现有 Python worker 向量缓存命中取回和 TypeScript 打分；**不是首次上传物品的端到端耗时**。
-Qwen 热查询估算在相同基础上累加该查询各候选对的实际推理时间，扣除模型加载；重复候选对复用原始耗时记录，不把缓存读取速度冒充推理速度。
-Ollama 的 prompt/KV 缓存默认开启，测试按固定分组顺序执行，因此速度受缓存、输入和排序影响。
-共有的首次 CLIP CPU 编码成本为 **16.97 秒/364 条输入**（含约 5.15 秒 CLIP 模型加载），另行记录。
-整机显存只是离散采样，不是精确瞬时峰值；不能据此保证更高分辨率、更多图片或更长上下文也有相同占用。
+Rules timing includes Python-worker cache retrieval and TypeScript scoring, not first-upload end-to-end latency.
+Warm Qwen estimates add measured candidate-pair inference times, excluding model loading; reused pairs retain original inference times rather than substituting cache-read speed.
+Ollama prompt/KV caching is enabled by default, and fixed group order affects timing.
+Shared initial CLIP CPU encoding took 16.97 seconds for 364 inputs, including about 5.15 seconds of model loading.
+GPU usage was sampled, not an exact instantaneous peak; higher image resolution, more images, or longer context may require more memory.
 
-## 建议
+## Recommendation
 
-**保留 CLIP + 规则作为默认方案。** 当前 Qwen 单独作最终判定，会让图片和跨模态无匹配误报变差，不能因为召回变高就直接上线。
-它较适合作为后续候选复核实验，尤其是文字表述复杂、规则覆盖不足的情况。
-下一轮若继续优化，应在新数据上验证“明确冲突、可见相符细节、未知”三个状态，处理遮挡与否定，保留高置信规则，并单独校准拒绝策略。
-本轮没有在看到测试错误后修改提示词再重跑，避免将测试集拟合成好看的结果。
+Keep CLIP + rules as the default. Qwen-only final verification worsens image and cross-modal no-match false positives, despite higher recall.
+It remains useful for subsequent candidate-verification experiments, especially complex text outside rule coverage.
+Future work should distinguish explicit conflicts, visible agreements, and unknown details; handle occlusion and negation; retain reliable rules; and calibrate rejection on new data.
+The prompt was not revised and rerun after inspecting these test errors.
 
-## 复现与文件
+## Reproduction and files
 
-当前模型和运行时已在本机缓存。测试结束已卸载模型并停止项目服务，显存回到约 2,895 MiB；系统原有 Ollama 未停止。
+Model and runtime are cached locally. At the end of the run the project model was unloaded and its server stopped, with total VRAM returning to about 2,895 MiB. The existing system Ollama was left running.
 
 ```powershell
-cd 'D:\work_space\CSCI 1340\lost-item-finder-matching'
 powershell -ExecutionPolicy Bypass -File scripts/startQwenRuntime.ps1
-
-# 新的标识会使用新的判定缓存目录，真正重新推理；不设置则支持断点续跑
 $env:QWEN_RUN_ID = 'fresh-run-01'
 npm run matching:evaluate-qwen
 Remove-Item Env:QWEN_RUN_ID
-
 powershell -ExecutionPolicy Bypass -File scripts/stopQwenRuntime.ps1
 ```
 
-新机器的下载/校验命令见 README。需要联网下载权重，但测试输入图文只发送到本机 loopback API；没有付费推理 API。
-Ollama 的本地调用和 JSON Schema 输出见官方 [Chat API](https://docs.ollama.com/api/chat) 和 [Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs)。
+A new run ID creates a new verdict cache for fresh inference. Omitting it permits resuming the existing run.
+Runtime setup is implemented in `scripts/setupQwenRuntime.ps1`; model weights require an initial download.
+Evaluation inputs go only to loopback; no paid inference API is used.
+Local request and schema documentation: [Chat API](https://docs.ollama.com/api/chat), [Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs).
 
-- `backend/src/matching/qwenVerifier.ts`：固定提示词、结构化判定、loopback 限制、图片读取、内容哈希缓存、推理耗时。
-- `scripts/evaluateQwen.ts`：相同候选数据上的两方案对照、质量指标、分组耗时和硬件采样。
-- `evaluation/qwen-protocol.json`：事前固定的模型、候选数、图片子集和判定策略。
-- `evaluation/results/qwen-comparison.json`：全量 140 个查询、420 个候选对的原始输出、模型 digest 和数据/提示词指纹。
-- `evaluation/results/qwen-runtime-probe.json`、`qwen-hardware.json`、`qwen-gpu-evidence.json`：冷启动、硬件与 GPU 执行证据。
+- `backend/src/matching/qwenVerifier.ts`: fixed prompt, structured verdicts, loopback restriction, image reading, content cache, and inference timing.
+- `scripts/evaluateQwen.ts`: paired policy evaluation, quality metrics, latency groups, and hardware sampling.
+- `evaluation/qwen-protocol.json`: predetermined model, candidate count, image subset, and acceptance policy.
+- `evaluation/results/qwen-comparison.json`: all 140 queries and 420 pairs, model digest, and data/prompt fingerprints.
+- `evaluation/results/qwen-runtime-probe.json`, `qwen-hardware.json`, and `qwen-gpu-evidence.json`: cold-start, hardware, and GPU evidence.
 
-46 个 TypeScript 测试和生产构建通过；真实本地文字、双图探针与整轮实验完成且无技术错误。
-没有将实验模型接入默认服务，也没有改变既有匹配阈值或规则。
+At this stage, 46 TypeScript tests and the production build passed; real text/two-image probes and the full run completed without technical errors.
+Default service thresholds and rules were unchanged.

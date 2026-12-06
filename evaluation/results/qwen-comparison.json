@@ -10046,7 +10046,7 @@
               "conflicts": [],
               "matching_details": [
                 "Both items are ceramic cups with a textured surface.",
-                "Both feature the same two Chinese characters '都京' in black ink.",
+                "Both feature the same two Chinese characters 'U+90FD U+4EAC' in black ink.",
                 "Both have a similar cylindrical shape and white interior."
               ],
               "explanation": "The identical visible markings and physical characteristics indicate the same item."
@@ -10069,7 +10069,7 @@
             "verification": {
               "decision": "different",
               "conflicts": [
-                "Listing A has visible Japanese characters '都京' on its side, while Listing B has no visible text.",
+                "Listing A has visible Japanese characters 'U+90FD U+4EAC' on its side, while Listing B has no visible text.",
                 "Listing A has a smooth, uniform white ceramic surface, while Listing B has a darker, textured base and a lighter upper body.",
                 "Listing A is a cylindrical cup with a slightly tapered rim, while Listing B is a wider, more rounded bowl-like shape."
               ],
@@ -10343,7 +10343,7 @@
             "verification": {
               "decision": "different",
               "conflicts": [
-                "Listing A has visible Japanese characters '都京' on its side, while Listing B has no visible text.",
+                "Listing A has visible Japanese characters 'U+90FD U+4EAC' on its side, while Listing B has no visible text.",
                 "Listing A has a smooth, uniform white ceramic surface, while Listing B has a darker, textured base and a lighter upper body.",
                 "Listing A is a cylindrical cup with a slightly tapered rim, while Listing B is a wider, more rounded bowl-like shape."
               ],

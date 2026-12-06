@@ -30,8 +30,8 @@ try {
   const detailScore=scorePair(detailQuery,detailCandidate,detailA,detailB)!;
   assert(detailScore.baseScore>=calibration.text);assert(detailScore.score<calibration.text);
   assert(detailScore.detailEvidence.conflicts.some(x=>x.field==="mark.motif"));
-  // The previously returned cross pairs are now below the stricter validation threshold.
-  // Check their actual nonzero CLIP scores in both directions, plus rejection in the API.
+
+
   const crossPairs=[];
   for(const [queryId,candidateId] of [["demo-image-only","demo-duck-text"],["demo-text-only","demo-car-photo"]]) {
     const query=matchingDemoListings.find(x=>x.id===queryId)!,candidate=matchingDemoListings.find(x=>x.id===candidateId)!;
