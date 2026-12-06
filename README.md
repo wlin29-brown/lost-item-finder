@@ -26,9 +26,32 @@ npm run dev
 首个请求加载模型会较慢，后续复用同一 Python 进程和向量缓存。
 退出使用 Ctrl+C。API 监听 `127.0.0.1:3001`。
 
-这是**明确启用的本地 demo 模式**，使用固定 `demo-user` 和 mock listings。
+这是**明确启用的本地 demo 模式**，未登录时使用 `demo-user` 和 mock listings；提交 Firebase token 时仍必须验证真实用户，不会退回 demo 身份。
 发布表单现在调用 demo API，搜索和匹配共同读取后端内存数据；浏览器刷新不会丢失，**重启后端会清空新增记录**。
-Firebase 登录、持久化、文件上传和编辑接口仍未接入；图片链接不是文件上传。远程图片是否能参与模型匹配仍受下文的存储域名白名单限制。
+Firebase 登录已接入，需按下节配置；持久化、文件上传和编辑接口仍未接入。图片链接不是文件上传，远程图片是否能参与模型匹配仍受下文的存储域名白名单限制。
+
+## 登录与统一 Report 界面
+
+已合入 `origin/jon/auth` / `fcf1953` 的 Brown Google 登录和退出功能。搜索页正文及顶部导航均有 **Report an item** 按钮。
+Report 保留原字段和提交逻辑，复用搜索页的字体、红色按钮、白色面板及输入框样式；桌面双列、手机单列。
+默认仍为 `clip_rules`，CLIP 模型、规则和阈值未改，Qwen 配置保留。
+
+当前机器没有 Firebase 配置，登录按钮会禁用并说明原因，`npm run dev` 的本地 demo 仍可使用。启用真实登录：
+
+1. 将根目录 `.env.example` 复制为 `.env.local`，填写 Firebase Web 应用的 `VITE_FIREBASE_*` 配置。
+2. 将 `backend/.env.example` 复制为 `backend/.env`，填写同一项目的 Firebase Admin 服务账号配置。私钥只放后端，不使用 `VITE_` 前缀。
+3. 在 Firebase Authentication 启用 Google 登录，并将使用的本地开发主机加入授权域名。
+4. 运行 `npm run dev:auth`，通过 **Sign in with Brown** 登录，再 Report / Find matches。
+
+根目录命令读取根目录的 Vite 环境文件；如果单独运行 `frontend`，将 Web 配置放在 `frontend/.env.local`。
+根目录固定 Firebase Web SDK 12.0.0，以适配本机 Node 22；上游的 13.4.0 安装时要求 Node 24.12+。本轮没有升级本机 Node。
+
+发布、读取自己的物品和匹配请求会自动携带 Firebase ID token。服务端验证 token、已验证的 `@brown.edu` 邮箱以及物品归属，ownerId 不由客户端决定。
+`GET /api/my/listings` 只返回当前用户的未解决物品，账号切换会清除旧匹配页面；搜索仍可公开使用。
+`dev:auth` 不允许匿名发布/匹配；`dev` 仅在无 Authorization 头时允许 demo 身份。两种模式都仍使用内存数据，重启后端会丢失新增物品。
+
+认证测试使用注入的 token verifier 和模拟 Firebase popup 验证成功/失败分支；由于缺少真实项目配置，尚未完成真实 Google 账号的端到端登录验证。
+本轮验证：86 项自动化测试、7 项浏览器测试、根目录构建及前后端独立类型检查通过。浏览器覆盖搜索到 Report 的跳转、桌面/手机布局、未登录拦截和真实本地 CLIP 发布匹配。
 
 ## 2026-12-02 远端分支整合
 
@@ -38,13 +61,13 @@ Firebase 登录、持久化、文件上传和编辑接口仍未接入；图片�
 - `origin/dwayne/create-listing-page` / `77f132b`：创建表单和输入验证。
 
 保留现有 Listing 字段和搜索响应结构。Browse 仅增加自己物品的匹配按钮；创建表单保留字段和布局，服务层从浏览器 mock 改为 `POST /api/listings`，补充提交失败提示。
-`createApp` 挂载新版搜索/详情路由；POST 只在显式 demo 模式启用，ownerId 由服务端决定。匹配 repository 每次读取当前数据，避免只读取启动快照导致新物品不可见。
+`createApp` 挂载新版搜索/详情路由；ownerId 由服务端决定（后续登录整合已允许认证用户 POST）。匹配 repository 每次读取当前数据，避免只读取启动快照导致新物品不可见。
 前后端共用 `shared/listingValidation.ts`，原前端验证文件保留为转导出入口。修复新版关键词分词的转义问题，并纳入其 `*.test.ts` 测试。
 
 默认仍为 `clip_rules`，CLIP、细节冲突规则、阈值保持原配置，Qwen 开关保留。原本的 `feat/local-matching` 分支仍可用于对照。
 统一启动继续使用根目录 `npm run dev`。若单独从 `frontend` 启动 Vite，后端仍需根目录 `npm run dev:api`；开发代理会转发 `/api` 到本机 3001。
 
-本轮验证：70 项 Vitest 测试、5 项 Playwright 浏览器测试、根目录构建及前后端独立 TypeScript 检查通过。
+该轮验证：70 项 Vitest 测试、5 项 Playwright 浏览器测试、根目录构建及前后端独立 TypeScript 检查通过。
 浏览器测试使用真实本地 CLIP，包含原有图文样例、细节冲突拒绝、发布后刷新/搜索/匹配及发布失败重试。未修改匹配打分，也未重新进行质量基准调参或 Qwen 性能评估。
 
 ## 切换匹配方案与超参数
@@ -246,7 +269,7 @@ app.use('/api/matches', matchingRoutes(
 这个片段中的 `firestoreListingRepository` 是 partner 需要提供的真实数据访问实现。
 验证中间件要求有效 token、已验证 `@brown.edu` 邮箱；服务再次检查用户拥有查询记录。
 候选可见性由 repository 保证。前端 `findMatches(id,{token})` 和 `MatchingResultsPage` 已支持传入 ID token。
-独立 `npm run start:api` 未配置真实认证时会拒绝匹配请求；不会自动使用 demo 身份。
+独立 `npm run start:api` 已使用 Firebase Admin 认证；缺少 token 返回 401，缺少服务端配置时携带 token 的请求返回 503，不会自动使用 demo 身份。
 
 ## 图片和运行配置
 

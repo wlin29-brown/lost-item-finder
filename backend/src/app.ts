@@ -5,17 +5,23 @@ import {matchingRoutes,MATCHING_ROUTE_PREFIX} from "./routes/matchingRoutes";
 import listingRoutes from "./routes/listingRoutes";
 import searchRoutes from "./routes/searchRoutes";
 import {createListingController} from "./controllers/createListingController";
+import {getAllListings} from "./services/listingService";
 
-export function createApp(options:{service:MatchingService;authenticate:RequestHandler;demo?:boolean;listings?:MatchableListing[];getDemoListings?:()=>MatchableListing[]}) {
+export function createApp(options:{service:MatchingService;authenticate:RequestHandler;demo?:boolean;listings?:MatchableListing[];getDemoListings?:()=>MatchableListing[];getListings?:()=>MatchableListing[]}) {
   const app=express();
   app.disable("x-powered-by");
   app.get("/api/health",(_req,res)=>res.json({ok:true,status:"ok",demo:!!options.demo,matchingMode:options.service.mode,
     models:options.service.mode==="clip_qwen"?"local OpenCLIP + Qwen (loaded on demand)":"local OpenCLIP + detail rules"}));
   // Only explicit local demo mode exposes its fixture catalog.
   if(options.demo) {
-    app.get("/api/demo/listings",(_req,res)=>res.json({listings:options.getDemoListings?.()??options.listings??[],userId:"demo-user"}));
-    app.post("/api/listings",options.authenticate,express.json({limit:"32kb"}),createListingController);
+    app.get("/api/demo/listings",(_req,res)=>res.json({listings:options.getListings?.()??options.getDemoListings?.()??options.listings??[],userId:"demo-user"}));
   }
+  app.get("/api/my/listings",options.authenticate,(_req,res)=>{
+    const listings=options.getListings?.()??options.getDemoListings?.()??options.listings??getAllListings();
+    res.json({userId:res.locals.userId,demo:!!options.demo,
+      listings:listings.filter(x=>x.ownerId===res.locals.userId&&!x.isResolved)});
+  });
+  app.post("/api/listings",options.authenticate,express.json({limit:"32kb"}),createListingController);
   // Search must precede /:id, preserving the upstream API contract.
   app.use("/api/listings/search",searchRoutes);
   app.use("/api/listings",listingRoutes);

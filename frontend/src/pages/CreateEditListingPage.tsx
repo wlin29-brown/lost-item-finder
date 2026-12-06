@@ -7,9 +7,6 @@ import {
   type NewListingInput,
 } from "../services/listingValidation";
 
-// TODO: replace with the signed-in user's uid once authService is wired up.
-const DEMO_OWNER_ID = "demo-user";
-
 const CATEGORY_OPTIONS: { value: ListingCategory; label: string }[] = [
   { value: "electronics", label: "Electronics" },
   { value: "clothing", label: "Clothing" },
@@ -57,8 +54,7 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
     setSubmitError("");
     try {
       const listing = await createListingMock(
-        { ...input, imageUrl: input.imageUrl || undefined },
-        DEMO_OWNER_ID
+        { ...input, imageUrl: input.imageUrl || undefined }
       );
       setCreated(listing);
       setInput(emptyInput());
@@ -71,10 +67,13 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
   }
 
   return (
-    <main>
-      <h1>Report an item</h1>
-      <p>Lost something on campus, or found something that isn't yours? Post it here.</p>
-      {submitError && <p role="alert">{submitError}</p>}
+    <main className="page report-page">
+      <header className="page-header">
+        <p className="eyebrow">BROWN UNIVERSITY</p>
+        <h1>Report an item</h1>
+        <p>Lost something on campus, or found something that isn't yours? Post it here.</p>
+      </header>
+      {submitError && <p className="error-message" role="alert">{submitError}</p>}
 
       {created && (
         <p role="status">
@@ -82,8 +81,8 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
         </p>
       )}
 
-      <form onSubmit={handleSubmit} noValidate>
-        <fieldset>
+      <form className="search-panel report-form" onSubmit={handleSubmit} noValidate>
+        <fieldset className="report-kind">
           <legend>I…</legend>
           {(["lost", "found"] as ListingStatus[]).map((status) => (
             <label key={status}>
@@ -98,7 +97,8 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
           ))}
         </fieldset>
 
-        <label>
+        <div className="report-fields">
+        <label className="field">
           What is it?
           <input
             value={input.title}
@@ -106,9 +106,9 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
             onChange={(event) => update("title", event.target.value)}
           />
         </label>
-        {errors.title && <p role="alert">{errors.title}</p>}
+        {errors.title && <p className="error-message" role="alert">{errors.title}</p>}
 
-        <label>
+        <label className="field">
           Category
           <select
             value={input.category}
@@ -120,7 +120,7 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
           </select>
         </label>
 
-        <label>
+        <label className="field">
           Location
           <input
             value={input.location}
@@ -128,9 +128,9 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
             onChange={(event) => update("location", event.target.value)}
           />
         </label>
-        {errors.location && <p role="alert">{errors.location}</p>}
+        {errors.location && <p className="error-message" role="alert">{errors.location}</p>}
 
-        <label>
+        <label className="field">
           Date
           <input
             type="date"
@@ -138,9 +138,9 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
             onChange={(event) => update("date", event.target.value)}
           />
         </label>
-        {errors.date && <p role="alert">{errors.date}</p>}
+        {errors.date && <p className="error-message" role="alert">{errors.date}</p>}
 
-        <label>
+        <label className="field full-width">
           Details (optional)
           <textarea
             rows={3}
@@ -149,9 +149,9 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
             onChange={(event) => update("description", event.target.value)}
           />
         </label>
-        {errors.description && <p role="alert">{errors.description}</p>}
+        {errors.description && <p className="error-message" role="alert">{errors.description}</p>}
 
-        <label>
+        <label className="field full-width">
           Image link (optional)
           <input
             type="url"
@@ -160,9 +160,10 @@ export function CreateEditListingPage({ onCreated }: CreateEditListingPageProps)
             onChange={(event) => update("imageUrl", event.target.value)}
           />
         </label>
-        {errors.imageUrl && <p role="alert">{errors.imageUrl}</p>}
+        {errors.imageUrl && <p className="error-message" role="alert">{errors.imageUrl}</p>}
+        </div>
 
-        <button type="submit" disabled={submitting}>
+        <button className="primary-button" type="submit" disabled={submitting}>
           {submitting ? "Posting…" : "Post listing"}
         </button>
       </form>

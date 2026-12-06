@@ -5,7 +5,7 @@ import { searchListings } from "../services/searchService";
 import { SearchBar } from "../components/SearchBar";
 import { SearchFilters } from "../components/SearchFilters";
 
-export function BrowsePage({onMatch,currentUserId}:{onMatch?:(id:string)=>void;currentUserId?:string} = {}) {
+export function BrowsePage({onMatch,currentUserId,onReport}:{onMatch?:(id:string)=>void;currentUserId?:string;onReport?:()=>void} = {}) {
   const [filters, setFilters] = useState<ListingSearchFilters>({});
   const [results, setResults] = useState<Listing[]>([]);
   const [total, setTotal] = useState(0);
@@ -43,6 +43,7 @@ export function BrowsePage({onMatch,currentUserId}:{onMatch?:(id:string)=>void;c
         <p className="eyebrow">BROWN UNIVERSITY</p>
         <h1>Lost &amp; Found</h1>
         <p>Search items reported around campus or narrow results with filters.</p>
+        {onReport && <button className="primary-button" type="button" onClick={onReport}>Report an item</button>}
       </header>
 
       <section className="search-panel" aria-label="Search lost and found listings">

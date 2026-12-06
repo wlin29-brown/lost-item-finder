@@ -1,2 +1,3 @@
-// TODO: Export the configured Firestore database instance.
-export {};
+import admin from "./firebaseAdmin";
+
+export const firestore = admin.firestore();
