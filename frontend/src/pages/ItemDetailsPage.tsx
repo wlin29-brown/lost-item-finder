@@ -27,11 +27,11 @@ useEffect(() => {
   return (
     <main>
       <h1>{listing.title}</h1>
-      <p>{listing.description}</p>
-      <p>{listing.category}</p>
-      <p>{listing.status}</p>
-      <p>{listing.location}</p>
-      <p>{listing.date}</p>
+      <p>Description: {listing.description}</p>
+      <p>Category: {listing.category}</p>
+      <p>Status: {listing.status}</p>
+      <p>Location: {listing.location}</p>
+      <p>Date: {listing.date}</p>
       
     </main>
   );
