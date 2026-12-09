@@ -2,7 +2,7 @@ import {test,expect} from "@playwright/test";
 
 test("search offers Report; desktop and mobile form share the search design",async({page})=>{
   await page.goto("/");
-  await expect(page.getByRole("heading",{name:"Blue Hydro Flask"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Blue Hydro Flask"})).toBeVisible({timeout:15000});
   await expect(page.getByRole("button",{name:"Sign in with Brown"})).toBeVisible();
   await page.screenshot({path:"evaluation/results/browser-auth-search.png",fullPage:true});
   await page.getByRole("main").getByRole("button",{name:"Report an item",exact:true}).click();

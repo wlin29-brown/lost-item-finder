@@ -11,6 +11,13 @@ export async function getListings(): Promise<Listing[]> {
   return response.json() as Promise<Listing[]>;
 }
 
+export async function getListingById(id: string): Promise<Listing | undefined> {
+  const response = await fetch(`${API_BASE}/api/listings/${encodeURIComponent(id)}`);
+  if (response.status === 404) return undefined;
+  if (!response.ok) throw new Error(`Could not load listing (${response.status})`);
+  return response.json() as Promise<Listing>;
+}
+
 
 export async function createListingMock(input: NewListingInput, _ownerId?: string): Promise<Listing> {
   const token=await getIdToken();

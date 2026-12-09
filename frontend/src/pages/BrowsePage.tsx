@@ -5,7 +5,7 @@ import { searchListings } from "../services/searchService";
 import { SearchBar } from "../components/SearchBar";
 import { SearchFilters } from "../components/SearchFilters";
 
-export function BrowsePage({onMatch,currentUserId,onReport}:{onMatch?:(id:string)=>void;currentUserId?:string;onReport?:()=>void} = {}) {
+export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:(id:string)=>void;currentUserId?:string;onReport?:()=>void;onDetails?:(id:string)=>void} = {}) {
   const [filters, setFilters] = useState<ListingSearchFilters>({});
   const [results, setResults] = useState<Listing[]>([]);
   const [total, setTotal] = useState(0);
@@ -72,14 +72,14 @@ export function BrowsePage({onMatch,currentUserId,onReport}:{onMatch?:(id:string
           </div>
         )}
         {results.map((listing) => (
-          <ListingCard key={listing.id} listing={listing} onMatch={listing.ownerId===currentUserId?onMatch:undefined} />
+          <ListingCard key={listing.id} listing={listing} onMatch={listing.ownerId===currentUserId?onMatch:undefined} onDetails={onDetails} />
         ))}
       </section>
     </main>
   );
 }
 
-function ListingCard({ listing, onMatch }: { listing: Listing; onMatch?:(id:string)=>void }) {
+function ListingCard({ listing, onMatch, onDetails }: { listing: Listing; onMatch?:(id:string)=>void; onDetails?:(id:string)=>void }) {
   return (
     <article className="listing-card">
       {listing.imageUrl ? (
@@ -94,6 +94,7 @@ function ListingCard({ listing, onMatch }: { listing: Listing; onMatch?:(id:stri
         </div>
         <h2>{listing.title}</h2>
         <p>{listing.description}</p>
+        {onDetails && <button className="clear-button" type="button" onClick={()=>onDetails(listing.id)}>View details</button>}
         {onMatch && <button type="button" onClick={()=>onMatch(listing.id)}>Find matches</button>}
         <div className="listing-meta">
           <span>{listing.location}</span>
