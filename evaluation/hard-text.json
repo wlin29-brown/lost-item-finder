@@ -1,0 +1,125 @@
+{
+  "description": "Authored before running CLIP-only evaluation. Each family contains three distinct found items, two positive paraphrases and two absent items. Metadata is identical within each family. Validation and test families are disjoint.",
+  "families": [
+    {"split":"validation","family":"backpack","category":"accessories","gallery":[
+      "Black North Face backpack with a red fox patch and a broken left zipper.",
+      "Black North Face backpack with a blue star patch and two working zippers.",
+      "Red Jansport backpack with a white flower patch and a mesh bottle pocket."
+    ],"queries":[
+      "My black North Face bag has a fox badge in red. Its left zip is broken.",
+      "Lost a black North Face rucksack with a blue star badge; both zips work.",
+      "Black North Face backpack with a green frog patch and a broken right zipper.",
+      "Black Jansport backpack with a yellow moon patch and no bottle pocket."
+    ]},
+    {"split":"validation","family":"bottle","category":"other","gallery":[
+      "Blue Hydro Flask water bottle with a dented base and a white mountain sticker.",
+      "Blue Hydro Flask water bottle with a smooth base and a red heart sticker.",
+      "Green Nalgene water bottle with a black screw cap and no stickers."
+    ],"queries":[
+      "Missing my blue Hydro Flask. The bottom is dented and it has a white mountain decal.",
+      "Blue Hydro Flask with a red heart decal and an undamaged bottom.",
+      "Blue Hydro Flask water bottle with a yellow sun sticker and a scratched cap.",
+      "Green Nalgene water bottle with a white cap and an orange fish sticker."
+    ]},
+    {"split":"validation","family":"headphones","category":"electronics","gallery":[
+      "Black Sony over-ear headphones with silver tape on the left earcup.",
+      "Black Sony over-ear headphones with a red cable and no tape.",
+      "White Bose over-ear headphones in a gray fabric case."
+    ],"queries":[
+      "Lost black Sony headphones, the left ear cup is repaired with silver tape.",
+      "My black Sony headphones have a red wire and no repairs or tape.",
+      "Black Sony over-ear headphones with blue tape on the right earcup.",
+      "White Bose over-ear headphones in a bright orange hard case."
+    ]},
+    {"split":"validation","family":"umbrella","category":"accessories","gallery":[
+      "Black folding umbrella with a wooden curved handle and a torn edge.",
+      "Black folding umbrella with a straight rubber handle and a red wrist strap.",
+      "Yellow long umbrella with a duck-shaped handle."
+    ],"queries":[
+      "Missing a compact black umbrella. It has a curved wooden grip and a rip along the edge.",
+      "A black collapsible umbrella with a red wrist loop and a straight rubber grip.",
+      "Black folding umbrella with a curved metal handle and a green wrist strap.",
+      "Yellow long umbrella with a cat-shaped handle."
+    ]},
+    {"split":"validation","family":"wallet","category":"accessories","gallery":[
+      "Brown leather bifold wallet with initials AB embossed inside and a brass snap.",
+      "Brown leather bifold wallet with initials CD embossed inside and a silver snap.",
+      "Black nylon wallet with a yellow zipper and a bicycle logo."
+    ],"queries":[
+      "My brown leather folding wallet has AB stamped inside and a brass clasp.",
+      "Lost a brown leather wallet with a silver clasp and the letters CD inside.",
+      "Brown leather bifold wallet with initials EF embossed inside and a brass snap.",
+      "Black nylon wallet with a blue zipper and a mountain logo."
+    ]},
+    {"split":"validation","family":"notebook","category":"books","gallery":[
+      "Red spiral notebook with a black cat sticker and calculus notes.",
+      "Red spiral notebook with a white dog sticker and chemistry notes.",
+      "Blue hardcover notebook with a gold moon on the cover."
+    ],"queries":[
+      "Lost my red spiral-bound maths notebook with a black cat decal, full of calculus.",
+      "Red spiral-bound book of chemistry notes, white dog decal on the front.",
+      "Red spiral notebook with a green turtle sticker and biology notes.",
+      "Blue hardcover notebook with a silver star on the cover."
+    ]},
+    {"split":"test","family":"earbuds","category":"electronics","gallery":[
+      "White AirPods Pro in a white case with a blue whale sticker and a scratched hinge.",
+      "White AirPods Pro in a white case with a red apple sticker and an intact hinge.",
+      "Black Samsung Galaxy Buds in a purple silicone case."
+    ],"queries":[
+      "My white AirPods Pro case has a whale decal in blue and scratches near the hinge.",
+      "Lost white AirPods Pro, red apple decal on the white case, hinge is undamaged.",
+      "White AirPods Pro in a white case with a green dinosaur sticker and a scratched hinge.",
+      "Black Samsung Galaxy Buds in a yellow silicone case."
+    ]},
+    {"split":"test","family":"charger","category":"electronics","gallery":[
+      "White Apple 67W USB-C charger with a frayed cable and black tape near the plug.",
+      "White Apple 67W USB-C charger with a braided green cable and no tape.",
+      "Black Lenovo laptop charger with a rectangular yellow connector."
+    ],"queries":[
+      "Missing an Apple white 67 watt USB-C power adapter. The damaged cord has black tape by the plug.",
+      "White Apple 67 watt USB-C adapter with a green braided cord without tape.",
+      "White Apple 67W USB-C charger with a braided blue cable and red tape near the plug.",
+      "Black Lenovo laptop charger with a round silver connector."
+    ]},
+    {"split":"test","family":"keys","category":"keys","gallery":[
+      "Three silver keys on a ring with a red leather strap and a small brass bell.",
+      "Three silver keys on a ring with a blue leather strap and a plastic shark charm.",
+      "Two brass keys attached to a green fabric lanyard."
+    ],"queries":[
+      "Lost a keyring with three silver keys, a red leather loop and a little brass bell.",
+      "My three silver keys have a blue leather loop and a shark shaped plastic charm.",
+      "Three silver keys on a ring with a yellow leather strap and a plastic turtle charm.",
+      "Two brass keys attached to a purple fabric lanyard."
+    ]},
+    {"split":"test","family":"jacket","category":"clothing","gallery":[
+      "Black Patagonia puffer jacket size medium with a torn right cuff and red lining.",
+      "Black Patagonia puffer jacket size large with intact cuffs and blue lining.",
+      "Green Columbia rain jacket with a yellow hood."
+    ],"queries":[
+      "Missing a medium black Patagonia down jacket, red inside, right sleeve cuff is ripped.",
+      "Large black Patagonia padded jacket with blue inside and undamaged sleeve cuffs.",
+      "Black Patagonia puffer jacket size small with intact cuffs and orange lining.",
+      "Green Columbia rain jacket with a white hood."
+    ]},
+    {"split":"test","family":"mug","category":"other","gallery":[
+      "White ceramic mug with a blue bicycle drawing and a chipped handle.",
+      "White ceramic mug with a red bicycle drawing and an intact handle.",
+      "Black travel mug with a silver lid and a green tree logo."
+    ],"queries":[
+      "Lost a white pottery cup with a bicycle painted blue. A piece is chipped off its handle.",
+      "White ceramic cup with a red bike illustration and an undamaged handle.",
+      "White ceramic mug with a green bicycle drawing and a chipped handle.",
+      "Black travel mug with a gold lid and a blue tree logo."
+    ]},
+    {"split":"test","family":"watch","category":"accessories","gallery":[
+      "Silver analog wristwatch with a blue dial, brown leather strap and a cracked glass face.",
+      "Silver analog wristwatch with a blue dial, black leather strap and intact glass.",
+      "Black digital wristwatch with a red rubber strap."
+    ],"queries":[
+      "My silver watch has hands on a blue dial, a brown leather band, and cracked glass.",
+      "Silver watch with hands on a blue dial, black leather band and unbroken glass.",
+      "Silver analog wristwatch with a green dial, brown leather strap and a cracked glass face.",
+      "Black digital wristwatch with a yellow rubber strap."
+    ]}
+  ]
+}

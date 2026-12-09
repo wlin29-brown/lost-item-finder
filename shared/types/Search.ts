@@ -4,8 +4,3 @@ export interface SearchListingsResponse {
   listings: Listing[];
   total: number;
 }
-
-export type SearchListings = (
-  listings: Listing[],
-  filters: ListingSearchFilters
-) => Listing[];

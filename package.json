@@ -1,0 +1,43 @@
+{
+  "name": "lost-item-finder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"tsx backend/src/server.ts --demo\" \"vite --host 127.0.0.1\"",
+    "dev:api": "tsx backend/src/server.ts --demo",
+    "dev:auth": "concurrently -k \"tsx backend/src/server.ts\" \"vite --host 127.0.0.1\"",
+    "start:api": "tsx backend/src/server.ts",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "matching:evaluate": "tsx scripts/evaluateMatching.ts",
+    "matching:evaluate-details": "tsx scripts/evaluateDetails.ts",
+    "matching:evaluate-qwen": "tsx scripts/evaluateQwen.ts",
+    "matching:smoke": "tsx scripts/smokeMatching.ts",
+    "matching:smoke-modes": "tsx scripts/smokeMatchingModes.ts"
+  },
+  "dependencies": {
+    "dotenv": "16.6.1",
+    "express": "5.1.0",
+    "firebase": "12.0.0",
+    "firebase-admin": "12.7.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/express": "5.0.1",
+    "@types/node": "22.15.30",
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.6",
+    "@types/supertest": "6.0.3",
+    "concurrently": "9.1.2",
+    "supertest": "7.1.4",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "vitest": "3.2.4"
+  }
+}

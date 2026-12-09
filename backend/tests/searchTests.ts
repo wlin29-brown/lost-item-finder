@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mockListings } from "../../../shared/mocks/mockListings";
+import { mockListings } from "../../shared/mocks/mockListings";
 import { searchListings } from "../src/search/combineFilters";
 
 describe("searchListings", () => {

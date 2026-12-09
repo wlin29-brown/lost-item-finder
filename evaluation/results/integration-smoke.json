@@ -1,0 +1,249 @@
+{
+  "model": "CLIP + explicit text details",
+  "results": [
+    {
+      "query": "demo-bag",
+      "seconds": 5.3706269,
+      "result": {
+        "queryId": "demo-bag",
+        "matches": [
+          {
+            "listing": {
+              "status": "found",
+              "isResolved": false,
+              "ownerId": "demo-finder",
+              "id": "demo-bag-found",
+              "title": "Dark school bag",
+              "description": "Dark backpack with two front pockets and a small red keychain.",
+              "location": "Rockefeller Library",
+              "date": "2026-11-17",
+              "category": "accessories"
+            },
+            "score": 0.9300072401466337,
+            "baseScore": 0.9300072401466337,
+            "detailEvidence": {
+              "compared": 1,
+              "conflicts": [],
+              "penalty": 0
+            },
+            "profile": "text",
+            "threshold": 0.78,
+            "rankingScore": 0.6818510915756077,
+            "components": {
+              "text": 0.9266676701712535,
+              "image": null,
+              "imageText": null,
+              "textImage": null,
+              "metadata": 0.9600633699250545
+            },
+            "weights": {
+              "text": 0.9,
+              "metadata": 0.1
+            }
+          }
+        ],
+        "considered": 8,
+        "unscorable": 0,
+        "warnings": [],
+        "state": "matches"
+      }
+    },
+    {
+      "query": "demo-image-only",
+      "seconds": 0.042262800000000426,
+      "result": {
+        "queryId": "demo-image-only",
+        "matches": [
+          {
+            "listing": {
+              "status": "found",
+              "isResolved": false,
+              "ownerId": "demo-finder",
+              "id": "demo-duck-photo",
+              "imageUrl": "/demo/obj1__6.png"
+            },
+            "score": 0.9549461012877446,
+            "baseScore": 0.9549461012877446,
+            "detailEvidence": {
+              "compared": 0,
+              "conflicts": [],
+              "penalty": 0
+            },
+            "profile": "image",
+            "threshold": 0.82,
+            "rankingScore": 0.7497005627096923,
+            "components": {
+              "text": null,
+              "image": 0.9549461012877446,
+              "imageText": null,
+              "textImage": null,
+              "metadata": null
+            },
+            "weights": {
+              "image": 1
+            }
+          }
+        ],
+        "considered": 8,
+        "unscorable": 0,
+        "warnings": [],
+        "state": "matches"
+      }
+    },
+    {
+      "query": "demo-text-only",
+      "seconds": 0.028494400000000496,
+      "result": {
+        "queryId": "demo-text-only",
+        "matches": [],
+        "considered": 8,
+        "unscorable": 0,
+        "warnings": [],
+        "state": "no_matches"
+      }
+    },
+    {
+      "query": "demo-no-match",
+      "seconds": 0.02967489999999998,
+      "result": {
+        "queryId": "demo-no-match",
+        "matches": [],
+        "considered": 8,
+        "unscorable": 0,
+        "warnings": [],
+        "state": "no_matches"
+      }
+    },
+    {
+      "query": "demo-detail-present",
+      "seconds": 0.027321500000000016,
+      "result": {
+        "queryId": "demo-detail-present",
+        "matches": [
+          {
+            "listing": {
+              "status": "found",
+              "isResolved": false,
+              "ownerId": "demo-finder",
+              "id": "demo-detail-found",
+              "description": "White AirPods Pro in a white case with a blue whale sticker and a scratched hinge.",
+              "category": "electronics",
+              "location": "Rockefeller Library",
+              "date": "2026-11-01"
+            },
+            "score": 0.8930877596084839,
+            "baseScore": 0.8930877596084839,
+            "detailEvidence": {
+              "compared": 5,
+              "conflicts": [],
+              "penalty": 0
+            },
+            "profile": "text",
+            "threshold": 0.78,
+            "rankingScore": 0.5140352709476538,
+            "components": {
+              "text": 0.8812086217872043,
+              "image": null,
+              "imageText": null,
+              "textImage": null,
+              "metadata": 1
+            },
+            "weights": {
+              "text": 0.9,
+              "metadata": 0.1
+            }
+          }
+        ],
+        "considered": 8,
+        "unscorable": 0,
+        "warnings": [],
+        "state": "matches"
+      }
+    },
+    {
+      "query": "demo-detail-absent",
+      "seconds": 0.027032900000000155,
+      "result": {
+        "queryId": "demo-detail-absent",
+        "matches": [],
+        "considered": 8,
+        "unscorable": 0,
+        "warnings": [],
+        "state": "no_matches"
+      }
+    }
+  ],
+  "crossPairs": [
+    {
+      "queryId": "demo-image-only",
+      "candidateId": "demo-duck-text",
+      "score": 0.31108706761608307,
+      "threshold": 0.32,
+      "rejected": true
+    },
+    {
+      "queryId": "demo-text-only",
+      "candidateId": "demo-car-photo",
+      "score": 0.2875168869064845,
+      "threshold": 0.32,
+      "rejected": true
+    }
+  ],
+  "detailRejection": {
+    "listing": {
+      "status": "found",
+      "isResolved": false,
+      "ownerId": "demo-finder",
+      "id": "demo-detail-found",
+      "description": "White AirPods Pro in a white case with a blue whale sticker and a scratched hinge.",
+      "category": "electronics",
+      "location": "Rockefeller Library",
+      "date": "2026-11-01"
+    },
+    "score": 0.43859977067333256,
+    "baseScore": 0.8385997706733326,
+    "detailEvidence": {
+      "compared": 6,
+      "conflicts": [
+        {
+          "field": "mark.color",
+          "left": {
+            "value": "green",
+            "evidence": "White AirPods Pro in a white case with a green dinosaur sticker and a scratched hinge"
+          },
+          "right": {
+            "value": "blue",
+            "evidence": "White AirPods Pro in a white case with a blue whale sticker and a scratched hinge"
+          }
+        },
+        {
+          "field": "mark.motif",
+          "left": {
+            "value": "dinosaur",
+            "evidence": "White AirPods Pro in a white case with a green dinosaur sticker and a scratched hinge"
+          },
+          "right": {
+            "value": "whale",
+            "evidence": "White AirPods Pro in a white case with a blue whale sticker and a scratched hinge"
+          }
+        }
+      ],
+      "penalty": 0.4
+    },
+    "profile": "text",
+    "threshold": 0.78,
+    "rankingScore": -1.5518192242121251,
+    "components": {
+      "text": 0.8206664118592585,
+      "image": null,
+      "imageText": null,
+      "textImage": null,
+      "metadata": 1
+    },
+    "weights": {
+      "text": 0.9,
+      "metadata": 0.1
+    }
+  },
+  "missingImageHandled": true
+}

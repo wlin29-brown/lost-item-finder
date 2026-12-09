@@ -1,0 +1,17 @@
+{
+  "mode": "clip_rules",
+  "qwen": {
+    "autoStart": true,
+    "baseUrl": "http://127.0.0.1:11435",
+    "model": "qwen3-vl:8b-instruct",
+    "candidateK": 5,
+    "numContext": 8192,
+    "numPredict": 384,
+    "temperature": 0,
+    "seed": 42,
+    "timeoutMs": 180000,
+    "keepAlive": "5m",
+    "runtimePath": ".cache/ollama-0.40.19/ollama.exe",
+    "modelCache": ".cache/qwen-models"
+  }
+}

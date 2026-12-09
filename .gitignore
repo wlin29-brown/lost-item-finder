@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+.cache/
+dist/
+__pycache__/
+*.pyc
+.env
+.env.local
+.env.*
+!.env.example
+.DS_Store
+public/uploads/
+public/demo/
+test-results/
+playwright-report/

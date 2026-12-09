@@ -1,4 +1,5 @@
 export type ListingStatus = "lost" | "found";
+
 export type ListingCategory =
   | "electronics"
   | "clothing"
@@ -15,11 +16,11 @@ export interface Listing {
   category: ListingCategory;
   status: ListingStatus;
   location: string;
-  date: string; // ISO date string, e.g. 2026-11-20
+  date: string; // YYYY-MM-DD
   ownerId: string;
   imageUrl?: string;
   isResolved: boolean;
-  createdAt: string; // ISO timestamp
+  createdAt: string;
 }
 
 export interface ListingSearchFilters {

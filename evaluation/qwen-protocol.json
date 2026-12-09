@@ -1,0 +1,15 @@
+{
+  "version":"qwen-local-v1",
+  "model":"qwen3-vl:8b-instruct",
+  "quantization":"Q4_K_M",
+  "candidateK":5,
+  "returnK":3,
+  "photoQueryObjects":[6,12,16,18],
+  "photoQueryViews":[0,36],
+  "temperature":0,
+  "seed":42,
+  "numContext":8192,
+  "numPredict":384,
+  "acceptance":"decision == compatible AND conflicts.length == 0; no score tuning",
+  "description":"Fixed before Qwen quality evaluation. All hard-text validation/test and all fresh detail cases; selected COIL test objects at front/back views with present/removed correct candidates, across image, both cross directions, and fusion. Top-5 raw CLIP content retrieval (no metadata, rule penalty or acceptance threshold); final Qwen-accepted candidates keep CLIP order. Prior data are regression diagnostics, not an independent blind benchmark. Include indistinguishable absent cases and report them separately. No production matcher replacement."
+}

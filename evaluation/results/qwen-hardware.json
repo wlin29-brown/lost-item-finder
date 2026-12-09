@@ -1,0 +1,8 @@
+{
+  "cpu": "Intel(R) Core(TM) Ultra 9 285K",
+  "cores": 24,
+  "logicalProcessors": 24,
+  "ramBytes": 33706221568,
+  "gpu": "NVIDIA GeForce RTX 5080, 16303, 9072, 621.40",
+  "capturedAt": "2026-11-28T23:22:54.6786728-05:00"
+}

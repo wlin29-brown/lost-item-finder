@@ -1,2 +1,6 @@
-// TODO: Experiment with image embeddings (e.g. CLIP-style model).
-export {};
+import type {MatchableListing} from "../../../shared/types/Matching";
+
+
+export function imageInput(item:MatchableListing):string|undefined {
+  return item.imageUrl?.trim() || undefined;
+}

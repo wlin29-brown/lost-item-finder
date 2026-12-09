@@ -1,4 +1,4 @@
-import type { Listing, ListingCategory } from "../../../../shared/types/Listing";
+import type { Listing, ListingCategory } from "../../../shared/types/Listing";
 
 export function filterByCategory(
   listings: Listing[],
