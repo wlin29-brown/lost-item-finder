@@ -2,8 +2,8 @@ import type {RequestHandler} from "express";
 import {verifyFirebaseToken,type VerifyIdToken} from "./verifyFirebaseToken";
 
 export function createAuthentication(demo:boolean, loadVerifier:()=>Promise<VerifyIdToken|undefined> = async()=>{
-  const {firebaseAuth}=await import("../database/firebaseAdmin");
-  return firebaseAuth ? token=>firebaseAuth.verifyIdToken(token) : undefined;
+  const {default: admin}=await import("../database/firebaseAdmin");
+  return admin.apps.length ? token=>admin.auth().verifyIdToken(token) : undefined;
 }):RequestHandler {
   return async(req,res,next)=>{
 
