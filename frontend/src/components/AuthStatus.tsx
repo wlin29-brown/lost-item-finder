@@ -1,4 +1,31 @@
-// TODO: Subscribe to Firebase onAuthStateChanged and expose signed-in state.
+import { useEffect, useState } from "react";
+import type { User } from "firebase/auth";
+import { subscribeToAuth, signOutUser } from "../services/authService";
+import { SignInButton } from "./SignInButton";
+
 export function AuthStatus() {
-  return <span>Not signed in</span>;
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const unsubscribe = subscribeToAuth((currentUser) => {
+      setUser(currentUser);
+    });
+    return unsubscribe;
+  }, []);
+
+  const isBrownUser =
+    user?.email?.toLowerCase().endsWith("@brown.edu") ?? false;
+
+  if (user && isBrownUser) {
+    return (
+      <div>
+        <span>Signed in as {user.email}</span>{" "}
+        <button type="button" onClick={signOutUser}>
+          Sign out
+        </button>
+      </div>
+    );
+  }
+
+  return <SignInButton />;
 }
