@@ -55,9 +55,17 @@ export function findListings(filters: ListingSearchFilters): Listing[] {
   return searchListings(mockListings, filters);
 }
 
-export function createListing(input: NewListingInput, ownerId: string): Listing {
+export async function createListing(input: NewListingInput, ownerId: string): Promise<Listing> {
   const listing: Listing = {...input, title: input.title.trim(), description: input.description.trim(),
     location: input.location.trim(), id: randomUUID(), ownerId, isResolved: false, createdAt: new Date().toISOString()};
   mockListings.push(listing);
+  if (store) {
+    try {
+      await store.save(listing);
+    } catch (err) {
+      mockListings.splice(mockListings.indexOf(listing), 1);
+      throw err;
+    }
+  }
   return listing;
 }
