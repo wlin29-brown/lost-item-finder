@@ -57,7 +57,7 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
         <SearchFilters filters={filters} onChange={setFilters} />
         <div className="search-actions">
           <span className="result-count">
-            {loading ? "Searching…" : `${total} result${total === 1 ? "" : "s"}`}
+            {loading ? "Checking the board…" : `${total} result${total === 1 ? "" : "s"}`}
           </span>
           <button className="clear-button" type="button" onClick={clearFilters}>
             Clear filters
@@ -70,8 +70,8 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
       <section className="listing-grid" aria-label="Search results" aria-live="polite">
         {!loading && !error && results.length === 0 && (
           <div className="empty-state">
-            <h2>No matching listings</h2>
-            <p>Try a different keyword or remove one of your filters.</p>
+            <h2>Nothing pinned here yet</h2>
+            <p>Try a different word or clear a filter. New stuff gets posted all the time.</p>
           </div>
         )}
         {results.map((listing) => (
@@ -87,6 +87,7 @@ function ListingCard({ listing, onMatch, onDetails }: { listing: Listing; onMatc
     <article className="listing-card">
       {listing.imageUrl && <img className="listing-image" src={listing.imageUrl} alt={listing.title} />}
       <h2>{listing.title}</h2>
+      {listing.isResolved && <span className="returned-stamp">Returned</span>}
       <p>{listing.description}</p>
       <p className="listing-card__meta">{categoryLabels[listing.category]} · {listing.location}</p>
       {/* shows up first even though it comes after the title in the code */}

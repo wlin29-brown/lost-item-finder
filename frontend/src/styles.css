@@ -57,7 +57,7 @@ h1 { margin: 8px 0; font-family: "Source Serif 4", Georgia, serif; font-size: cl
 }
 
 /* index cards pinned on the board */
-.listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 22px; }
+.listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px 20px; margin-top: 30px; } /* extra row gap so the tape has room */
 
 .listing-card { position: relative; display: flex; flex-direction: column; background: #fffdf8; border: 1px solid #1f1a17; padding: 12px 16px 16px; }
 .listing-card h2 { margin: 12px 0 4px; font-family: "Source Serif 4", Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.25; }
@@ -88,3 +88,52 @@ h1 { margin: 8px 0; font-family: "Source Serif 4", Georgia, serif; font-size: cl
 /* ring goes around the whole card when you tab to it */
 .view-details:focus-visible { outline: none; }
 .view-details:focus-visible::after { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+
+/* cards look pinned up by hand */
+.listing-card { transform: rotate(-0.8deg); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.listing-card:nth-child(even) { transform: rotate(0.7deg); }
+.listing-card:nth-child(3n) { transform: rotate(-0.3deg); }
+
+/* straightens and lifts when you hover or tab to it */
+.listing-card:hover,
+.listing-card:focus-within { transform: rotate(0deg) translateY(-3px); box-shadow: 0 0 0 1px #1f1a17, 0 6px 0 #1f1a1720; }
+
+/* tape strip at the top of each card */
+.listing-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 72px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: #f3ecd2cc;
+  border: 1px solid #1f1a1726;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* red stamp for items that got back to their owner */
+.returned-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  padding: 4px 14px;
+  border: 3px double #96372f;
+  background: #fffdf8e6;
+  color: #96372f;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* no tilting animation for people who turned off motion in their settings */
+@media (prefers-reduced-motion: reduce) {
+  .listing-card { transition: none; }
+  .listing-card:hover,
+  .listing-card:focus-within { transform: none; }
+}
