@@ -4,6 +4,8 @@ import type { SearchListingsResponse } from "../../../shared/types/Search";
 import { searchListings } from "../services/searchService";
 import { SearchBar } from "../components/SearchBar";
 import { SearchFilters } from "../components/SearchFilters";
+import { formatDate } from "../utils/formatDate";
+import { categoryLabels } from "../utils/categoryLabels";
 
 export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:(id:string)=>void;currentUserId?:string;onReport?:()=>void;onDetails?:(id:string)=>void} = {}) {
   const [filters, setFilters] = useState<ListingSearchFilters>({});
@@ -90,7 +92,7 @@ function ListingCard({ listing, onMatch, onDetails }: { listing: Listing; onMatc
       <div className="listing-card-content">
         <div className="listing-card-topline">
           <span className={`status-pill ${listing.status}`}>{listing.status}</span>
-          <span className="category-label">{listing.category}</span>
+          <span className="category-label">{categoryLabels[listing.category]}</span>
         </div>
         <h2>{listing.title}</h2>
         <p>{listing.description}</p>
@@ -98,7 +100,7 @@ function ListingCard({ listing, onMatch, onDetails }: { listing: Listing; onMatc
         {onMatch && <button type="button" onClick={()=>onMatch(listing.id)}>Find matches</button>}
         <div className="listing-meta">
           <span>{listing.location}</span>
-          <time dateTime={listing.date}>{listing.date}</time>
+          <time dateTime={listing.date}>{formatDate(listing.date)}</time>
         </div>
       </div>
     </article>

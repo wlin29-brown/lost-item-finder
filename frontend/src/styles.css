@@ -49,11 +49,11 @@ h1 { margin: 8px 0; font-family: Georgia, serif; font-size: clamp(38px, 6vw, 58p
 .listing-card-topline { display: flex; align-items: center; gap: 8px; }
 .status-pill { padding: 4px 8px; border-radius: 99px; font-size: 11px; font-weight: 750; text-transform: uppercase; }
 .status-pill.lost { background: #f8e8e5; color: #96372f; }
-.status-pill.found { background: #e7f1e9; color: #32613c; }
-.category-label { color: #777; font-size: 11px; text-transform: capitalize; }
+.status-pill.found { background: #e6efff; color: #1e3a8a; } /* blue not green so colorblind people can tell it from lost */
+.category-label { color: #666; font-size: 11px; }
 .listing-card h2 { margin: 9px 0 5px; font-size: 17px; }
 .listing-card p { margin: 0; color: #666; font-size: 13px; line-height: 1.45; }
-.listing-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; color: #777; font-size: 11px; }
+.listing-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; color: #666; font-size: 11px; }
 .empty-state { grid-column: 1 / -1; padding: 40px 20px; border: 1px dashed #ccc7bd; border-radius: 12px; text-align: center; }
 .empty-state h2 { margin: 0 0 8px; font-size: 20px; }
 .empty-state p, .error-message { color: #777; }

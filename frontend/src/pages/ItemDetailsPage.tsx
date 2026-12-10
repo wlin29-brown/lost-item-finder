@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Listing } from "../../../shared/types/Listing";
 import { getListingById } from "../services/listingService";
+import { formatDate } from "../utils/formatDate";
+import { categoryLabels } from "../utils/categoryLabels";
 
 export function ItemDetailsPage({ id, onBack }: {id: string; onBack?:()=>void}) {
   const [listing, setListing] = useState<Listing>();
@@ -34,10 +36,10 @@ export function ItemDetailsPage({ id, onBack }: {id: string; onBack?:()=>void}) 
           error ? <p className="error-message" role="alert">{error}</p> :
           !listing ? <p>Sorry, item not found :(</p> : <>
             <p>Description: {listing.description}</p>
-            <p>Category: {listing.category}</p>
+            <p>Category: {categoryLabels[listing.category]}</p>
             <p>Status: {listing.status}</p>
             <p>Location: {listing.location}</p>
-            <p>Date: {listing.date}</p>
+            <p>Date: {formatDate(listing.date)}</p>
           </>}
       </section>
     </main>
