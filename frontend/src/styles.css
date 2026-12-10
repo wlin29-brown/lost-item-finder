@@ -1,7 +1,7 @@
 /* loads the fonts from google fonts */
 @import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=IBM+Plex+Sans:wght@400;500&display=swap");
 
-/* colors used across the app, all easy to read */
+/* colors used across the app that are easy to read */
 :root {
   --color-text: #1f1a17;
   --color-text-muted: #4a3f38;
@@ -47,8 +47,9 @@ main {
   margin-top: 1.5rem;
 }
 
-.listing-card {
-  position: relative; /* so the button can cover the whole card */
+/* index card paper look for the browse cards and details page */
+.listing-card,
+.detail-card {
   display: flex;
   flex-direction: column;
   background: var(--color-card);
@@ -56,8 +57,12 @@ main {
   padding: 0.75rem 1rem 1rem;
 }
 
-/* status + date row, shows up first even though it comes after the title in the code */
-.listing-card__top {
+.listing-card {
+  position: relative; /* so the button can cover the whole card */
+}
+
+/* status and date row shows up first even though it comes after the title in the code */
+.card-top {
   order: -1;
   display: flex;
   justify-content: space-between;
@@ -114,7 +119,7 @@ main {
   outline-offset: 3px;
 }
 
-/* shows lost/found with a word, icon and color so colorblind people can tell them apart */
+/* shows lost/found with a word and icon and color so colorblind people can tell them apart */
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -130,4 +135,49 @@ main {
 
 .status-badge--found {
   color: #1e3a8a;
+}
+
+/* details page */
+.detail-card {
+  max-width: 560px;
+  margin-top: 1rem;
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+.detail-card h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+/* label on the left and value on the right */
+.detail-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.detail-list dt {
+  font-weight: 500;
+}
+
+.detail-list dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* looks like a link but acts like a button */
+.back-link {
+  all: unset;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.back-link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
 }

@@ -9,7 +9,7 @@ import "./styles.css";
 // Simple two-page switcher until we add a real router.
 function App() {
   const [page, setPage] = useState<"browse" | "create" | "details">("browse");
-  // keeps track of which listing got clicked, null until one is
+  // keeps track of which listing got clicked (null until one is)
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   function openListing(id: string) {
@@ -27,7 +27,7 @@ function App() {
       </nav>
       {page === "browse" && <BrowsePage onSelectListing={openListing} />}
   {page === "create" && <CreateEditListingPage onCreated={() => setPage("browse")} />}
-  {page === "details" && <ItemDetailsPage id={selectedId ?? mockListings[0].id} />} 
+  {page === "details" && <ItemDetailsPage id={selectedId ?? mockListings[0].id} onBack={() => setPage("browse")} />} 
     </>
   );
 }

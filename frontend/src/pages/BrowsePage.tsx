@@ -3,15 +3,9 @@ import type { Listing, ListingSearchFilters } from "../../../shared/types/Listin
 import { getListings, searchListingsMock } from "../services/listingService";
 import { SearchBar } from "../components/SearchBar";
 import { SearchFilters } from "../components/SearchFilters";
-
-// turns "2026-11-19" into "Nov 19"
-function formatDate(isoDate: string) {
-  return new Date(isoDate).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-}
+import { StatusBadge } from "../components/StatusBadge";
+import { formatDate } from "../utils/formatDate";
+import { categoryLabels } from "../utils/categoryLabels";
 
 type BrowsePageProps = {
   onSelectListing: (id: string) => void;
@@ -55,13 +49,10 @@ export function BrowsePage({ onSelectListing }: BrowsePageProps) {
               </h2>
               <p>{listing.description}</p>
               <p className="listing-card__meta">
-                {listing.category} · {listing.location}
+                {categoryLabels[listing.category]} · {listing.location}
               </p>
-              <div className="listing-card__top">
-                <span className={`status-badge status-badge--${listing.status}`}>
-                  <span aria-hidden="true">{listing.status === "lost" ? "?" : "✓"}</span>
-                  {listing.status === "lost" ? "Lost" : "Found"}
-                </span>
+              <div className="card-top">
+                <StatusBadge status={listing.status} />
                 <time dateTime={listing.date}>{formatDate(listing.date)}</time>
               </div>
             </article>
