@@ -4,6 +4,15 @@ import { getListings, searchListingsMock } from "../services/listingService";
 import { SearchBar } from "../components/SearchBar";
 import { SearchFilters } from "../components/SearchFilters";
 
+// turns "2026-11-19" into "Nov 19"
+function formatDate(isoDate: string) {
+  return new Date(isoDate).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 type BrowsePageProps = {
   onSelectListing: (id: string) => void;
 };
@@ -29,7 +38,7 @@ export function BrowsePage({ onSelectListing }: BrowsePageProps) {
         onChange={(keyword) => setFilters({ ...filters, keyword })}
       />
       <SearchFilters filters={filters} onChange={setFilters} />
-      <section aria-label="Listings">
+      <section aria-label="Listings" className="listing-grid">
         {listings.length === 0 ? (
           <p>No listings match those filters.</p>
         ) : (
@@ -46,12 +55,15 @@ export function BrowsePage({ onSelectListing }: BrowsePageProps) {
               </h2>
               <p>{listing.description}</p>
               <p className="listing-card__meta">
+                {listing.category} · {listing.location}
+              </p>
+              <div className="listing-card__top">
                 <span className={`status-badge status-badge--${listing.status}`}>
                   <span aria-hidden="true">{listing.status === "lost" ? "?" : "✓"}</span>
                   {listing.status === "lost" ? "Lost" : "Found"}
                 </span>
-                {listing.category} · {listing.location} · {listing.date}
-              </p>
+                <time dateTime={listing.date}>{formatDate(listing.date)}</time>
+              </div>
             </article>
           ))
         )}

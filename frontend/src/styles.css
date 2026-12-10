@@ -1,21 +1,22 @@
-/* loads the Inter font from google fonts */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+/* loads the fonts from google fonts */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=IBM+Plex+Sans:wght@400;500&display=swap");
 
-/* colors used across the app, all easy to read on white */
+/* colors used across the app, all easy to read */
 :root {
-  --color-text: #2b1d14;
-  --color-text-muted: #5c4a3d;
-  --color-bg: #faf7f2;
-  --color-card: #ffffff;
-  --color-border: #8c7b6e;
+  --color-text: #1f1a17;
+  --color-text-muted: #4a3f38;
+  --color-bg: #e9e2d4;         /* corkboard */
+  --color-card: #fffdf8;       /* index card paper */
+  --color-rule: #c9d6e8;       /* the blue line on an index card */
   --color-focus: #1d4ed8;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-title: "Source Serif 4", Georgia, serif;
 }
 
 body {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
   color: var(--color-text);
   background: var(--color-bg);
 }
@@ -28,28 +29,61 @@ textarea {
   font: inherit;
 }
 
+h1 {
+  font-family: var(--font-title);
+}
+
 main {
-  max-width: 720px;
+  max-width: 900px;
   margin: 0 auto;
   padding: 1.5rem 1rem;
 }
 
+/* lays the cards out like they're pinned on a board */
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
 .listing-card {
   position: relative; /* so the button can cover the whole card */
+  display: flex;
+  flex-direction: column;
   background: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1rem;
+  border: 1px solid var(--color-text);
+  padding: 0.75rem 1rem 1rem;
+}
+
+/* status + date row, shows up first even though it comes after the title in the code */
+.listing-card__top {
+  order: -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 0.8rem;
 }
 
 .listing-card h2 {
-  margin: 0 0 0.25rem;
+  margin: 0.75rem 0 0.25rem;
+  font-family: var(--font-title);
   font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .listing-card p {
-  margin: 0.25rem 0;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.listing-card .listing-card__meta {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
 }
 
 /* gets rid of the default button look */
@@ -63,12 +97,10 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 12px;
 }
 
 /* hover adds a thicker border and underline so it's not just color */
 .listing-card:hover {
-  border-color: var(--color-text);
   box-shadow: 0 0 0 1px var(--color-text);
 }
 
@@ -82,30 +114,20 @@ main {
   outline-offset: 3px;
 }
 
-.listing-card__meta {
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-}
-
 /* shows lost/found with a word, icon and color so colorblind people can tell them apart */
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  margin-right: 0.5rem;
-  padding: 0.1rem 0.6rem;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.85rem;
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  font-weight: 500;
 }
 
 .status-badge--lost {
   color: #8a3b00;
-  background: #fff1e0;
 }
 
 .status-badge--found {
   color: #1e3a8a;
-  background: #e6efff;
 }
