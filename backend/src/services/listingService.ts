@@ -4,7 +4,44 @@ import { searchListings } from "../search/combineFilters";
 import {randomUUID} from "node:crypto";
 import type {NewListingInput} from "../../../shared/listingValidation";
 
+const INITIAL_MOCK_LISTINGS: Listing[] = mockListings.map((l) => ({ ...l }));
 
+export interface ListingStore {
+  loadAll(): Promise<Listing[]>;
+  save(listing: Listing): Promise<void>;
+}
+
+let store: ListingStore | null = null;
+
+/**
+ * Initialize the listing service with a persistent store.  When a store
+ * is provided, all listings are loaded from it (replacing the mock data).
+ * On failure the error is logged and the service falls back to in-memory
+ * mock data – the server never crashes or exits silently.
+ */
+export async function init(listingStore?: ListingStore): Promise<void> {
+  if (!listingStore) return;
+  try {
+    store = listingStore;
+    const data = await listingStore.loadAll();
+    mockListings.splice(0, mockListings.length, ...data);
+  } catch (err) {
+    console.error(
+      "[listingService] Failed to load listings from store, staying in-memory:",
+      err
+    );
+    store = null;
+    mockListings.length = 0;
+    mockListings.push(...INITIAL_MOCK_LISTINGS);
+  }
+}
+
+/** Reset the service back to the shared in-memory mock data. */
+export function reset(): void {
+  store = null;
+  mockListings.length = 0;
+  mockListings.push(...INITIAL_MOCK_LISTINGS);
+}
 
 export function getAllListings(): Listing[] {
   return mockListings.filter((listing) => !listing.isResolved);
