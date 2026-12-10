@@ -1,3 +1,6 @@
+/* loads the Inter font from google fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
 /* colors used across the app, all easy to read on white */
 :root {
   --color-text: #2b1d14;
@@ -10,10 +13,19 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.5;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
   color: var(--color-text);
   background: var(--color-bg);
+}
+
+/* makes buttons and inputs use the same font as the page */
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 main {
