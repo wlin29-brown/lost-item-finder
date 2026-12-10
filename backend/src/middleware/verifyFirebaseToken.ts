@@ -6,6 +6,7 @@ export type VerifyIdToken = (token: string) => Promise<{
   uid: string;
   email?: string;
   email_verified?: boolean;
+  name?: string;
 }>;
 
 declare global {
@@ -32,6 +33,7 @@ export function makeVerifyFirebaseToken(verifyIdToken: VerifyIdToken): RequestHa
       req.user = {
         uid: decoded.uid,
         email: decoded.email ?? "",
+        displayName: decoded.name ?? "",
         emailVerified: decoded.email_verified === true,
       };
       next();

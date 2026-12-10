@@ -57,6 +57,7 @@ describe("auth middleware", () => {
       uid: "user123",
       email: "jcarberry@brown.edu",
       emailVerified: true,
+      displayName: "",
     });
     expect(verifyIdToken).toHaveBeenCalledWith("abc");
   });
@@ -132,6 +133,7 @@ describe("auth middleware", () => {
       uid: "user123",
       email: "jcarberry@BROWN.EDU",
       emailVerified: true,
+      displayName: "",
     });
   });
   it("returns 401 when the token fails verification", async () => {
