@@ -6,6 +6,7 @@ import { SearchBar } from "../components/SearchBar";
 import { SearchFilters } from "../components/SearchFilters";
 import { formatDate } from "../utils/formatDate";
 import { categoryLabels } from "../utils/categoryLabels";
+import { StatusBadge } from "../components/StatusBadge";
 
 export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:(id:string)=>void;currentUserId?:string;onReport?:()=>void;onDetails?:(id:string)=>void} = {}) {
   const [filters, setFilters] = useState<ListingSearchFilters>({});
@@ -84,25 +85,21 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
 function ListingCard({ listing, onMatch, onDetails }: { listing: Listing; onMatch?:(id:string)=>void; onDetails?:(id:string)=>void }) {
   return (
     <article className="listing-card">
-      {listing.imageUrl ? (
-        <img className="listing-image" src={listing.imageUrl} alt={listing.title} />
-      ) : (
-        <div className="image-placeholder" aria-hidden="true">No photo</div>
-      )}
-      <div className="listing-card-content">
-        <div className="listing-card-topline">
-          <span className={`status-pill ${listing.status}`}>{listing.status}</span>
-          <span className="category-label">{categoryLabels[listing.category]}</span>
-        </div>
-        <h2>{listing.title}</h2>
-        <p>{listing.description}</p>
-        {onDetails && <button className="clear-button" type="button" onClick={()=>onDetails(listing.id)}>View details</button>}
-        {onMatch && <button type="button" onClick={()=>onMatch(listing.id)}>Find matches</button>}
-        <div className="listing-meta">
-          <span>{listing.location}</span>
-          <time dateTime={listing.date}>{formatDate(listing.date)}</time>
-        </div>
+      {listing.imageUrl && <img className="listing-image" src={listing.imageUrl} alt={listing.title} />}
+      <h2>{listing.title}</h2>
+      <p>{listing.description}</p>
+      <p className="listing-card__meta">{categoryLabels[listing.category]} · {listing.location}</p>
+      {/* shows up first even though it comes after the title in the code */}
+      <div className="card-top">
+        <StatusBadge status={listing.status} />
+        <time dateTime={listing.date}>{formatDate(listing.date)}</time>
       </div>
+      {(onDetails || onMatch) && (
+        <div className="card-actions">
+          {onDetails && <button className="view-details" type="button" onClick={()=>onDetails(listing.id)}>View details</button>}
+          {onMatch && <button className="find-matches" type="button" onClick={()=>onMatch(listing.id)}>Find matches</button>}
+        </div>
+      )}
     </article>
   );
 }
