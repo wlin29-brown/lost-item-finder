@@ -4,7 +4,11 @@ import { getListings, searchListingsMock } from "../services/listingService";
 import { SearchBar } from "../components/SearchBar";
 import { SearchFilters } from "../components/SearchFilters";
 
-export function BrowsePage() {
+type BrowsePageProps = {
+  onSelectListing: (id: string) => void;
+};
+
+export function BrowsePage({ onSelectListing }: BrowsePageProps) {
   const [listings, setListings] = useState<Listing[]>([]);
   const [filters, setFilters] = useState<ListingSearchFilters>({});
 
@@ -30,8 +34,16 @@ export function BrowsePage() {
           <p>No listings match those filters.</p>
         ) : (
           listings.map((listing) => (
-            <article key={listing.id}>
-              <h2>{listing.title}</h2>
+            <article key={listing.id} className="listing-card">
+              <h2>
+                <button
+                  type="button"
+                  className="listing-card__link"
+                  onClick={() => onSelectListing(listing.id)}
+                >
+                  {listing.title}
+                </button>
+              </h2>
               <p>{listing.description}</p>
               <p>{listing.status} · {listing.category} · {listing.location} · {listing.date}</p>
             </article>
