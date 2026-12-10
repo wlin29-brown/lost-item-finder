@@ -1,0 +1,77 @@
+/* Colors live in one place so the whole team uses the same ones.
+   Every text color here passes WCAG AA contrast (4.5:1) on white. */
+:root {
+  --color-text: #2b1d14;        /* dark brown, ~16:1 on white */
+  --color-text-muted: #5c4a3d;  /* lighter brown, ~8:1 on white */
+  --color-bg: #faf7f2;          /* warm off-white page */
+  --color-card: #ffffff;
+  --color-border: #8c7b6e;      /* ~4:1, enough for borders (3:1 rule) */
+  --color-focus: #1d4ed8;       /* blue focus ring, readable for most colorblind users */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* ---------- Listing cards ---------- */
+
+.listing-card {
+  position: relative; /* lets the button's ::after cover the whole card */
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.listing-card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.listing-card p {
+  margin: 0.25rem 0;
+}
+
+/* Strip the default gray button look so it reads like a title. */
+.listing-card__link {
+  all: unset;
+  cursor: pointer;
+}
+
+/* The trick: an invisible box stretched over the whole card,
+   so clicking anywhere on the card clicks the button. */
+.listing-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+/* Hover: thicker border + underlined title.
+   Changes shape, not just color, so it works for colorblind users. */
+.listing-card:hover {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-text);
+}
+
+.listing-card:hover .listing-card__link {
+  text-decoration: underline;
+}
+
+/* Keyboard focus: a big visible ring around the whole card.
+   :focus-visible only shows it for keyboard users, not mouse clicks. */
+.listing-card__link:focus-visible::after {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}

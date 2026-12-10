@@ -4,6 +4,7 @@ import { BrowsePage } from "./pages/BrowsePage";
 import { CreateEditListingPage } from "./pages/CreateEditListingPage";
 import { ItemDetailsPage } from "./pages/ItemDetailsPage";
 import { mockListings } from "../../shared/mocks/mockListings";
+import "./styles.css";
 
 // Simple two-page switcher until we add a real router.
 function App() {
