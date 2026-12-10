@@ -1,12 +1,11 @@
-/* Colors live in one place so the whole team uses the same ones.
-   Every text color here passes WCAG AA contrast (4.5:1) on white. */
+/* colors used across the app, all easy to read on white */
 :root {
-  --color-text: #2b1d14;        /* dark brown, ~16:1 on white */
-  --color-text-muted: #5c4a3d;  /* lighter brown, ~8:1 on white */
-  --color-bg: #faf7f2;          /* warm off-white page */
+  --color-text: #2b1d14;
+  --color-text-muted: #5c4a3d;
+  --color-bg: #faf7f2;
   --color-card: #ffffff;
-  --color-border: #8c7b6e;      /* ~4:1, enough for borders (3:1 rule) */
-  --color-focus: #1d4ed8;       /* blue focus ring, readable for most colorblind users */
+  --color-border: #8c7b6e;
+  --color-focus: #1d4ed8;
 }
 
 body {
@@ -23,10 +22,8 @@ main {
   padding: 1.5rem 1rem;
 }
 
-/* ---------- Listing cards ---------- */
-
 .listing-card {
-  position: relative; /* lets the button's ::after cover the whole card */
+  position: relative; /* so the button can cover the whole card */
   background: var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: 12px;
@@ -43,14 +40,13 @@ main {
   margin: 0.25rem 0;
 }
 
-/* Strip the default gray button look so it reads like a title. */
+/* gets rid of the default button look */
 .listing-card__link {
   all: unset;
   cursor: pointer;
 }
 
-/* The trick: an invisible box stretched over the whole card,
-   so clicking anywhere on the card clicks the button. */
+/* makes the whole card clickable */
 .listing-card__link::after {
   content: "";
   position: absolute;
@@ -58,8 +54,7 @@ main {
   border-radius: 12px;
 }
 
-/* Hover: thicker border + underlined title.
-   Changes shape, not just color, so it works for colorblind users. */
+/* hover adds a thicker border and underline so it's not just color */
 .listing-card:hover {
   border-color: var(--color-text);
   box-shadow: 0 0 0 1px var(--color-text);
@@ -69,9 +64,36 @@ main {
   text-decoration: underline;
 }
 
-/* Keyboard focus: a big visible ring around the whole card.
-   :focus-visible only shows it for keyboard users, not mouse clicks. */
+/* shows a ring around the card when you tab to it */
 .listing-card__link:focus-visible::after {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
+}
+
+.listing-card__meta {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* shows lost/found with a word, icon and color so colorblind people can tell them apart */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.status-badge--lost {
+  color: #8a3b00;
+  background: #fff1e0;
+}
+
+.status-badge--found {
+  color: #1e3a8a;
+  background: #e6efff;
 }

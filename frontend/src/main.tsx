@@ -9,7 +9,7 @@ import "./styles.css";
 // Simple two-page switcher until we add a real router.
 function App() {
   const [page, setPage] = useState<"browse" | "create" | "details">("browse");
-  // Which listing the user clicked on. null means "nothing picked yet".
+  // keeps track of which listing got clicked, null until one is
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   function openListing(id: string) {

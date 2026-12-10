@@ -45,7 +45,13 @@ export function BrowsePage({ onSelectListing }: BrowsePageProps) {
                 </button>
               </h2>
               <p>{listing.description}</p>
-              <p>{listing.status} · {listing.category} · {listing.location} · {listing.date}</p>
+              <p className="listing-card__meta">
+                <span className={`status-badge status-badge--${listing.status}`}>
+                  <span aria-hidden="true">{listing.status === "lost" ? "?" : "✓"}</span>
+                  {listing.status === "lost" ? "Lost" : "Found"}
+                </span>
+                {listing.category} · {listing.location} · {listing.date}
+              </p>
             </article>
           ))
         )}
