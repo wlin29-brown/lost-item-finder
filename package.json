@@ -16,7 +16,9 @@
     "matching:evaluate-details": "tsx scripts/evaluateDetails.ts",
     "matching:evaluate-qwen": "tsx scripts/evaluateQwen.ts",
     "matching:smoke": "tsx scripts/smokeMatching.ts",
-    "matching:smoke-modes": "tsx scripts/smokeMatchingModes.ts"
+    "matching:smoke-modes": "tsx scripts/smokeMatchingModes.ts",
+    "dev:firestore": "concurrently -k \"tsx backend/src/server.ts --firestore-demo\" \"vite --host 127.0.0.1\"",
+    "seed:firestore": "tsx backend/scripts/seedFirestore.ts"
   },
   "dependencies": {
     "dotenv": "16.6.1",
