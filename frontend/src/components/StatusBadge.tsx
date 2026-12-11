@@ -5,7 +5,7 @@ export function StatusBadge({ status }: { status: ListingStatus }) {
   return (
     <span className={`status-badge status-badge--${status}`}>
       <span aria-hidden="true">{status === "lost" ? "?" : "✓"}</span>
-      {status === "lost" ? "Lost" : "Found"}
+      {status === "lost" ? "Reported lost" : "Found"}
     </span>
   );
 }

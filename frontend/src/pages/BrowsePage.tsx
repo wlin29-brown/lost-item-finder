@@ -40,6 +40,12 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
     setFilters({});
   }
 
+  // returned stuff goes last then newest first
+  const sorted = [...results].sort((a, b) => {
+    if (a.isResolved !== b.isResolved) return a.isResolved ? 1 : -1;
+    return (b.createdAt ?? "").localeCompare(a.createdAt ?? "");
+  });
+
   return (
     <main className="page">
       <header className="page-header">
@@ -74,7 +80,7 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
             <p>Try a different word or clear a filter. New stuff gets posted all the time.</p>
           </div>
         )}
-        {results.map((listing) => (
+        {sorted.map((listing) => (
           <ListingCard key={listing.id} listing={listing} onMatch={listing.ownerId===currentUserId?onMatch:undefined} onDetails={onDetails} />
         ))}
       </section>
@@ -83,8 +89,11 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
 }
 
 function ListingCard({ listing, onMatch, onDetails }: { listing: Listing; onMatch?:(id:string)=>void; onDetails?:(id:string)=>void }) {
+  // posted in the last 3 days and still open
+  const isNew = !listing.isResolved && Date.now() - new Date(listing.createdAt).getTime() < 3 * 24 * 60 * 60 * 1000;
   return (
-    <article className="listing-card">
+    <article className={listing.isResolved ? "listing-card listing-card--returned" : "listing-card"}>
+      {isNew && <span className="new-note">just posted</span>}
       {listing.imageUrl && <img className="listing-image" src={listing.imageUrl} alt={listing.title} />}
       <h2>{listing.title}</h2>
       {listing.isResolved && <span className="returned-stamp">Returned</span>}
