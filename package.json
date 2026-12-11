@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k \"tsx backend/src/server.ts --demo\" \"vite --host 127.0.0.1\"",
+    "dev": "concurrently -k \"tsx backend/src/server.ts --demo --board\" \"vite --host 127.0.0.1\"",
     "dev:api": "tsx backend/src/server.ts --demo",
     "dev:auth": "concurrently -k \"tsx backend/src/server.ts\" \"vite --host 127.0.0.1\"",
     "start:api": "tsx backend/src/server.ts",

@@ -6,8 +6,12 @@ import {createApp} from "./app";
 import {loadMatchingConfig} from "./matching/config";
 import {LocalQwenProvider} from "./matching/localQwenProvider";
 import {createAuthentication} from "./middleware/authenticate";
+import {mockListings} from "../../shared/mocks/mockListings";
+import {demoBoardListings} from "../../shared/mocks/demoBoardListings";
 
 const demo=process.argv.includes("--demo");
+// extra board items for live demos (npm run dev only, tests skip them)
+if(demo&&process.argv.includes("--board"))mockListings.push(...demoBoardListings());
 const listings=()=>demo?[...getAllListings(),...matchingDemoListings]:getAllListings();
 const encoder=new LocalEmbeddingClient();
 const config=loadMatchingConfig();
