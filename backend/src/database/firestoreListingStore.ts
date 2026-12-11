@@ -25,9 +25,7 @@ export class FirestoreListingStore implements ListingStore {
     const snap = await this.coll.get();
     return snap.docs.map((d) => {
       const raw = d.data();
-      // Use the Firestore document ID when older/manual documents do not
-      // contain an explicit `id` field.
-      return { ...raw, id: typeof raw.id === "string" ? raw.id : d.id } as unknown as Listing;
+      return raw as unknown as Listing;
     });
   }
 
@@ -59,7 +57,7 @@ export async function createFireStoreListingStore(): Promise<ListingStore | unde
   if (!admin.apps.length) return undefined;
 
   const db = admin.firestore();
-  const coll = db.collection(process.env.FIRESTORE_LISTINGS_COLLECTION || "listings");
+  const coll = db.collection("listings");
 
   const fake: FakeCollection = {
     get: () =>

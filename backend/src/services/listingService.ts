@@ -19,10 +19,7 @@ let store: ListingStore | null = null;
  * On failure the error is logged and the service falls back to in-memory
  * mock data – the server never crashes or exits silently.
  */
-export async function init(
-  listingStore?: ListingStore,
-  options: { fallbackToMock?: boolean } = {}
-): Promise<void> {
+export async function init(listingStore?: ListingStore): Promise<void> {
   if (!listingStore) return;
   try {
     store = listingStore;
@@ -36,7 +33,6 @@ export async function init(
     store = null;
     mockListings.length = 0;
     mockListings.push(...INITIAL_MOCK_LISTINGS);
-    if (options.fallbackToMock === false) throw err;
   }
 }
 

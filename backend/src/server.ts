@@ -7,24 +7,14 @@ import {loadMatchingConfig} from "./matching/config";
 import {LocalQwenProvider} from "./matching/localQwenProvider";
 import {createAuthentication} from "./middleware/authenticate";
 
-const firestoreDemo=process.argv.includes("--firestore-demo");
-const demo=process.argv.includes("--demo") || firestoreDemo;
+const demo=process.argv.includes("--demo");
 const listings=()=>demo?[...getAllListings(),...matchingDemoListings]:getAllListings();
 
 (async () => {
-  // Normal demo mode uses mock listings. Firestore demo mode keeps demo
-  // authentication but loads and persists listings through Firestore.
-  if (!demo || firestoreDemo) {
+  if (!demo) {
     const { createFireStoreListingStore } = await import("./database/firestoreListingStore");
     const store = await createFireStoreListingStore();
-    if (!store) {
-      if (firestoreDemo) {
-        throw new Error("Firestore demo requested, but Firebase Admin is not configured. Check backend/.env.");
-      }
-    } else {
-      await (await import("./services/listingService")).init(store, { fallbackToMock: !firestoreDemo });
-      console.log("[startup] Firestore listing store initialized.");
-    }
+    if (store) { await (await import("./services/listingService")).init(store); }
   }
 
   const encoder=new LocalEmbeddingClient();
@@ -41,7 +31,7 @@ const listings=()=>demo?[...getAllListings(),...matchingDemoListings]:getAllList
       console.error(`Failed to start server: ${err instanceof Error ? err.message : err}`);
       process.exit(1);
     }
-    console.log(`Matching API on http://127.0.0.1:${port} (${firestoreDemo?"Firestore + demo auth":demo?"local demo fixtures":"authentication required"}; matching=${service.mode})`);
+    console.log(`Matching API on http://127.0.0.1:${port} (${demo?"local demo fixtures":"authentication required"}; matching=${service.mode})`);
   });
 
   let stopping=false;
