@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import type { Listing } from "../../../shared/types/Listing";
 import { getListingById } from "../services/listingService";
+import { formatDate } from "../utils/formatDate";
+import { timeAgo } from "../utils/timeAgo";
+import { categoryLabels } from "../utils/categoryLabels";
+import { BubbleLoader } from "../components/BubbleLoader";
+import { RateExperience } from "../components/RateExperience";
+import { ReportProblem } from "../components/ReportProblem";
 
 export function ItemDetailsPage({ id, onBack }: {id: string; onBack?:()=>void}) {
   const [listing, setListing] = useState<Listing>();
@@ -22,6 +28,8 @@ export function ItemDetailsPage({ id, onBack }: {id: string; onBack?:()=>void}) 
     return () => { active = false; };
   }, [id]);
 
+  const verb = listing?.status === "lost" ? "Lost" : "Found";
+
   return (
     <main className="page">
       <header className="page-header">
@@ -29,17 +37,29 @@ export function ItemDetailsPage({ id, onBack }: {id: string; onBack?:()=>void}) 
         <h1>{listing?.title ?? "Item details"}</h1>
         {onBack && <button className="secondary-button" type="button" onClick={onBack}>Back to search</button>}
       </header>
-      <section className="search-panel" aria-label="Item details">
-        {loading ? <p role="status">Loading...</p> :
+      <section className="details-card" aria-label="Item details">
+        {loading ? <BubbleLoader label="Pulling up the card…" /> :
           error ? <p className="error-message" role="alert">{error}</p> :
           !listing ? <p>Sorry, item not found :(</p> : <>
-            <p>Description: {listing.description}</p>
-            <p>Category: {listing.category}</p>
-            <p>Status: {listing.status}</p>
-            <p>Location: {listing.location}</p>
-            <p>Date: {listing.date}</p>
+            <div className="card-top">
+              {/* status shows once, as the badge below */}
+              <span>{verb} {timeAgo(listing.createdAt)}</span>
+            </div>
+            {listing.isResolved && <span className="returned-stamp">Returned</span>}
+            {/* the description reads like a note someone left on the board */}
+            <blockquote className="details-quote">
+              {listing.description || "No details yet."}
+            </blockquote>
+            <p className="details-fact details-fact--place">Location: {listing.location}</p>
+            <p className="details-fact">{verb} on {formatDate(listing.date)}</p>
+            <p className={`details-status status-badge status-badge--${listing.status}`}>Status: {listing.status}</p>
+            <div className="paper-tags" aria-label="Tags">
+              <span className={`paper-tag paper-tag--${listing.category}`}>{categoryLabels[listing.category]}</span>
+            </div>
           </>}
       </section>
+      {listing && (listing.isResolved || listing.status === "found") && <RateExperience listingId={listing.id} />}
+      {listing && <ReportProblem />}
     </main>
   );
 }
