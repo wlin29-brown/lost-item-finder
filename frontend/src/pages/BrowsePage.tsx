@@ -7,6 +7,8 @@ import { SearchFilters } from "../components/SearchFilters";
 import { formatDate } from "../utils/formatDate";
 import { categoryLabels } from "../utils/categoryLabels";
 import { StatusBadge } from "../components/StatusBadge";
+import { BubbleLoader } from "../components/BubbleLoader";
+import { timeAgo } from "../utils/timeAgo";
 
 export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:(id:string)=>void;currentUserId?:string;onReport?:()=>void;onDetails?:(id:string)=>void} = {}) {
   const [filters, setFilters] = useState<ListingSearchFilters>({});
@@ -74,6 +76,7 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
       {error && <p className="error-message" role="alert">{error}</p>}
 
       <section className="listing-grid" aria-label="Search results" aria-live="polite">
+        {loading && results.length === 0 && <BubbleLoader label="Checking the board…" />}
         {!loading && !error && results.length === 0 && (
           <div className="empty-state">
             <h2>Nothing pinned here yet</h2>
@@ -93,16 +96,16 @@ function ListingCard({ listing, onMatch, onDetails }: { listing: Listing; onMatc
   const isNew = !listing.isResolved && Date.now() - new Date(listing.createdAt).getTime() < 3 * 24 * 60 * 60 * 1000;
   return (
     <article className={listing.isResolved ? "listing-card listing-card--returned" : "listing-card"}>
-      {isNew && <span className="new-note">just posted</span>}
+      {isNew && <span className="new-note">just {listing.status}</span>}
       {listing.imageUrl && <img className="listing-image" src={listing.imageUrl} alt={listing.title} />}
       <h2>{listing.title}</h2>
       {listing.isResolved && <span className="returned-stamp">Returned</span>}
       <p>{listing.description}</p>
-      <p className="listing-card__meta">{categoryLabels[listing.category]} · {listing.location}</p>
+      <p className="listing-card__meta">{categoryLabels[listing.category]} · <span className="place">{listing.location}</span></p>
       {/* shows up first even though it comes after the title in the code */}
       <div className="card-top">
         <StatusBadge status={listing.status} />
-        <time dateTime={listing.date}>{formatDate(listing.date)}</time>
+        <time dateTime={listing.date} title={formatDate(listing.date)}>{timeAgo(listing.createdAt) || formatDate(listing.date)}</time>
       </div>
       {(onDetails || onMatch) && (
         <div className="card-actions">

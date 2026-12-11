@@ -60,7 +60,7 @@ h1 { margin: 8px 0; font-family: "Source Serif 4", Georgia, serif; font-size: cl
 }
 
 /* index cards pinned on the board */
-.listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px 20px; margin-top: 30px; } /* extra row gap so the tape has room */
+.listing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 28px 20px; margin-top: 30px; } /* extra row gap so the tape has room */
 
 .listing-card { position: relative; display: flex; flex-direction: column; background: #fffdf8; border: 1px solid #1f1a17; padding: 12px 16px 16px; }
 .listing-card h2 { margin: 12px 0 4px; font-family: "Source Serif 4", Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.25; }
@@ -157,17 +157,329 @@ h1 { margin: 8px 0; font-family: "Source Serif 4", Georgia, serif; font-size: cl
   z-index: 2;
 }
 
-/* some cards get a pushpin instead of tape */
-.listing-card:nth-child(3n+2)::before {
-  top: -7px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #c0392b;
-  border: 1px solid #1f1a17;
-  box-shadow: 1px 2px 0 #1f1a1740;
-  transform: translateX(-50%);
-}
-
 /* returned items get a faded photo but the text stays readable */
 .listing-card--returned .listing-image { filter: grayscale(1); }
+
+/* real tape pins and clips so the board feels handmade */
+.listing-card::before {
+  top: -15px;
+  width: 88px;
+  height: 30px;
+  background: url("./assets/decor/tape-cream.png") center / 100% 100% no-repeat;
+  border: 0;
+  filter: drop-shadow(0 1px 1px #1f1a1733);
+}
+.listing-card:nth-child(4n+3)::before { background-image: url("./assets/decor/tape-blue.png"); transform: translateX(-50%) rotate(4deg); }
+
+/* every 3rd card gets a pushpin instead of tape */
+.listing-card:nth-child(3n+2)::before {
+  top: -26px;
+  width: 38px;
+  height: 46px;
+  background: url("./assets/decor/pin-yellow.png") center / contain no-repeat;
+  transform: translateX(-50%);
+  filter: drop-shadow(1px 2px 1px #1f1a1740);
+}
+.listing-card:nth-child(6n+5)::before { background-image: url("./assets/decor/pin-cream.png"); }
+
+/* little exclamation sticker next to the just posted note */
+.new-note::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -12px;
+  width: 15px;
+  height: 46px;
+  background: url("./assets/decor/exclaim.png") center / contain no-repeat;
+  transform: rotate(-12deg);
+}
+
+/* title sits on its own index card so it reads clean on the cork */
+.page-header {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 44px;
+  padding: 30px 28px 22px;
+  background: #fffdf8;
+  border: 1px solid #1f1a17;
+  transform: rotate(-0.6deg);
+}
+.page-header h1 { margin-top: 4px; }
+.page-header > p { margin-bottom: 0; }
+.page-header .primary-button { margin-top: 14px; }
+/* star ribbon across the top of the title card */
+.page-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: url("./assets/decor/star-ribbon.png") left center / auto 100% repeat-x;
+}
+/* wood clip holding the title card */
+.page-header::after {
+  content: "";
+  position: absolute;
+  top: -34px;
+  right: 32px;
+  width: 92px;
+  height: 50px;
+  background: url("./assets/decor/clip-wood.png") center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px #1f1a1740);
+  pointer-events: none;
+}
+
+/* brass clip on the search panel */
+.search-panel { position: relative; }
+.search-panel::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: 28px;
+  width: 58px;
+  height: 50px;
+  background: url("./assets/decor/clip-brass.png") center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px #1f1a1740);
+  pointer-events: none;
+}
+
+/* star ribbon on the empty state too */
+.empty-state { position: relative; border-style: solid; }
+.empty-state::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: url("./assets/decor/star-ribbon.png") left center / auto 100% repeat-x;
+}
+
+/* custom dropdown arrow with room from the edge */
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231f1a17' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px;
+  cursor: pointer;
+}
+
+/* phones */
+@media (max-width: 620px) {
+  .page-header { width: 100%; padding: 26px 18px 18px; transform: none; }
+  .page-header::after { right: 16px; width: 72px; }
+  .new-note { right: 4px; }
+  .filters { grid-template-columns: 1fr; }
+  /* 16px stops iphone from zooming into inputs */
+  .field input, .field select, .search-field input { font-size: 16px; }
+  .search-actions { flex-wrap: wrap; gap: 8px; }
+  .listing-grid { gap: 34px; }
+  /* bigger tap targets */
+  .card-actions button, .clear-button { min-height: 44px; }
+  .app-nav { padding: 12px; gap: 8px; }
+  .app-nav button { flex: 1 1 auto; min-height: 44px; }
+}
+
+/* no hover lift on touch screens since it gets stuck after a tap */
+@media (hover: none) {
+  .listing-card:hover:not(:focus-within) { transform: rotate(-0.8deg); box-shadow: none; }
+  .listing-card:nth-child(even):hover:not(:focus-within) { transform: rotate(0.7deg); }
+  .listing-card:nth-child(3n):hover:not(:focus-within) { transform: rotate(-0.3deg); }
+  .listing-card:hover:not(:focus-within) h2 { text-decoration: none; }
+}
+
+/* hides text visually but screen readers still read it */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* star ribbon under the nav */
+.app-nav { position: relative; }
+.app-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 12px;
+  background: url("./assets/decor/star-ribbon.png") left center / auto 100% repeat-x;
+  pointer-events: none;
+}
+.demo-notice { margin-top: 22px; }
+
+/* megaphone next to report an item */
+.page-header .primary-button { position: relative; margin-right: 72px; }
+.page-header .primary-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -66px;
+  width: 58px;
+  height: 52px;
+  transform: translateY(-50%) rotate(-10deg);
+  background: url("./assets/decor/megaphone.png") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* little red map pin before locations */
+.place::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 13px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  background: url("./assets/decor/location-pin.png") center / contain no-repeat;
+}
+
+/* smiley sticky on the empty board */
+.empty-state::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: 22px;
+  width: 54px;
+  height: 54px;
+  transform: rotate(8deg);
+  background: url("./assets/decor/smiley-cream.png") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* loading: speech bubble rocks and the dots bounce like someone typing */
+.bubble-loader { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 0; color: #4a3f38; font-size: 14px; }
+.bubble-loader__bubble {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 112px;
+  height: 82px;
+  padding-bottom: 14px;
+  background: url("./assets/decor/bubble.png") center / contain no-repeat;
+  animation: bubble-rock 1.4s ease-in-out infinite alternate;
+}
+.bubble-loader__bubble i {
+  width: 11px;
+  height: 11px;
+  background: #4a4a4a;
+  clip-path: polygon(30% 0, 75% 5%, 100% 45%, 80% 95%, 25% 100%, 0 55%);
+  animation: dot-bounce 0.9s ease-in-out infinite;
+}
+.bubble-loader__bubble i:nth-child(2) { animation-delay: 0.15s; }
+.bubble-loader__bubble i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bubble-rock { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes dot-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+
+/* details page is one big index card */
+.details-card {
+  position: relative;
+  max-width: 660px;
+  padding: 34px 32px 30px;
+  background: #fffdf8;
+  border: 1px solid #1f1a17;
+  transform: rotate(0.4deg);
+}
+/* gingham tape on the top corners */
+.details-card::before,
+.details-card::after {
+  content: "";
+  position: absolute;
+  top: -30px;
+  width: 130px;
+  height: 70px;
+  background: center / contain no-repeat;
+  pointer-events: none;
+}
+.details-card::before { left: -34px; background-image: url("./assets/decor/tape-gingham-red.png"); transform: rotate(-12deg); }
+.details-card::after { right: -34px; background-image: url("./assets/decor/tape-gingham-blue.png"); transform: rotate(10deg); }
+
+/* the description reads like a note someone left */
+.details-quote {
+  margin: 26px 0 24px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(21px, 3.4vw, 27px);
+  font-style: italic;
+  line-height: 1.35;
+  color: #1f1a17;
+  transform: rotate(-1.2deg);
+}
+.details-quote::before { content: "“"; }
+.details-quote::after { content: "”"; }
+.details-fact { margin: 6px 0; color: #4a3f38; font-size: 15px; }
+.details-fact--place::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: -3px;
+  background: url("./assets/decor/location-pin.png") center / contain no-repeat;
+}
+
+/* category tags look like little paper luggage tags */
+.paper-tags { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.paper-tag {
+  padding: 5px 12px 5px 22px;
+  border: 1px solid #1f1a17;
+  color: #1f1a17;
+  font-size: 13px;
+  font-weight: 600;
+  background: #e9dcc4 radial-gradient(circle at 9px 50%, #fffdf8 3px, #1f1a17 3.5px, transparent 4px);
+  transform: rotate(-2deg);
+}
+.paper-tag:nth-child(even) { transform: rotate(1.5deg); }
+.paper-tag--electronics { background-color: #dbe7f5; }
+.paper-tag--clothing { background-color: #f6dede; }
+.paper-tag--accessories { background-color: #f8eab8; }
+.paper-tag--books { background-color: #dcebd5; }
+.paper-tag--id-cards { background-color: #e6def3; }
+.paper-tag--keys { background-color: #f8dcc4; }
+.paper-tag--status { background-color: #fffdf8; }
+
+/* rate it with crayon stars */
+.rate { max-width: 660px; margin: 34px 0 0; padding: 18px 22px 20px; border: 1px solid #1f1a17; background: #fffdf8; transform: rotate(-0.5deg); }
+/* the question sits on its own little paper label stuck to the card */
+.rate legend {
+  padding: 5px 14px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  background: #f8eab8;
+  border: 1px solid #1f1a17;
+  box-shadow: 2px 2px 0 #1f1a1726;
+  transform: rotate(-2deg);
+}
+.rate__stars { display: flex; gap: 6px; }
+.rate__star {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  background: url("./assets/decor/star-crayon.png") center / 38px no-repeat;
+  filter: grayscale(1) opacity(0.4);
+  transition: transform 0.12s ease;
+}
+.rate__star--on { filter: none; }
+.rate__star:hover { transform: scale(1.12) rotate(-6deg); }
+.rate__star input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rate__star:has(input:focus-visible) { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.rate__thanks { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; color: #4a3f38; }
+.rate__thanks::before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  flex: none;
+  transform: rotate(-8deg);
+  background: url("./assets/decor/smiley-yellow.png") center / contain no-repeat;
+}
+
+@media (max-width: 620px) {
+  .details-card { padding: 30px 20px 24px; transform: none; }
+  .details-card::before { left: -10px; width: 96px; }
+  .details-card::after { right: -10px; width: 96px; }
+  .page-header .primary-button { margin-right: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-loader__bubble, .bubble-loader__bubble i { animation: none; }
+  .rate__star { transition: none; }
+}
