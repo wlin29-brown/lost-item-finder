@@ -8,6 +8,7 @@ import { formatDate } from "../utils/formatDate";
 import { categoryLabels } from "../utils/categoryLabels";
 import { StatusBadge } from "../components/StatusBadge";
 import { BubbleLoader } from "../components/BubbleLoader";
+import { CampusMap } from "../components/CampusMap";
 import { timeAgo } from "../utils/timeAgo";
 
 export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:(id:string)=>void;currentUserId?:string;onReport?:()=>void;onDetails?:(id:string)=>void} = {}) {
@@ -50,12 +51,15 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
 
   return (
     <main className="page">
+      <div className="board-top">
       <header className="page-header">
         <p className="eyebrow">BROWN UNIVERSITY</p>
         <h1>Lost &amp; Found</h1>
         <p>Search items reported around campus or narrow results with filters.</p>
         {onReport && <button className="primary-button" type="button" onClick={onReport}>Report an item</button>}
       </header>
+      <CampusMap listings={results} onDetails={onDetails} />
+      </div>
 
       <section className="search-panel" aria-label="Search lost and found listings">
         <SearchBar
@@ -68,6 +72,7 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
             {loading ? "Checking the board…" : `${total} result${total === 1 ? "" : "s"}`}
           </span>
           <button className="clear-button" type="button" onClick={clearFilters}>
+            <span className="trash" aria-hidden="true"><span className="trash__lid" /><span className="trash__body" /></span>
             Clear filters
           </button>
         </div>
@@ -92,8 +97,8 @@ export function BrowsePage({onMatch,currentUserId,onReport,onDetails}:{onMatch?:
 }
 
 function ListingCard({ listing, onMatch, onDetails }: { listing: Listing; onMatch?:(id:string)=>void; onDetails?:(id:string)=>void }) {
-  // posted in the last 3 days and still open
-  const isNew = !listing.isResolved && Date.now() - new Date(listing.createdAt).getTime() < 3 * 24 * 60 * 60 * 1000;
+  // posted today and still open
+  const isNew = !listing.isResolved && new Date(listing.createdAt).toDateString() === new Date().toDateString();
   return (
     <article className={listing.isResolved ? "listing-card listing-card--returned" : "listing-card"}>
       {isNew && <span className="new-note">just {listing.status}</span>}

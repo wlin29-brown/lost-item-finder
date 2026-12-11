@@ -4,9 +4,9 @@ import { getListingById } from "../services/listingService";
 import { formatDate } from "../utils/formatDate";
 import { timeAgo } from "../utils/timeAgo";
 import { categoryLabels } from "../utils/categoryLabels";
-import { StatusBadge } from "../components/StatusBadge";
 import { BubbleLoader } from "../components/BubbleLoader";
 import { RateExperience } from "../components/RateExperience";
+import { ReportProblem } from "../components/ReportProblem";
 
 export function ItemDetailsPage({ id, onBack }: {id: string; onBack?:()=>void}) {
   const [listing, setListing] = useState<Listing>();
@@ -42,7 +42,7 @@ export function ItemDetailsPage({ id, onBack }: {id: string; onBack?:()=>void}) 
           error ? <p className="error-message" role="alert">{error}</p> :
           !listing ? <p>Sorry, item not found :(</p> : <>
             <div className="card-top">
-              <StatusBadge status={listing.status} />
+              {/* status shows once, as the badge below */}
               <span>{verb} {timeAgo(listing.createdAt)}</span>
             </div>
             {listing.isResolved && <span className="returned-stamp">Returned</span>}
@@ -52,14 +52,14 @@ export function ItemDetailsPage({ id, onBack }: {id: string; onBack?:()=>void}) 
             </blockquote>
             <p className="details-fact details-fact--place">Location: {listing.location}</p>
             <p className="details-fact">{verb} on {formatDate(listing.date)}</p>
-            <p className="details-fact">Status: {listing.status}</p>
+            <p className={`details-status status-badge status-badge--${listing.status}`}>Status: {listing.status}</p>
             <div className="paper-tags" aria-label="Tags">
               <span className={`paper-tag paper-tag--${listing.category}`}>{categoryLabels[listing.category]}</span>
-              <span className="paper-tag paper-tag--status">{listing.status}</span>
             </div>
           </>}
       </section>
       {listing && (listing.isResolved || listing.status === "found") && <RateExperience listingId={listing.id} />}
+      {listing && <ReportProblem />}
     </main>
   );
 }

@@ -15,7 +15,7 @@ export function RateExperience({ listingId }: { listingId: string }) {
 
   return (
     <fieldset className="rate">
-      <legend>Got it back? Rate how it went</legend>
+      <legend>Got it back? Rate how it went!</legend>
       <div className="rate__stars">
         {[1, 2, 3, 4, 5].map((stars) => (
           <label key={stars} className={stars <= rating ? "rate__star rate__star--on" : "rate__star"}>
